@@ -166,7 +166,66 @@
   .disclaimer{font-size:11px; color:var(--faint); margin-top:10px;}
   .cta-line{margin-top:16px;}
 
-  /* motto — framed band directly under the hero */
+  /* ---------- machine movie v2 (drawn scenes) ---------- */
+  .machine-console{background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .m-steps{display:flex; border-bottom:1px solid var(--line); background:var(--panel-deep);}
+  .m-step-btn{flex:1; background:none; border:none; border-right:1px solid var(--line); padding:9px 5px; cursor:pointer;
+              font-family:inherit; font-size:10px; font-weight:700; letter-spacing:.7px; color:var(--muted);}
+  .m-step-btn:last-child{border-right:none;}
+  .m-step-btn .n{display:block; font-size:8.5px; color:var(--amber-deep); margin-bottom:3px; letter-spacing:1px;}
+  .m-step-btn.active{background:#ffffff; color:var(--ink);}
+  .m-stage{min-height:252px; padding:14px 18px 10px; position:relative; overflow:hidden;}
+  .m-cap{border-top:1px dashed var(--line-dark); padding:10px 16px; background:var(--panel); font-size:12.6px; color:var(--ink-soft); min-height:54px;}
+  .m-cap b{color:var(--ink);}
+  .m-controls{display:flex; gap:8px; justify-content:flex-end; padding:8px 12px; background:var(--panel); border-top:1px solid var(--line); align-items:center;}
+  .m-controls .l{font-size:10.5px; color:var(--muted); margin-right:auto; letter-spacing:1px;}
+  .m-btn{font-size:11.5px; font-weight:600; border:1px solid var(--line); background:#ffffff; color:var(--ink-soft); border-radius:999px; padding:6px 14px; cursor:pointer; font-family:inherit;}
+  .m-btn.primary{background:var(--amber-bright); color:#04121f; border-color:var(--amber-bright);}
+  .m-svg{width:100%; height:auto; display:block; border-radius:12px; background:linear-gradient(180deg,#fdfcf8 0%,#f6f1e6 72%, #efe6d4 100%);}
+  .mv-walk{animation:mvwalk 4s linear infinite alternate;}
+  @keyframes mvwalk{0%{transform:translateX(0);} 100%{transform:translateX(26px);}}
+  .mv-walkfar{animation:mvwalkfar 5.5s linear both;}
+  @keyframes mvwalkfar{0%{transform:translateX(-70px);} 100%{transform:translateX(190px);}}
+  .mv-cross{animation:mvcross 6s linear both;}
+  @keyframes mvcross{0%{transform:translateX(-120px);} 100%{transform:translateX(1060px);}}
+  .mv-lega{transform-origin:top; animation:lega .3s linear infinite alternate;}
+  .mv-legb{transform-origin:top; animation:legb .3s linear infinite alternate;}
+  @keyframes lega{0%{transform:rotate(13deg);} 100%{transform:rotate(-13deg);}}
+  @keyframes legb{0%{transform:rotate(-13deg);} 100%{transform:rotate(13deg);}}
+  .mv-armslam{transform-origin:52% 30%; animation:armslam .5s 2.8s cubic-bezier(.2,.8,.2,1.3) both;}
+  @keyframes armslam{0%,40%{transform:rotate(28deg);} 70%{transform:rotate(-38deg);} 100%{transform:rotate(-34deg);}}
+  .mv-flyoffL{animation:flyoffL .8s 3.4s cubic-bezier(.4,0,.6,1) both;}
+  @keyframes flyoffL{0%,55%{opacity:1; transform:none;} 100%{opacity:0; transform:translateX(-360px) rotate(-16deg);}}
+  .mv-pop{animation:mvpop .55s cubic-bezier(.2,.8,.2,1.35) both;}
+  @keyframes mvpop{0%{opacity:0; transform:scale(.4);} 100%{opacity:1; transform:scale(1);}}
+  .mv-drop{animation:mvdrop .7s cubic-bezier(.2,.8,.2,1.2) both;}
+  @keyframes mvdrop{0%{opacity:0; transform:translateY(-120px) rotate(8deg);} 100%{opacity:1; transform:none;}}
+  .mv-tear{transform-box:fill-box; transform-origin:center; animation:tear .4s 1.3s ease both;}
+  @keyframes tear{to{opacity:.15;}}
+  .mv-chips{animation:fadein .5s 1.7s ease both;}
+  .mv-mega{transform-box:fill-box; transform-origin:50% 90%; animation:mega .8s .6s cubic-bezier(.2,.8,.2,1.35) both;}
+  @keyframes mega{0%{transform:scale(.9);} 100%{transform:scale(1.5);}}
+  .mv-shrink{transform-box:fill-box; transform-origin:50% 90%; animation:shrink .6s 2.1s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes shrink{to{transform:scale(.55);}}
+  .mv-leash{stroke-dasharray:230; stroke-dashoffset:230; animation:leashdrop .7s 1.9s ease both;}
+  @keyframes leashdrop{to{stroke-dashoffset:0;}}
+  .mv-bubble{animation:fadein .4s 1s ease both;}
+  .mv-late{animation:fadein .4s 1.9s ease both;}
+  .mv-ring{animation:mvpop .5s 1.6s ease both; transform-box:fill-box; transform-origin:center;}
+  .mv-conf{transform-box:fill-box; transform-origin:center;}
+  .mv-conf1{animation:conf .9s 2.7s ease both;} .mv-conf2{animation:conf .9s 2.85s ease both;}
+  .mv-conf3{animation:conf .9s 3s ease both;} .mv-conf4{animation:conf .9s 3.1s ease both;}
+  @keyframes conf{0%{opacity:0; transform:translateY(-14px) rotate(0);} 40%{opacity:1;} 100%{opacity:0; transform:translateY(26px) rotate(220deg);}}
+  .mv-stampbig{transform-box:fill-box; transform-origin:center; animation:bigslam .5s 2.5s cubic-bezier(.2,.8,.2,1.35) both;}
+  @keyframes bigslam{0%{opacity:0; transform:scale(2.4) rotate(-14deg);} 100%{opacity:1; transform:scale(1) rotate(-3deg);}}
+  .mv-flyledger{animation:flyledger .9s 3.3s cubic-bezier(.3,0,.6,1) both;}
+  @keyframes flyledger{0%,50%{opacity:1; transform:none;} 100%{opacity:0; transform:translate(150px,-30px) rotate(10deg) scale(.8);}}
+  .mv-flip{transform-box:fill-box; transform-origin:50% 100%;}
+  .mv-f1{animation:flip .5s .2s ease both;} .mv-f2{animation:flip .5s .5s ease both;}
+  .mv-f3{animation:flip .5s .8s ease both;} .mv-f4{animation:flip .5s 1.1s ease both;}
+  @keyframes flip{0%{transform:rotateX(0);} 100%{transform:rotateX(-80deg); opacity:.2;}}
+
+  /* ---------- motto ---------- 
   .motto{text-align:center; padding:22px 26px; margin:6px 0 10px;
          border-top:1px solid var(--gold); border-bottom:1px solid var(--gold);
          background:linear-gradient(180deg,#fdf9ef, #ffffff);}
