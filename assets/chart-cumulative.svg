@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" font-family="-apple-system,'Segoe UI',Verdana,sans-serif">
+  <rect width="720" height="338" fill="#ffffff"/>
+  <rect x="0" y="26" width="720" height="236" fill="#faf8f3"/>
+  <line x1="54" y1="26" x2="54" y2="262" stroke="#e2e8ee"/>
+  <line x1="54" y1="262.0" x2="704" y2="262.0" stroke="#e2e8ee"/>
+  <polygon points="54.0,260.8 71.1,259.6 88.2,257.9 105.3,255.2 122.4,251.4 139.5,250.6 156.6,247.1 173.7,254.2 190.8,254.5 207.9,256.3 225.1,254.3 242.2,250.0 259.3,249.1 276.4,250.8 293.5,244.9 310.6,241.3 327.7,227.9 344.8,222.7 361.9,217.9 379.0,214.9 396.1,218.7 413.2,228.1 430.3,234.5 447.4,231.5 464.5,225.8 481.6,216.7 498.7,208.0 515.8,208.2 532.9,194.1 550.1,186.4 567.2,188.4 584.3,183.3 601.4,184.9 618.5,181.9 635.6,157.7 652.7,121.9 669.8,104.7 686.9,31.2 704.0,44.8 704.0,262.0 54,262.0" fill="rgba(224,169,79,0.14)"/>
+  <polyline points="54.0,261.4 71.1,260.7 88.2,260.3 105.3,257.9 122.4,257.0 139.5,256.9 156.6,254.2 173.7,256.1 190.8,255.9 207.9,255.8 225.1,253.5 242.2,250.6 259.3,252.5 276.4,251.4 293.5,245.4 310.6,243.7 327.7,241.0 344.8,235.7 361.9,231.6 379.0,231.1 396.1,233.5 413.2,236.4 430.3,238.4 447.4,236.7 464.5,237.1 481.6,233.8 498.7,229.1 515.8,228.3 532.9,220.3 550.1,218.3 567.2,213.1 584.3,207.7 601.4,210.4 618.5,211.1 635.6,203.4 652.7,198.0 669.8,198.5 686.9,188.8 704.0,187.0" fill="none" stroke="#c9d3dc" stroke-width="2.4" stroke-dasharray="5 4"/>
+  <polyline points="54.0,260.8 71.1,259.6 88.2,257.9 105.3,255.2 122.4,251.4 139.5,250.6 156.6,247.1 173.7,254.2 190.8,254.5 207.9,256.3 225.1,254.3 242.2,250.0 259.3,249.1 276.4,250.8 293.5,244.9 310.6,241.3 327.7,227.9 344.8,222.7 361.9,217.9 379.0,214.9 396.1,218.7 413.2,228.1 430.3,234.5 447.4,231.5 464.5,225.8 481.6,216.7 498.7,208.0 515.8,208.2 532.9,194.1 550.1,186.4 567.2,188.4 584.3,183.3 601.4,184.9 618.5,181.9 635.6,157.7 652.7,121.9 669.8,104.7 686.9,31.2 704.0,44.8" fill="none" stroke="#b9791e" stroke-width="3"/>
+  <circle cx="704.0" cy="44.8" r="4.5" fill="#b9791e"/>
+  <circle cx="704.0" cy="187.0" r="4" fill="#c9d3dc"/>
+  <text x="710.0" y="44.8" dominant-baseline="middle" font-size="13" font-weight="700" fill="#b9791e">854</text>
+  <text x="710.0" y="187.0" dominant-baseline="middle" font-size="12" fill="#5d7080">364</text>
+  <text x="54" y="18" font-size="12" font-weight="700" fill="#b9791e">■ Lumijin top-10 · net (S&amp;P return + measured excess)</text>
+  <text x="284" y="18" font-size="12" fill="#5d7080">— S&amp;P 500, same windows</text>
+  <text x="54" y="296" font-size="11" fill="#c9d3dc">100 = start of measured history</text>
+  <text x="54.0" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2016</text><text x="139.5" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2018</text><text x="225.1" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2019</text><text x="310.6" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2020</text><text x="396.1" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2021</text><text x="481.6" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2023</text><text x="567.2" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2024</text><text x="652.7" y="314" font-size="11" fill="#5d7080" text-anchor="middle">2025</text>
+  <text x="704" y="330" font-size="10.5" fill="#5d7080" text-anchor="end">n = 39 windows · net of 20 bps · source: pit/replay_history.json</text>
+</svg>
