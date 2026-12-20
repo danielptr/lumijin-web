@@ -199,6 +199,7 @@
     <nav class="links" aria-label="Sections">
       <a href="#evidence">Evidence</a>
       <a href="#charts">Charts</a>
+      <a href="#machine">How it works</a>
       <a href="#rule">The rule</a>
       <a href="#trial">The trial</a>
       <a href="diary/">Diary</a>
@@ -337,6 +338,33 @@
         <p style="font-size:12.6px; color:var(--soft); line-height:1.5; margin-top:8px;">Charts regenerate automatically from the ledger every time the site is rebuilt.</p>
       </div>
     </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section id="machine">
+    <div class="kicker">HOW IT WORKS</div>
+    <h2>Watch the machine score one month</h2>
+    <p style="color:var(--muted); font-size:13.5px; margin:8px 0 16px;">
+      The whole machine is five small steps, repeated every month for ~500 companies. Below is one pass, step by step —
+      the same steps that produced every number published here.</p>
+
+    <div class="machine-console reveal">
+      <div class="m-steps" role="tablist" aria-label="Machine steps">
+        <button class="m-step-btn active" data-s="1"><span class="n">STEP 1</span>STAMP THE FACTS</button>
+        <button class="m-step-btn" data-s="2"><span class="n">STEP 2</span>BUILD THE SCORECARD</button>
+        <button class="m-step-btn" data-s="3"><span class="n">STEP 3</span>30 EXPERTS VOTE</button>
+        <button class="m-step-btn" data-s="4"><span class="n">STEP 4</span>THE HORSE RACE</button>
+        <button class="m-step-btn" data-s="5"><span class="n">STEP 5</span>WAIT &amp; GRADE</button>
+      </div>
+      <div class="m-stage" id="m-stage"></div>
+      <div class="m-cap" id="m-cap"></div>
+      <div class="m-controls">
+        <button class="m-btn" id="m-reset">↺ Replay step</button>
+        <button class="m-btn primary" id="m-play">▶ Play the month</button>
+      </div>
+    </div>
+    <p class="disclaimer" style="margin-top:10px;">Stylized walkthrough — the real machine runs this loop on full history for ~500 companies;
+    the numbers it publishes are measured, not animated. Definitions: <a href="metric-definitions.html">metric definitions</a>.</p>
   </section>
 
   <!-- ===================== THE RULE ===================== -->
@@ -554,6 +582,99 @@ updateClock();
   setTimeout(function(){ updateClock(); scheduleMidnight(); }, Math.min(next - new Date(), 2147483000));
 })();
 document.addEventListener("visibilitychange", function(){ if(!document.hidden){ updateClock(); } });
+
+/* ---------- machine explainer ---------- */
+var M = (function(){
+  var stage = document.getElementById("m-stage");
+  var cap = document.getElementById("m-cap");
+  var btns = document.querySelectorAll(".m-step-btn");
+  var rnd = function(a, b){ return a + Math.random()*(b-a); };
+  var steps = [
+    {t:"Filings arrive — every number carries its own stamp.",
+     cap:'<b>Step 1 — the time-machine rule.</b> Gross margins, debt, cash flow: each fact enters the machine stamped with the day it became public (<code>available_at ≤ decision date</code>). Facts from the future simply don't exist here — verified zero violations on 75,000 rows.'},
+    {t:"Raw numbers become ratios and ranks",
+     cap:'<b>Step 2 — the scorecard.</b> "Revenue" or "debt" alone mean nothing — raw dollars are excluded by policy. Each company becomes a scorecard of ratios and ranks: margins and their growth, debt relative to earnings, cash-flow rank in the market. About 30 numbers per company, all comparable.'},
+    {t:"30 experts vote — each pulled toward humility",
+     cap:'<b>Step 3 — ridge regression, the leash (α).</b> Each bar is one expert opinion ("margins matter"). A naive fit lets loud opinions dominate and noise in — the ridge penalty pulls every bar toward modest height unless an expert truly earns influence. The final prediction is just the weighted sum of these humble votes.'},
+    {t:"500 companies ranked — the top 10 bought",
+     cap:'<b>Step 4 — the monthly horse race.</b> On the decision date the model scores every company; they sort into a ranking. The top 10 enter a portfolio — <b>equal weight, long-only</b> — and everyone else waits for next month. No leverage, no shorting.'},
+    {t:"Wait 63 trading days, then grade against the market",
+     cap:'<b>Step 5 — the grade.</b> The portfolio is held one full quarter; the outcome can't be known earlier, so the machine simply waits. At maturity: the excess vs the S&amp;P 500, net of 20 bps round-trip costs, is recorded — one more row in the ledger, one more line in the diary. This is the only step the trial publishes.'}
+  ];
+
+  function visual(n){
+    if (n === 1){
+      return '<div class="m-rowcards">'
+        + '<div class="m-doc"><b>SEC 10-Q · filing 2026-05-08</b>Gross margin <b style="color:var(--gold)">34% ↑</b><br>Debt/Earnings 1.2× <span class="stamp">AVAILABLE 05-08</span></div>'
+        + '<div class="m-doc"><b>Prices · close 2026-11-30</b>Return 63d <b style="color:var(--gold)">+4.1%</b><br>Vol(60d) 18% <span class="stamp">AVAILABLE 12-01</span></div>'
+        + '<div class="m-doc"><b>FRED CPI · released +17d</b>Inflation 2.9% <b style="color:var(--gold)">stable</b><br>Curve slope +0.19 <span class="stamp">AVAILABLE +17D</span></div>'
+        + '</div><p class="m-leashlabel">Tomorrow's facts are not on the table — the machine cannot see them, by construction.</p>';
+    }
+    if (n === 2){
+      var chips = ['GROSS MARGIN 34% <b>↑2.1pts</b>','DEBT/EARNINGS 1.2× <b>↓</b>','FCF RANK <b>TOP 10%</b>','PRICE VS SMA200 <b>+12%</b>','60D VOL 18% <b>median</b>','SALES GROWTH <b>+9% YoY</b>'];
+      return '<div class="m-chips">' + chips.map(function(c,i){return '<div class="m-chip" style="animation-delay:'+(i*80)+'ms">'+c+'</div>';}).join('') + '</div>'
+        + '<p class="m-leashlabel">Ratios and ranks — raw dollar levels are excluded by policy.</p>';
+    }
+    if (n === 3){
+      var bars = '';
+      for (var i=0;i<30;i++){ bars += '<i style="animation-delay:'+(300+i*18)+'ms"></i>'; }
+      return '<div class="m-bars">'+bars+'</div><div class="m-leashlabel">Prediction = w₁·margin + w₂·momentum + … — the leash <b>α</b> is what keeps the model humble.</div>';
+    }
+    if (n === 4){
+      var dots = '', gold = '';
+      var pos = [];
+      for (var i=0;i<40;i++){
+        var goldn = i < 10;
+        dots += '<i style="--x0:'+rnd(4,92)+'%; --y0:'+rnd(8,78)+'%;" data-g="'+goldn+'"></i>';
+      }
+      var race = '<div class="m-race" id="m-race">'+dots+'</div>'
+        + '<div class="m-portfolio">TOP-10 → PORTFOLIO · EQUAL WEIGHT · LONG-ONLY</div>';
+      return race;
+    }
+    if (n === 5){
+      return '<div class="m-days"><span>decision day</span><b>63 TRADING DAYS</b><span>maturity</span></div>'
+        + '<div class="m-timer"><span></span></div>'
+        + '<div class="m-grade" id="m-grade"><span class="up">▲</span> QUARTER CLOSED — GRADE: +2.4% vs S&amp;P 500, NET OF 20 BPS <span style="color:var(--muted); font-weight:400; font-size:11px;">→ next row in the ledger &amp; diary</span></div>';
+    }
+  }
+
+  var timer = null;
+  function show(n){
+    btns.forEach(function(b){ b.classList.toggle("active", b.dataset.s == n); });
+    stage.innerHTML = '<div class="m-cap" style="border:none; padding:0 0 10px; background:none; font-size:13.5px; color:var(--soft);"><b>' + steps[n-1].t + '</b></div>' + visual(n);
+    cap.innerHTML = steps[n-1].cap;
+    stage.classList.remove("reveal-in");
+    void stage.offsetWidth;
+    if (n === 4){
+      requestAnimationFrame(function(){
+        var dots = stage.querySelectorAll("#m-race i");
+        dots.forEach(function(d, idx){
+          var g = d.dataset.g === "true";
+          setTimeout(function(){
+            d.classList.add("sorted");
+            if (g) d.classList.add("gold");
+            d.style.setProperty("--x0", ((idx % 20) * 4.6 + 2) + "%");
+            d.style.setProperty("--y0", (idx < 20 ? 8 : 62) + "%");
+            d.style.left = d.style.getPropertyValue("--x0"); d.style.top = d.style.getPropertyValue("--y0");
+          }, 60 + idx * 22);
+        });
+      });
+    }
+  }
+  btns.forEach(function(b){ b.addEventListener("click", function(){ stop(); show(+b.dataset.s); }); });
+  function play(){
+    stop();
+    var n = 1;
+    show(1);
+    timer = setInterval(function(){ n = n % 5 + 1; show(n); }, 3400);
+  }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  document.getElementById("m-play").addEventListener("click", play);
+  document.getElementById("m-reset").addEventListener("click", function(){ stop(); var cur=document.querySelector(".m-step-btn.active"); show(cur.dataset.s); });
+  show(1);
+  return {show: show};
+})();
+
 
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".count-up").forEach(function(el){
