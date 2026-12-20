@@ -9,165 +9,136 @@
 <link rel="apple-touch-icon" href="assets/lumijin-icon-trans.png">
 <style>
   :root{
-    --bg:#fbfaf7; --surface:#ffffff; --border:#e8e4db; --hair:#eeebe4;
-    --ink:#161d29; --soft:#3d4653; --muted:#6b7480; --faint:#8b93a0;
+    --bg:#fbfaf8; --surface:#ffffff; --line:#e7e2d9; --hair:#eee9e0;
+    --ink:#1a2230; --soft:#3f4855; --muted:#68727e; --faint:#8b93a0;
     --gold:#a1711c; --gold-soft:#e8b65a; --gold-wash:#f7efdf;
+    --navy:#14213d;
     --green:#1d6f40; --green-bg:#eaf5ee; --red:#b23c3c; --red-bg:#fceeee;
-    --radius:18px;
-    --shadow-card:0 1px 2px rgba(22,26,38,.05), 0 8px 28px rgba(22,26,38,.05);
+    --radius:16px;
+    --shadow:0 1px 2px rgba(22,26,38,.05), 0 10px 30px rgba(22,26,38,.05);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{background:var(--bg); color:var(--ink);
-       font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-       line-height:1.55; -webkit-font-smoothing:antialiased;}
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+       line-height:1.62; -webkit-font-smoothing:antialiased; font-size:16px;}
   body::before{content:""; position:fixed; inset:0; pointer-events:none;
-      background:radial-gradient(680px 340px at 50% -80px, rgba(232,182,90,.16), transparent 70%);}
-  a{color:inherit; text-decoration:none;}
-  :focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px;}
-  main{max-width:1060px; margin:0 auto; padding:0 24px 64px;}
+       background:radial-gradient(720px 360px at 50% -100px, rgba(232,182,90,.13), transparent 70%);}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
+  main{max-width:1000px; margin:0 auto; padding:0 24px 72px;}
   .mono{font-variant-numeric:tabular-nums;}
+  h1,h2,h3{line-height:1.15; letter-spacing:-.02em;}
+  p{color:var(--soft);}
 
   /* ---------- nav ---------- */
-  .nav{position:sticky; top:0; z-index:50; background:rgba(251,250,247,.85); backdrop-filter:blur(10px);
-       border-bottom:1px solid var(--border);}
-  .nav-inner{max-width:1060px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
-  .brand{display:inline-flex; align-items:center; gap:11px;}
-  .badge{background:linear-gradient(160deg,#1b2735,#0d1622); border-radius:12px; padding:5px;
+  .nav{position:sticky; top:0; z-index:50; background:rgba(251,250,248,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1000px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px;}
+  .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none;}
+  .badge{background:linear-gradient(160deg,#1b2735,#0d1622); border-radius:11px; padding:5px;
          box-shadow:inset 0 0 0 1px rgba(232,182,90,.25), 0 2px 8px rgba(13,22,34,.35);}
-  .badge img{display:block; width:30px; height:28px;}
-  .brand .word{font-size:16px; font-weight:700; letter-spacing:.2px;}
-  .mark-hero{display:grid; place-items:center; background:linear-gradient(165deg,#20304a 0%,#0b1522 70%);
-             border-radius:28px; padding:22px 16px;
-             box-shadow:inset 0 0 0 1px rgba(232,182,90,.28), 0 18px 44px rgba(13,22,34,.28);}
-  .mark-hero img{display:block;}
-  .nav .links{display:flex; gap:22px; font-size:13.5px; color:var(--muted);}
-  .nav .links a:hover{color:var(--ink);}
-  .nav .cta{background:var(--ink); color:#fff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:999px;}
-  .nav .cta:hover{background:#000; color:#fff;}
+  .badge img{display:block; width:27px; height:25px;}
+  .brand b{font-size:16px; color:var(--ink); letter-spacing:.2px;}
+  .links{display:flex; gap:20px; font-size:13.5px;}
+  .links a{color:var(--muted); text-decoration:none;}
+  .links a:hover{color:var(--gold);}
+  .cta{background:var(--navy); color:#fff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:999px;
+       text-decoration:none;}
+  .cta:hover{background:#000;}
+  .mnav{display:none;}
+  @media (max-width:720px){
+    .links{display:none;}
+    .mnav{display:inline-block; position:relative;}
+    .mnav summary{list-style:none; cursor:pointer; font-size:20px; line-height:1;}
+    .mnav summary::-webkit-details-marker{display:none;}
+    .mnav .mlink{display:block; padding:10px 16px; font-size:14px; color:var(--ink); text-decoration:none;
+                 background:var(--surface); border-bottom:1px solid var(--line);}
+    .mnav .mlink:hover{background:var(--gold-wash);}
+  }
+
+  /* ---------- sections / rhythm ---------- */
+  section{padding:64px 0 20px; scroll-margin-top:64px;}
+  section + section{border-top:1px solid var(--hair); margin-top:26px;}
+  .kicker{font-size:12.5px; font-weight:700; color:var(--gold); margin-bottom:10px;}
+  h2{font-size:clamp(26px,3.6vw,34px); margin-bottom:12px;}
+  h2 small{display:block; font-size:15px; color:var(--muted); font-weight:400; letter-spacing:0; margin-top:8px;}
+  .lead{font-size:16.5px; color:var(--soft); max-width:640px;}
 
   /* ---------- hero ---------- */
-  .hero{padding:56px 0 36px;}
-  .hero-grid{display:grid; grid-template-columns:1fr 190px; gap:34px; align-items:center;}
-  @media (max-width:760px){.hero-grid{grid-template-columns:1fr; gap:24px;}
-    .mark-hero{margin:0 auto; display:grid; place-items:center;}}
-  .live{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:1.6px;
-        color:var(--gold); background:var(--gold-wash); border:1px solid #eadfc4; border-radius:999px; padding:7px 14px;}
-  .live .dotp{width:7px; height:7px; border-radius:50%; background:var(--gold-soft);
-              box-shadow:0 0 0 0 rgba(232,182,90,.5); animation:ping 2.4s ease-out infinite;}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,182,90,.55);} 100%{box-shadow:0 0 0 9px rgba(232,182,90,0);}}
-  .hero h1{font-size:clamp(34px,5.2vw,54px); line-height:1.07; letter-spacing:-.025em; margin:16px 0 0; max-width:760px;
-           font-weight:800;}
+  .hero{padding:72px 0 28px;}
+  .hero-grid{display:grid; grid-template-columns:1fr 170px; gap:36px; align-items:center;}
+  @media (max-width:760px){.hero-grid{grid-template-columns:1fr; gap:26px;}}
+  .live{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--gold);
+        background:var(--gold-wash); border:1px solid #eadfc4; border-radius:999px; padding:6px 14px;}
+  .live .dotp{width:7px; height:7px; border-radius:50%; background:var(--gold-soft); animation:ping 2.4s ease-out infinite;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,182,90,.5);} 100%{box-shadow:0 0 0 9px rgba(232,182,90,0);}}
+  .hero h1{font-size:clamp(34px,5vw,52px); margin:18px 0 0; font-weight:800; letter-spacing:-.03em;}
   .hero h1 em{font-style:normal; color:var(--gold);}
-  .hero .sub{font-size:17px; color:var(--muted); max-width:620px; margin:16px 0 0;}
-  .hero .ctas{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
-  .btn{display:inline-flex; align-items:center; gap:8px; font-size:14.5px; font-weight:600; padding:12px 22px; border-radius:999px;
-       transition:transform .15s ease, box-shadow .15s ease;}
+  .hero .sub{font-size:17px; color:var(--soft); max-width:600px; margin-top:16px;}
+  .hero .sub em{color:var(--gold); font-style:normal; font-weight:600;}
+  .meta{margin-top:22px; font-size:13.5px; color:var(--muted);}
+  .meta b{color:var(--ink); font-weight:600;}
+  .meta .sep{margin:0 10px; color:var(--line-dark,#d9d3c6);}
+  .mark{display:grid; place-items:center; background:linear-gradient(165deg,#20304a 0%,#0b1522 72%);
+        border-radius:26px; padding:20px 14px; width:170px;
+        box-shadow:inset 0 0 0 1px rgba(232,182,90,.28), 0 18px 44px rgba(13,22,34,.28);}
+  @media (min-width:761px){.mark-hero{display:flex; justify-content:flex-end;}}
+  .ctas{display:flex; gap:11px; margin-top:26px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; padding:12px 22px;
+       border-radius:999px; text-decoration:none; transition:transform .15s, background .15s;}
   .btn:hover{transform:translateY(-1px);}
-  .btn.primary{background:var(--ink); color:#fff;}
+  .btn.primary{background:var(--navy); color:#fff;}
   .btn.primary:hover{background:#000;}
-  .btn.ghost{background:var(--surface); border:1px solid var(--border); color:var(--ink);}
-  .btn.ghost:hover{border-color:var(--gold);}
-  .meta{margin-top:16px; font-size:12.5px; color:var(--faint); letter-spacing:.2px;}
-  .meta b{color:var(--soft); font-weight:600;}
-  .meta .sep{margin:0 10px; color:var(--border);}
+  .btn.ghost{border:1px solid var(--line-dark,d9d3c6); color:var(--ink); background:var(--surface);}
+  .btn.ghost:hover{background:var(--gold-wash);}
 
-  /* ---------- bento ---------- */
-  .bento{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
-  @media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:560px){.bento{grid-template-columns:1fr;}}
-  .tile{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px;
-        box-shadow:var(--shadow-card); position:relative; overflow:hidden;
-        display:flex; flex-direction:column; align-items:flex-start;}
-  .tile:hover{transform:translateY(-2px); box-shadow:0 2px 4px rgba(22,26,38,.05), 0 14px 34px rgba(22,26,38,.08);}
-  .tile{transition:transform .18s ease, box-shadow .18s ease;}
-  .a1{grid-column:span 2; grid-row:span 2;}
-  .a2{grid-column:span 2; grid-row:span 2;}
-  .tile h4{font-size:11px; letter-spacing:1.6px; color:var(--faint); font-weight:700; margin-bottom:12px;}
-  .tile .xl{font-size:44px; font-weight:750; letter-spacing:-.02em; line-height:1;}
-  .tile .xl small{font-size:18px; color:var(--muted); font-weight:600;}
-  .tile .d{font-size:13.5px; color:var(--soft); margin-top:9px;}
-  .tile .fine{position:static; margin-top:auto; padding-top:10px; border-top:1px solid var(--hair);
-              font-size:11px; color:var(--faint); align-self:stretch;
-              border-top:1px solid var(--hair); padding-top:9px;}
-  .tile.accent{background:linear-gradient(170deg,#16202e,#0d1722); border-color:#131c28; color:var(--white);}
-  .tile.accent h4{color:var(--gold-soft);}
-  .tile.accent .d{color:#b9c4d2;}
-  .tile.accent .fine{color:#77828f; border-color:#233042;}
-  .chips{display:flex; gap:6px; flex-wrap:wrap;}
-  .verdict{display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.4px; padding:3px 10px; border-radius:999px;}
+  /* ---------- machine / method ---------- */
+  .pill{display:inline-block; background:var(--gold-wash); border:1px solid #eadfc4; border-radius:999px;
+        padding:8px 16px; font-size:12.5px; color:var(--soft); margin:6px 0 18px;}
+  .pill b{color:var(--ink);}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:0 36px; margin:8px 0 26px;}
+  @media (max-width:820px){.steps{grid-template-columns:1fr; gap:18px;}}
+  .stepnum{font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;}
+  .stepcard h3{font-size:16px; margin-bottom:6px;}
+  .stepcard p{font-size:14.5px; color:var(--soft);}
+  .stepcard .mini{font-size:12px; color:var(--faint); margin-top:8px;}
+  .stepcard .mini a{color:var(--gold);}
+
+  /* ---------- evidence ---------- */
+  .statrow{display:flex; gap:36px; flex-wrap:wrap; margin:6px 0 26px;}
+  .stat .n{font-size:32px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
+  .stat .n small{font-size:14px; color:var(--muted); font-weight:600;}
+  .stat .t{font-size:12.5px; color:var(--muted); max-width:210px; margin-top:4px;}
+  .chartcard{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+             box-shadow:var(--shadow); padding:18px;}
+  .chartcard img{width:100%; height:auto; display:block; border-radius:10px;}
+  .chartcard p{font-size:12.5px; color:var(--muted); margin-top:10px;}
+  details.more{margin-top:16px;}
+  details.more summary{cursor:pointer; font-size:13.5px; font-weight:600; color:var(--gold);}
+  details.more[open] summary{margin-bottom:12px;}
+  .two{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:12px;}
+  .gate-note{font-size:12.5px; color:var(--muted); margin-top:12px;}
+  .gate-note a{color:var(--gold);}
+  table.gate{width:100%; border-collapse:collapse; font-size:13.5px; background:var(--surface);
+             border:1px solid var(--border); border-radius:12px; overflow:hidden;}
+  table.gate th{font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); text-align:left; padding:10px 14px; border-bottom:1px solid var(--border);}
+  table.gate td{padding:10px 14px; border-bottom:1px solid var(--hair);}
+  table.gate tr:last-child td{border-bottom:none;}
+  .verdict{display:inline-block; font-size:10.5px; font-weight:600; padding:3px 10px; border-radius:999px;}
   .pass{color:var(--green); background:var(--green-bg);}
   .fail{color:var(--red); background:var(--red-bg);}
-  .hold{color:var(--muted); background:var(--bg); border:1px solid var(--border);}
-  .gate-row{display:flex; align-items:center; justify-content:space-between; gap:10px;
-            padding:9px 0; border-bottom:1px dashed #ece7dd; font-size:13px;}
-  .gate-row:last-of-type{border-bottom:none;}
-  .gate-row .v{font-variant-numeric:tabular-nums; color:var(--soft);}
-  .white{--surface:#101923;}
-  .bars{display:flex; gap:3px; align-items:flex-end; height:56px; margin-top:14px;}
-  .bars i{flex:1; border-radius:2px; background:var(--hair);}
-  .bars i.up{background:linear-gradient(180deg,var(--gold-soft),#c9922f);}
-  .statbig{font-size:60px; font-weight:800; letter-spacing:-.03em; line-height:1;}
-  .statbig small{font-size:20px; color:var(--muted); font-weight:600;}
 
-  /* ---------- sections ---------- */
-  section{padding:44px 0 10px; scroll-margin-top:70px;}
-  .kicker{font-size:11px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:8px;}
-  h2{font-size:26px; letter-spacing:-.02em; margin-bottom:8px;}
-  h2 .sub{display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:6px; letter-spacing:0;}
-  .grid-2{display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:start;}
-  @media (max-width:820px){.grid-2{grid-template-columns:1fr;}}
-
-  /* ticket + receipt cards (light) */
-  .paper{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); overflow:hidden;}
-  .paper .head{padding:9px 15px; font-size:10px; letter-spacing:1.6px; font-weight:700; color:var(--gold);
-               background:var(--gold-wash); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:10px;}
-  .paper dl{padding:4px 0;}
-  .paper .row{display:grid; grid-template-columns:150px 1fr; gap:6px 14px; padding:8px 15px; border-bottom:1px dashed var(--hair); font-size:12.6px;}
-  .paper .row:last-of-type{border-bottom:none;}
-  .paper dt{color:var(--muted); font-size:10.5px; letter-spacing:1px; font-weight:600;}
-  .paper dd b{color:var(--gold); font-weight:600;}
-  .paper .sign{padding:8px 15px; font-size:10px; color:var(--muted); background:var(--gold-wash); border-top:1px solid var(--border); letter-spacing:.8px;}
-
-  /* locks */
-  .locks{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
-  .duo{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  .one{font-size:11.5px; color:var(--muted); line-height:1.45;}
-  .mail{color:var(--amber-deep); font-weight:600; text-decoration:underline; text-underline-offset:2px;}
-  .mail:hover{color:var(--gold);}
-  @media (max-width:900px){.locks{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:560px){.locks{grid-template-columns:1fr;}}
-  .lock{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-card);}
-  .lock .ic{width:28px; height:28px; border-radius:8px; background:var(--gold-wash); color:var(--gold);
-            display:grid; place-items:center; margin-bottom:8px;}
-  .lock h3{font-size:13px; font-weight:700; letter-spacing:.4px; margin-bottom:6px;}
-  .lock p{font-size:12.6px; color:var(--muted);}
-
-  /* clock + timeline */
-  .clip{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:20px;}
-  .rail{height:6px; background:var(--gold-wash); border-radius:999px; overflow:hidden; border:1px solid #eadfc4;}
-  .rail span{display:block; height:100%; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); width:0.5%; min-width:8px; border-radius:999px;}
-  .railmeta{display:flex; justify-content:space-between; font-size:11px; color:var(--faint); margin-top:8px; letter-spacing:.6px;}
-  .count{font-size:13.5px; color:var(--soft); margin-top:12px;}
+  /* ---------- trial ---------- */
+  .rail{height:6px; background:var(--gold-wash); border-radius:999px; border:1px solid #eadfc4; overflow:hidden;}
+  .rail span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); min-width:8px; border-radius:999px;}
+  .railmeta{display:flex; justify-content:space-between; font-size:11px; color:var(--faint); margin-top:7px; letter-spacing:.5px;}
+  .count{font-size:13.5px; color:var(--soft); margin-top:10px;}
   .count b{color:var(--ink); font-variant-numeric:tabular-nums;}
-  .steps{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:16px;}
-  @media (max-width:820px){.steps{grid-template-columns:repeat(2,1fr);} }
-  .step{position:relative; padding:12px 12px 10px; background:var(--surface); border:1px solid var(--border); border-radius:12px;}
-  .step b{font-size:12px; color:var(--gold); letter-spacing:.6px;}
-  .step p{font-size:12px; color:var(--muted); margin-top:4px;}
-  .step.last{background:linear-gradient(170deg,#16202e,#0d1722); color:#fff; border-color:#131c28;}
-  .step.last b{color:var(--gold-soft);}
-  .step.last p{color:#b9c4d2;}
+  .diarybox{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-top:18px;}
+  .diarybox .card{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; font-size:13px;}
+  .diarybox .badge{display:inline-block; font-size:9.5px; letter-spacing:.9px; padding:2px 8px; border-radius:999px; border:1px solid #eadfc4; color:var(--gold); margin-left:7px;}
 
-  /* diary */
-  .diary{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:18px;}
-  .diary h3{font-size:12px; letter-spacing:1.4px; color:var(--gold); font-weight:700;}
-  .diary dl{display:grid; grid-template-columns:150px 1fr; gap:6px 16px; margin-top:12px; font-size:13px;}
-  .diary dt{color:var(--faint); font-size:10.5px; letter-spacing:1px; font-weight:600;}
-  .badge{display:inline-block; font-size:9.5px; letter-spacing:.9px; padding:2px 8px; border-radius:999px; border:1px solid #eadfc4; color:var(--gold); margin-left:7px;}
-  .disclaimer{font-size:11px; color:var(--faint); margin-top:10px;}
-  .cta-line{margin-top:16px;}
-
+  /* ---------- machine movie ---------- */
   /* ---------- machine movie v2 (drawn scenes) ---------- */
   .machine-console{background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
   .m-steps{display:flex; border-bottom:1px solid var(--line); background:var(--panel-deep);}
@@ -322,266 +293,175 @@
   .m-next{font-size:30px; font-weight:800; text-align:center; margin-top:58px; animation:zoomin 1s ease both;}
   .m-next small{display:block; font-size:11.5px; color:var(--amber-deep); letter-spacing:2.2px; margin-top:10px; font-weight:700; animation:fadein .5s .5s ease both;}
 
+
+  /* ---------- lists / risks / about / footer ---------- */
+  .quiet-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px 34px;}
+  .quiet-list h3{font-size:14.5px; margin-bottom:4px;}
+  .quiet-list p{font-size:13.5px; color:var(--muted);}
+  .people{display:grid; grid-template-columns:1fr 1fr; gap:20px 34px;}
+  @media (max-width:720px){.people{grid-template-columns:1fr;}}
+  .person h3{font-size:15px; margin:0 0 2px;}
+  .person h3 a{color:var(--ink); text-decoration:none; border-bottom:2px solid var(--gold-soft);}
+  .person h3 a:hover{color:var(--gold);}
+  .person .role{font-size:12px; font-weight:600; color:var(--gold); margin-bottom:6px;}
+  .person p{font-size:13.5px; color:var(--muted);}
+  footer{border-top:1px solid var(--line); margin-top:52px; padding:22px 0 4px; font-size:12px; color:var(--muted);}
+  footer a{color:var(--amber-deep,#8f5c14);}
 </style>
 </head>
 <body>
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Lumijin home">
-      <span class="badge"><img src="assets/lumijin-icon-trans.png" alt="Lumijin"></span>
-      <span class="word">Lumijin</span>
+    <a class="brand" href="#top">
+      <span class="badge"><img src="assets/lumijin-icon-trans.png" alt="Lumijin"></span><b>Lumijin</b>
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#evidence">Evidence</a>
-      <a href="#charts">Charts</a>
-      <a href="#machine">How it works</a>
-      <a href="#rule">The rule</a>
-      <a href="#trial">The trial</a>
-      <a href="diary/">Diary</a>
-      <a href="#risks">Risks</a>
-      <a href="materials/">Materials</a>
+      <a href="#method">Method</a>
+      <a href="#trial">Trial</a>
       <a href="#about">About</a>
+      <a href="/diary/">Diary</a>
     </nav>
-    <a class="cta" href="#trial">Follow the clock</a>
+    <a class="cta" href="/diary/">Follow the trial</a>
+    <details class="mnav"><summary aria-label="Menu">☰</summary><nav>
+      <a class="mlink" href="#evidence">Evidence</a><a class="mlink" href="#method">Method</a>
+      <a class="mlink" href="#trial">Trial</a><a class="mlink" href="#risks">Risks</a>
+      <a class="mlink" href="#about">About</a><a class="mlink" href="/diary/">Diary</a>
+    </nav></details>
   </div>
 </header>
 
 <main id="top">
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero">
+  <section class="hero" style="border:none;">
     <div class="hero-grid">
       <div>
-    <span class="live"><span class="dotp"></span>RESEARCH TRIAL RUNNING · VERDICT AFTER NOV 30, 2027</span>
-    <h1>The backtest that publishes<br>its <em>own autopsy.</em></h1>
-    <p class="sub">One rule. Ten names. One quarter. Ten years of history, measured after costs —
-       with a signed evaluation date nobody, including us, is allowed to move.</p>
-    <div class="ctas">
-      <a class="btn primary" href="#evidence">See the evidence</a>
-      <a class="btn ghost" href="diary/">Watch the verdict — the weekly diary</a>
-    </div>
-    <p class="meta"><b>+2.48%</b> mean net excess per quarter, 39 historical-simulation windows<span class="sep">|</span>
-      <b>185</b> measurement records published (2016→2026)<span class="sep">|</span>
-      <b>0</b> look-ahead violations in 75,000 rows</p>
+        <span class="live"><span class="dotp"></span>Research trial running · verdict after Nov 30, 2027</span>
+        <h1>The backtest that publishes <em>its own autopsy.</em></h1>
+        <p class="sub">One rule. Ten names. One quarter — measured against the S&amp;P 500 for ten years, after costs.
+           <em>We don&rsquo;t sell confidence. We publish evidence.</em></p>
+        <div class="ctas">
+          <a class="btn primary" href="https://lumijin.com/diary/">Follow the trial</a>
+          <a class="btn ghost" href="#evidence">See the evidence</a>
+        </div>
       </div>
-      <div class="mark-hero" aria-hidden="true">
-        <img src="assets/lumijin-logo-trans.png" alt="Lumijin" style="width:150px; height:auto;">
+      <div class="mark" aria-hidden="true">
+        <img src="assets/lumijin-logo-trans.png" alt="" style="width:150px; height:auto;">
       </div>
     </div>
+    <p class="meta" style="max-width:760px;">
+      <b class="mono">+2.48%</b> per quarter vs the S&amp;P 500, 39 windows, after costs<span class="sep">|</span>
+      <b class="mono">185</b> measurement records published<span class="sep">|</span>
+      <b class="mono">0</b> look-ahead violations in 75,000 rows</p>
   </section>
 
-  <!-- ===================== MOTTO ===================== -->
-  <section aria-label="Motto" class="motto">
-    <div class="m">&ldquo;We don&rsquo;t sell confidence. <em>We publish evidence.</em>&rdquo;</div>
-    <div class="t">THE LUMIJIN MOTTO</div>
-  </section>
-
-  <!-- ===================== BENTO EVIDENCE ===================== -->
+  <!-- ===================== EVIDENCE ===================== -->
   <section id="evidence">
     <div class="kicker">EVIDENCE</div>
-    <h2>Measured for ten years — then the part most sites delete</h2>
-    <p class="sub" style="color:var(--muted); font-size:13.5px; margin-bottom:16px;">
-      The unflattering rows stay published. That is the product.</p>
-
-    <div class="bento">
-      <div class="tile a1 reveal">
-        <h4>THE RESULT · HISTORICAL SIMULATION · 39 SEQUENTIAL QUARTERS · NET OF 20 BPS</h4>
-        <div class="statbig">+<span class="count-up" data-to="2.48" data-dec="2">0.00</span><small>% vs S&P 500</small></div>
-        <img src="assets/chart-cumulative.svg?v=20261220b" alt="Cumulative strategy vs S&P 500" style="width:100%; height:auto; margin-top:12px; border-radius:12px; border:1px solid #e0e6ea;">
-        <div class="d">Compounded over the same <b class="mono">39</b> windows: <b class="mono">CHF 100 → 854</b> for the top-10 rule
-          versus <b class="mono">SPY → 364</b> — the registered net excess, reinvested each quarter.
-          Positive in <b class="mono">24 of 39</b> periods (<b class="mono">61.5%</b>).
-          <a href="metric-definitions.html" style="color:var(--gold); font-weight:600;">Definitions &amp; assumptions →</a></div>
-        <div class="fine" style="position:static; margin-top:10px;"><b>Labels:</b> this tile is a <b>historical simulation</b> (CHF-illustrative, compounded (1+SPY return)×(1+net excess), dividends excluded, 20 bps in every figure).
-        <b>+2.48% per quarter is the arithmetic mean of the stream;</b> the compounded path equals a geometric +5.65%/quarter.
-        Definitions, units, period and sources: <a href="metric-definitions.html">metric-definitions</a>.</div>
-      </div>
-
-      <div class="tile reveal">
-        <h4>SIGNIFICANCE</h4>
-        <div class="xl mono">t = 2.01</div>
-        <div class="d">Bootstrap CI <b class="mono">[+0.0019, +0.0481]</b> excludes zero; overlap-corrected effective n.</div>
-        <div class="fine">Luck unlikely — the test continues.</div>
-      </div>
-
-      <div class="tile accent reveal">
-        <h4>COSTS</h4>
-        <div class="xl mono">100 <small style="color:#b9c4d2;">bps</small></div>
-        <div class="d">The measured curve still beats SPY at the cost-sweep ceiling. Real-world frictions included by design; the live measured model is the authority.</div>
-        <div class="fine">20 bps is the comparability line in every published figure.</div>
-      </div>
-
-      <div class="tile a2 reveal">
-        <h4>THE GATE — PUBLISHED AS-IS, INCLUDING FAILED ROWS</h4>
-        <div>
-          <div class="gate-row"><span>Bootstrap CI excludes zero</span><span class="v mono">t=2.01 · n=39</span><span class="verdict pass">PASS</span></div>
-          <div class="gate-row"><span>Deflated Sharpe ≥ 0.95 (declared N=7)</span><span class="v mono">0.756</span><span class="verdict fail">FAIL</span></div>
-          <div class="gate-row"><span>Benjamini–Hochberg q=0.10</span><span class="v mono">0 / 9 survive</span><span class="verdict hold">AT DECISION DAY</span></div>
-          <div class="gate-row"><span>Non-overlap independence audit</span><span class="v mono">0.97</span><span class="verdict pass">PASS</span></div>
-          <div class="gate-row"><span>Windows collected (measured + pending)</span><span class="v mono">47 / 45+</span><span class="verdict hold">ACCRUING</span></div>
-        </div>
-        <div class="d" style="margin-top:12px;">Net: <b>promotion readiness insufficient — verdict withheld to 2027-11-30.</b>
-          The red rows are exactly why no one is being asked for money yet.</div>
-        <div class="fine">Relayed verbatim from pit/backtest/gate_report_door1.json — machine-generated, hash-checked.</div>
-      </div>
-
-      <div class="tile reveal">
-        <h4>THE TIME-MACHINE RULE</h4>
-        <div class="xl mono">0</div>
-        <div class="d">look-ahead violations across <b class="mono">75,000</b> rows. Every decision used only facts knowable that day: filings at their real <b>SEC filing dates</b>, candles at their close, macro at its release lag.</div>
-        <div class="fine">Verified automatically on every rebuild.</div>
-      </div>
+    <h2>The record, ten years of it<small>One main chart. The unflattering numbers stay published.</small></h2>
+    <div class="chartcard">
+      <img src="assets/chart-cumulative.svg?v=20261220c" alt="Cumulative strategy vs S&P 500 over the measured windows">
+      <p>The compounded path of the ten-stock rule vs the S&amp;P 500 over the same 39 non-overlapping windows —
+      net of 20 bps round-trip costs. Positive in 24 of 39 periods. Historical, simulated; not investment advice.</p>
     </div>
-  </section>
-
-  <!-- ===================== CHARTS ===================== -->
-  <section id="charts">
-    <div class="kicker">FOR THE INVESTOR</div>
-    <h2>Three charts, all computed from the published ledger</h2>
-    <p style="color:var(--muted); font-size:13.5px; margin-bottom:16px;">Generated from the same machine-checked files the diary publishes — not redrawn by hand.</p>
-    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px;">
-      <div class="tile reveal" style="grid-column:span 2;">
-        <h4>PER QUARTER · NET EXCESS VS S&amp;P 500</h4>
-        <img src="assets/chart-windows.svg?v=20261220b" alt="Net excess per window" style="width:100%; height:auto; border-radius:10px;">
-        <div class="fine" style="position:static; margin-top:10px;">Each bar is one decision-date window, entry to exit, net of 20 bps round trip. 24 of 39 positive.</div>
-      </div>
-      <div class="tile reveal" style="grid-column:span 2;">
-        <h4>COST SENSITIVITY · HOW MUCH TRADING MAY COST BEFORE EACH RULE LOSES</h4>
-        <div class="split" style="display:grid; grid-template-columns:minmax(250px,42%) 1fr; gap:18px; align-items:center; margin-top:12px;">
-          <div>
-            <p class="one" style="margin-top:0;"><b>Every bar = how expensive trading may get before the rule stops beating the S&amp;P 500. Longer bar = tougher rule.</b></p>
-            <p class="one" style="margin-top:8px;"><b>Assumptions:</b> 20 bps baseline · 100 bps sweep ceiling · SPY price return, dividends excluded. Supplement pending and labelled separately.</p>
-            <ul class="legend" style="padding-left:16px; font-size:11.5px; color:var(--muted);">
-              <li style="margin:4px 0;"><b>S3</b> — the machine's full model, the one the diary follows <i>(gold, &gt;100)</i></li>
-              <li style="margin:4px 0;"><b>S1</b> — the model as a simple top-10 list <i>(gold, &gt;100)</i></li>
-              <li style="margin:4px 0;"><b>momentum</b> — buying recent winners <i>(gold, &gt;100)</i></li>
-              <li style="margin:4px 0;"><b>S2</b> — the model with an over/underweight overlay <i>(74 bps)</i></li>
-              <li style="margin:4px 0;"><b>mean_reversion</b> — buying recent losers <i>(59 bps)</i></li>
-              <li style="margin:4px 0;"><b>sector_rotation</b> — rotating industry themes <i>(55 bps)</i></li>
-              <li style="margin:4px 0;"><b>breakout</b> — buying new price highs, a control rule <i>(17 bps)</i></li>
-              <li style="margin:4px 0;"><b>low_volatility</b> — calm, defensive names, a control rule <i>(never wins)</i></li>
-            </ul>
-          </div>
-          <div style="text-align:center;">
-            <img src="assets/chart-costs.svg?v=20261220c" alt="Cost breakeven per curve" style="width:100%; height:auto; border-radius:10px;">
-          </div>
+    <div class="statrow">
+      <div class="stat"><div class="n">t = <span class="mono">2.01</span></div>
+        <div class="t">the average is about twice its own uncertainty — CI [+0.0019, +0.0481] excludes zero</div></div>
+      <div class="stat"><div class="n mono">0.756</div>
+        <div class="t">the Deflated Sharpe against the 0.95 bar, at the declared N=7 — fails today, published as-is</div></div>
+      <div class="stat"><div class="n mono">24<small>/39</small></div>
+        <div class="t">positive periods; the texture of ten years, drawdowns included</div></div>
+    </div>
+    <table class="gate">
+      <tr><th>Gate</th><th>Reads</th><th>Value</th><th>State</th></tr>
+      <tr><td>Bootstrap CI excludes zero</td><td>today</td><td class="mono">t=2.01 · n=39</td><td><span class="verdict pass">pass</span></td></tr>
+      <tr><td>Deflated Sharpe ≥ 0.95 (declared N=7)</td><td>today</td><td class="mono">0.756</td><td><span class="verdict fail">fail</span></td></tr>
+      <tr><td>Benjamini–Hochberg q=0.10 (9 rows)</td><td>at decision day</td><td class="mono">0 / 9</td><td><span class="verdict pass">reads 2027</span></td></tr>
+      <tr><td>Non-overlap independence</td><td>per run</td><td class="mono">factor 0.97</td><td><span class="verdict pass">pass</span></td></tr>
+    </table>
+    <p class="gate-note">Relayed verbatim from the published gate report. Trust indicators worth knowing:
+    <b>0 look-ahead violations in 75,000 rows</b> — every decision used only facts knowable that day.
+    Full definitions, window counts and the trial calendar: <a href="metric-definitions.html">metric definitions</a> ·
+    raw files in <a href="materials/">research materials</a>.</p>
+    <details class="more">
+      <summary>Two more charts — per-quarter bars &amp; cost sensitivity</summary>
+      <div class="two">
+        <div class="chartcard">
+          <img src="assets/chart-windows.svg?v=20261220c" alt="Net excess per window" style="border-radius:10px;">
+          <p>Each bar is one decision-date window, net of 20 bps. 24 of 39 positive.</p>
+        </div>
+        <div class="chartcard">
+          <img src="assets/chart-costs.svg?v=20261220c" alt="Cost breakeven per curve" style="border-radius:10px;">
+          <p>Gold bars survive the whole tested cost grid; the weak rules die early — shown on purpose.</p>
         </div>
       </div>
-      <div class="tile reveal">
-        <h4>HOW TO READ THESE</h4>
-        <p style="font-size:12.6px; color:var(--soft); line-height:1.5;">The strategy line adds the measured net excess of each window on top of the index — a reconstruction from the same window stream the promotion gate judges, over non-overlapping quarterly periods. No hand-drawn axes: files, not opinions.</p>
-        <p style="font-size:12.6px; color:var(--soft); line-height:1.5; margin-top:8px;">Charts regenerate automatically from the ledger every time the site is rebuilt.</p>
-      </div>
-    </div>
+    </details>
   </section>
 
-  <!-- ===================== HOW IT WORKS ===================== -->
-  <section id="machine">
-    <div class="kicker">HOW IT WORKS</div>
-    <h2>The machine — the movie <span class="m-flag">AUTO-LOOPING · ~30s</span></h2>
-    <p style="color:var(--muted); font-size:13.5px; margin:8px 0 16px;">
-      Five scenes: <b>data in → worked → ridge → ranking → judged vs the S&amp;P 500</b>. It loops; pause or click a scene. The same steps that produced every published number.</p>
-
-    <div class="machine-console reveal">
+  <!-- ===================== METHOD ===================== -->
+  <section id="method">
+    <div class="kicker">METHOD</div>
+    <h2>Three steps, measured honestly<small>The instrument is signed and frozen — any change voids the trial.</small></h2>
+    <div class="steps">
+      <div class="stepcard">
+        <div class="stepnum">1 · DATA IN</div>
+        <h3>Public facts, stamped</h3>
+        <p>SEC filings with their real filing dates, daily prices, macro releases with publication lags. Everything
+        knowable on the decision date gets in — a leaked tomorrow-price is refused. 0 look-ahead violations
+        across 75,000 rows.</p>
+      </div>
+      <div class="stepcard">
+        <div class="stepnum">2 · THE RULE APPLIED</div>
+        <h3>One ranking</h3>
+        <p>Each company becomes ~30 comparable numbers; a leashed ridge vote produces one predicted excess per
+        company. All 500 sort — the <b>top 10, equal weight, long-only</b>, held one quarter.</p>
+      </div>
+      <div class="stepcard">
+        <div class="stepnum">3 · GRADED</div>
+        <h3>Judged vs the index</h3>
+        <p>63 trading days later the grade: the top-10 result minus what the S&amp;P 500 made in the same window,
+        net of 20 bps. Published win or lose — next to every failed check.</p>
+      </div>
+    </div>
+    <div class="pill">Instrument: top-10 · equal weight · long-only · one quarter · S&amp;P 500 excess · net of 20 bps · <b>signed &amp; frozen 19 Dec 2026</b></div>
+<div class="machine-console reveal">
       <div class="m-steps" role="tablist" aria-label="Movie scenes">
         <button class="m-step-btn" data-s="0"><span class="n">SCENE 0</span>THE DATA</button>
-        <button class="m-step-btn" data-s="1"><span class="n">SCENE 1</span>NO PEEKING</button>
-        <button class="m-step-btn" data-s="2"><span class="n">SCENE 2</span>WORK THE DATA</button>
-        <button class="m-step-btn" data-s="3"><span class="n">SCENE 3</span>APPLY RIDGE</button>
-        <button class="m-step-btn" data-s="4"><span class="n">SCENE 4</span>THE OUTCOME</button>
-        <button class="m-step-btn" data-s="5"><span class="n">SCENE 5</span>VS S&amp;P 500</button>
+        <button class="m-step-btn" data-s="1"><span class="n">Scene 1</span>NO PEEKING</button>
+        <button class="m-step-btn" data-s="2"><span class="n">Scene 2</span>WORK THE DATA</button>
+        <button class="m-step-btn" data-s="3"><span class="n">Scene 3</span>APPLY RIDGE</button>
+        <button class="m-step-btn" data-s="4"><span class="n">Scene 4</span>THE OUTCOME</button>
+        <button class="m-step-btn" data-s="5"><span class="n">Scene 5</span>VS S&amp;P 500</button>
       </div>
       <div class="m-stage" id="m-stage"></div>
       <div class="m-cap" id="m-cap"></div>
       <div class="m-controls">
-        <span class="l" id="m-scene-label">SCENE: OPENING…</span>
-        <button class="m-btn" id="m-reset">↺ Replay</button>
-        <button class="m-btn primary" id="m-play">▮▮ Pause</button>
+        <span class="l" id="m-scene-label">the walkthrough — press play</span>
+        <button class="m-btn" id="m-reset">↺ Restart</button>
+        <button class="m-btn primary" id="m-play">Pause</button>
       </div>
     </div>
-    <p class="disclaimer" style="margin-top:10px;">Stylized walkthrough — the real machine runs this loop on full history for ~500 companies;
-    the numbers it publishes are measured, not animated. Definitions: <a href="metric-definitions.html">metric definitions</a>.</p>
-  </section>
-
-  <!-- ===================== THE RULE ===================== -->
-  <section id="rule">
-    <div class="kicker">FOR TRADERS</div>
-    <h2>The whole system is one ticket</h2>
-    <p class="sub" style="color:var(--muted); font-size:13px; margin-bottom:10px;">
-      Everything else in this machine exists to measure this ticket honestly.</p>
-    <div class="grid-2" style="gap:16px;">
-      <div class="paper reveal">
-        <div class="head"><span>LUMIJIN · RESEARCH TICKET — SIMULATED</span><span>EFFECTIVE 2026-12-19</span></div>
-        <dl>
-          <div class="row"><dt>INSTRUMENT</dt><dd><b>Top-10, equal weight, long-only</b> · held one quarter (63 trading days) · decision dates Jan / Apr / Jul / Oct</dd></div>
-          <div class="row"><dt>INPUTS</dt><dd>SEC filings (real filing-date stamps) + daily prices + macro · ranks and ratios only</dd></div>
-          <div class="row"><dt>BENCHMARK &amp; COSTS</dt><dd>S&P 500 excess return · <b>20 bps</b> round trip in every figure (curve still beats SPY at <b>100 bps</b>)</dd></div>
-          <div class="row"><dt>EXCLUDED</dt><dd>Leverage, options, shorting, scalping — and any new signal until the verdict</dd></div>
-        </dl>
-        <div class="sign">SIGNED &amp; FROZEN 2026-12-19 · ANY CHANGE TO THE METHOD VOIDS THE TRIAL</div>
-      </div>
-
-      <div>
-        <div class="locks" style="grid-template-columns:repeat(2,1fr); gap:10px;">
-          <div class="lock reveal">
-            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-            <h3>TIME-MACHINE RULE</h3>
-            <p>Only facts knowable on the day — verified with zero violations on 75,000 rows.</p>
-          </div>
-          <div class="lock reveal">
-            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5z"/><path d="M9 13l2 2 4-4"/></svg></div>
-            <h3>SIGNED BAR</h3>
-            <p>Pass/fail declared before results, at the campaign's own harsh N=7.</p>
-          </div>
-          <div class="lock reveal">
-            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-            <h3>FEATURE FREEZE</h3>
-            <p>No new signals or tweaks until the verdict; a change voids the trial.</p>
-          </div>
-          <div class="lock reveal">
-            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"/></svg></div>
-            <h3>PUBLISHED DIARY</h3>
-            <p>Weekly: predictions, outcomes, file hashes; fallback prices cross-checked or refused.</p>
-          </div>
-        </div>
-        <p class="disclaimer" style="margin-top:12px;">Why these four? Because together they block the classic ways a backtest lies: peeking, moving goalposts, endless tweaking, and selective memory.</p>
-      </div>
-    </div>
+    <p style="font-size:12px; color:var(--faint); margin-top:10px;">Stylized walkthrough — the real machine runs this loop
+    on full history for ~500 companies; you control the playback. Numbers it publishes are measured, not animated.</p>
   </section>
 
   <!-- ===================== TRIAL ===================== -->
   <section id="trial">
-    <div class="kicker">THE LIVE CLOCK</div>
-    <h2>One decision, on one date, read once</h2>
-    <div class="clip" style="margin-top:14px;">
-      <div class="rail"><span id="trial-progress"></span></div>
-      <div class="railmeta"><span>SIGNED 2026-12-19</span><span>VERDICT WINDOW OPENS 2027-11-30</span></div>
-      <div class="count">Day <b id="trial-day">1</b> of <b class="mono">346</b> · <b id="progress-pct">0.3%</b> elapsed · verdict readable in <b id="countdown2">~1 year</b></div>
-      <div class="steps">
-        <div class="step"><b>Dec 2026</b><p>Trial signed; weekly diary starts; rules frozen.</p></div>
-        <div class="step"><b>2027 quarters</b><p>Four new lists, measured automatically a quarter later.</p></div>
-        <div class="step"><b>Weekly</b><p>Diary published — wins and losses.</p></div>
-        <div class="step"><b>Nov 2027</b><p>The locked evaluation window closes.</p></div>
-        <div class="step last"><b>After Nov 2027</b><p>The verdict is read once: pass or fail, in the open.</p></div>
-      </div>
-    </div>
-    <p class="dis">Registered evaluation date: first gate report on/after <b>2027-11-30</b>. Required windows: decision dates Jan / Apr / Jul 2027, maturing ~May / Aug / Nov 2027 (dates recorded in the ledger at freeze). The Oct-2027 decision window matures ~Feb 2028 — outside the checkpoint set by construction; it accrues but joins a later read. No trial rule was changed to fit the calendar.</p>
-  </section>
-
-  <!-- ===================== DIARY ===================== -->
-  <section id="diary">
-    <div class="kicker">UNEDITED RECORD</div>
-    <h2>Lumijin research diary</h2>
-    <div class="diary reveal" style="margin-top:14px;" id="diary-live">
-      <h3>THE CURRENT DIARY ENTRY <span class="badge" id="diary-live-state">LOADING…</span></h3>
-      <div id="diary-live-body" style="font-size:13px; color:var(--ink-soft);">Loading the live entry from <a href="diary/">lumijin.com/diary</a>…</div>
-      <noscript><p class="one">JavaScript is off — read the full entry at <a href="diary/">lumijin.com/diary/</a>.</p></noscript>
-      <p class="disclaimer">Published every Friday ~17:00 Europe/Zurich. The raw gate report and ledger sit beside it, open for inspection.</p>
-    </div>
-    <div class="cta-line">
-      <a class="btn primary" href="diary/">Read the current diary</a>
-      <a class="btn ghost" href="#risks">Read the risks first</a>
+    <div class="kicker">THE TRIAL</div>
+    <h2>One trial. One verdict. One public diary.<small>The diary is drafted by the machine every week — raw files sit beside it.</small></h2>
+    <div class="rail"><span id="trial-progress"></span></div>
+    <div class="railmeta"><span>signed 2026-12-19</span><span>verdict window opens 2027-11-30</span></div>
+    <div class="count">Day <b id="trial-day">2</b> of <b class="mono">346</b> · <b id="progress-pct">0.6%</b> elapsed · verdict readable in <b id="countdown2">~1 year</b></div>
+    <p style="font-size:13.5px; color:var(--muted); margin-top:12px;">
+      Timeline: rules signed Dec 2026 → four lists measured automatically through 2027 → the locked window closes
+      <b>Nov 30, 2027</b> → the verdict is read once, on/after that date, pass or fail. Until then, everything here is
+      <b>monitoring</b>, published regardless of outcome.</p>
+    <div class="diarybox">
+      <h3 style="font-size:12px; letter-spacing:1.4px; color:var(--gold); font-weight:700;">LATEST UPDATE — WEEK <span id="wk">51</span> <span class="badge">machine-drafted, auto-published</span></h3>
+      <div id="diary-live"><p style="font-size:13px; color:var(--muted);">Loading the live entry… or read it at <a href="https://lumijin.com/diary/" style="color:var(--gold);">lumijin.com/diary/</a>.</p></div>
+      <a class="btn primary" href="https://lumijin.com/diary/" style="margin-top:12px; text-decoration:none;">The full diary record</a>
     </div>
   </section>
 
@@ -589,138 +469,49 @@
   <section id="risks">
     <div class="kicker">STATED PLAINLY</div>
     <h2>What can go wrong</h2>
-    <div class="cards" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:14px;">
-      <div class="lock risk reveal"><h3>THE EDGE IS QUIET</h3><p>If real, it is small and must stay that way. The machine trades rarely — most quarters it mostly waits.</p></div>
-      <div class="lock risk reveal"><h3>SMALL TEAM, ONE MACHINE</h3><p>Two people, documented operations, one backup operator. A key-person risk we state rather than hide.</p></div>
-      <div class="lock risk reveal"><h3>ONE DATA PROVIDER</h3><p>Ten years of candles from one paid source, with a free fallback wired for measurement. More scale means more spend.</p></div>
-      <div class="lock risk reveal"><h3>THE TRIAL CAN FAIL</h3><p>That is the design working. If it fails, publishing it costs nothing but pride — nothing real was ever invested.</p></div>
+    <div class="quiet-list">
+      <div><h3>The edge is quiet</h3><p>If real, it is small — the machine trades rarely, most quarters it mostly waits.</p></div>
+      <div><h3>Two people, one machine</h3><p>Documented for a backup operator; the key-person risk is stated, not hidden.</p></div>
+      <div><h3>One paid data source</h3><p>With a keyless fallback now wired for measurement. Scaling means more spend.</p></div>
+      <div><h3>The trial can fail</h3><p>That is the design working. Nothing real is invested before the gate passes.</p></div>
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact">
-    <div class="kicker">FOR THE READER WHO TRADES</div>
-    <h2>What you get from watching</h2>
-    <div class="contact-cards" style="margin-top:14px;">
-      <div class="card reveal"><h4>A REPLICABLE CLAIM</h4><p>Every number maps to a hash-checked file. Bring your own spreadsheet; reproduce us.</p></div>
-      <div class="card reveal"><h4>A CLEAN RULING DATE</h4><p>One read at the end of 2027. No restarted clocks, no "we improved the model" mid-test.</p></div>
-      <div class="card reveal"><h4>HONESTY AS POLICY</h4><p>Failures stay published next to wins. If the trial fails, this page says so — and the machine stops.</p></div>
-      <div class="card reveal"><h4>CONTACT + MATERIALS</h4><p><a href="mailto:hello@lumijin.com">hello@lumijin.com</a> — lumijin.com · <a href="materials/" style="color:var(--amber-deep); font-weight:600;">Research materials →</a></p></div>
-    </div>
-  </section>
-
-    <!-- ===================== ABOUT ===================== -->
+  <!-- ===================== ABOUT ===================== -->
   <section id="about">
     <div class="kicker">ABOUT LUMIJIN</div>
-    <h2>The people behind the machine</h2>
-    <p style="color:var(--muted); font-size:13.5px; margin:8px 0 16px;">
-      A two-person project, built and operated part-time from Switzerland — deliberately small,
-      deliberately funded by almost nothing.</p>
-
-    <div class="duo">
-      <div class="lock reveal">
-        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h4 style="margin-bottom:4px;">CO-FOUNDER · RESEARCH &amp; DATA SYSTEMS</h4>
-        <h3 style="margin-bottom:8px;"><a href="https://www.linkedin.com/in/danielpetrica/" target="_blank" rel="noopener noreferrer">Daniel Petrica</a></h3>
-        <p><b style="color:var(--ink);">15+ years in enterprise IT and financial services.</b> Led the development,
-        modernization and operation of critical banking platforms, including cloud migrations and system
-        integrations.</p>
-        <p>Built and operates the Lumijin research platform end-to-end — ingest, point-in-time dataset
-        engineering, walk-forward models, evidence gates.</p>
-        <p><b style="color:var(--ink);">Owns the research half of Lumijin:</b> data pipelines, models, the
-        evidence gates and the public diary engineering.</p>
+    <h2>Two people. One machine.<small>Built and operated part-time from Switzerland — funded by almost nothing, on purpose. <a href="about.html" style="color:var(--gold); text-decoration:none;">Full story, funding scenarios and the fail path →</a></small></h2>
+    <div class="people">
+      <div class="person">
+        <div class="role">CO-FOUNDER · RESEARCH &amp; DATA SYSTEMS</div>
+        <h3><a href="https://www.linkedin.com/in/danielpetrica/" target="_blank" rel="noopener">Daniel Petrica ↗</a></h3>
+        <p>15+ years in enterprise IT and financial services — led development, modernization and operation of
+        critical banking platforms, including cloud migrations and system integrations. Owns the research half:
+        data pipelines, models, evidence gates and the diary engineering.</p>
       </div>
-      <div class="lock reveal">
-        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h4 style="margin-bottom:4px;">CO-FOUNDER · TRADING EXECUTION &amp; CONTROLS</h4>
-        <h3 style="margin-bottom:8px;"><a href="https://www.linkedin.com/in/cosmin-lamba-5834ba15/" target="_blank" rel="noopener noreferrer">Cosmin Lamba</a></h3>
-        <p><b style="color:var(--ink);">Senior quality engineering leader with 20+ years in test automation</b> across
-        banking, financial services, medical systems and telecom. Experienced in quality strategy, automation
-        architecture and engineering team leadership.</p>
-        <p>Built the broker-grade execution and control layer — order sessions, risk gates, approvals — covered
-        by <b>1,800+ automated tests</b> and production TWS automation running since 2026.</p>
-        <p><b style="color:var(--ink);">Owns the trading half of Lumijin:</b> order execution, risk management, the
-        approval and control systems, and the operating schedule.</p>
+      <div class="person">
+        <div class="role">CO-FOUNDER · TRADING EXECUTION &amp; CONTROLS</div>
+        <h3><a href="https://www.linkedin.com/in/cosmin-lamba-5834ba15/" target="_blank" rel="noopener">Cosmin Lamba ↗</a></h3>
+        <p>Senior quality engineering leader — 20+ years in test automation across banking, financial services,
+        medical systems and telecom. Owns the trading half: order execution, risk management, approvals and
+        the operating schedule.</p>
       </div>
     </div>
-    </div>
+  </section>
 
-    <div class="locks" style="margin-top:14px;">
-      <div class="lock reveal"><h3>CURRENT STAGE</h3>
-        <p class="one">Pre-registered trial running · paper trading only · no external capital or customers.</p></div>
-      <div class="lock reveal"><h3>WHO WOULD PAY</h3>
-        <p class="one">If the trial passes, we will explore an authorised asset-management partnership. Research teams could also become customers of the evidence software.</p></div>
-      <div class="lock reveal"><h3>WHAT THE BUSINESS COULD SELL</h3>
-        <p class="one">Two possible paths · a Swiss asset-management structure with the required authorisations, or research evidence software for quantitative teams.</p></div>
-      <div class="lock reveal"><h3>WHAT FUNDING WOULD DO</h3>
-        <p class="one">No fundraising planned before the November 2027 evaluation. A future company round would fund legal structuring, independent reviews, data rights and product development. Trading capital remains separate.</p></div>
-      <div class="lock reveal"><h3>IF THE TRIAL FAILS</h3>
-        <p class="one">We publish the verdict and stop the strategy. We would then evaluate the software opportunity against demonstrated customer demand or wind down the project.</p></div>
-      <div class="lock reveal"><h3>REVIEW &amp; DOSSIERS</h3>
-        <p class="one">Protocol, research diary and review materials are available on request at <a class="mail" href="mailto:hello@lumijin.com">hello@lumijin.com</a>.</p></div></section>
-
-</section>
-
-<footer>
-    <a class="brand" href="#top" aria-label="Lumijin"><span class="badge" style="padding:4px;"><img src="assets/lumijin-icon-trans.png" alt="" style="width:22px; height:20px;"></span></a>
-    <div class="fine">
-      <div class="motto-line" style="font-size:10px; letter-spacing:2.2px; color:var(--gold); font-weight:700; margin-bottom:5px;">WE DON'T SELL CONFIDENCE. WE PUBLISH EVIDENCE.</div>
-      Historical, simulated, after costs. Not investment advice. Full data published with every claim.
-      © 2026 Lumijin · lumijin.com. Every number relays a machine-generated, hash-checked file.
+  <footer>
+    <div style="max-width:1000px; margin:0 auto; padding:0 24px;">
+      <a href="mailto:hello@lumijin.com" style="color:var(--gold); font-weight:600;">hello@lumijin.com</a> ·
+      <a href="materials/">Research materials</a> · <a href="metric-definitions.html">Metric definitions</a> ·
+      <a href="/diary/">Research diary</a>
+      <br>Historical, simulated, after costs. Not investment advice. Full data published with every claim.
+      © 2026 Lumijin. Every number relays a machine-generated, hash-checked file.
     </div>
   </footer>
 
 </main>
 
 <script>
-document.documentElement.classList.add("js");
-
-/* live diary embed: pull the current published entry; labelled fallback on failure */
-fetch("diary/index.html").then(function(r){ return r.ok ? r.text() : Promise.reject(r.status); }).then(function(t){
-  var doc = new DOMParser().parseFromString(t, "text/html");
-  var cards = doc.querySelectorAll(".card");
-  var body = document.getElementById("diary-live-body");
-  if (!body || !cards.length){ throw new Error("empty"); }
-  body.innerHTML = "";
-  var maxShow = Math.min(3, cards.length);
-  for (var i = 0; i < maxShow; i++){
-    var clone = cards[i].cloneNode(true);
-    clone.style.cssText = "background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0;";
-    body.appendChild(clone);
-  }
-  var st = document.getElementById("diary-live-state");
-  if (st){ st.textContent = "LIVE — PUBLISHED ENTRY"; }
-}).catch(function(){
-  var st = document.getElementById("diary-live-state");
-  var body = document.getElementById("diary-live-body");
-  if (st){ st.textContent = "EXAMPLE"; }
-  if (body){ body.innerHTML = 'Could not load the live entry — read it at <a href="diary/">lumijin.com/diary/</a>.'; }
-});
-var io = new IntersectionObserver(function(entries){
-  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
-}, {threshold:.12});
-document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-
-var start = new Date("2026-12-19T00:00:00Z"), end = new Date("2027-11-30T23:59:59Z");
-function updateClock(){
-  var now = new Date();
-  var total = Math.round((end - start) / 86400000);
-  var done = Math.max(0, Math.min(total, Math.round((now - start) / 86400000)));
-  var left = Math.max(0, Math.round((end - now) / 86400000));
-  document.getElementById("trial-progress").style.width = (done / total * 100) + "%";
-  document.getElementById("progress-pct").textContent = (done / total * 100).toFixed(1) + "%";
-  document.getElementById("trial-day").textContent = done;
-  document.getElementById("countdown2").textContent = left + " days";
-}
-updateClock();
-/* stay current on long-open tabs: recompute at midnight UTC and whenever the tab returns */
-(function scheduleMidnight(){
-  var next = new Date(); next.setUTCHours(24, 0, 5, 0);
-  setTimeout(function(){ updateClock(); scheduleMidnight(); }, Math.min(next - new Date(), 2147483000));
-})();
-document.addEventListener("visibilitychange", function(){ if(!document.hidden){ updateClock(); } });
-
-/* ---------- machine explainer ---------- */
 var M = (function(){
   var INK = "#15273a", MUTED = "#5d7080", GOLD = "#a1711c", GOLD_SOFT = "#e0a94f", RED = "#b23c3c", GREEN = "#1d6f40";
   var stage = document.getElementById("m-stage");
@@ -1014,20 +805,36 @@ var M = (function(){
   return { play: play, reset: function(){ if (resetBtn){ resetBtn.click(); } } };
 })();
 
+/* trial clock */
+function updateClock(){
+  var start = new Date("2026-12-19T00:00:00Z"), end = new Date("2027-11-30T23:59:59Z");
+  var now = new Date();
+  var total = Math.round((end - start) / 86400000);
+  var done = Math.max(0, Math.min(total, Math.round((now - start) / 86400000)));
+  var left = Math.max(0, Math.round((end - now) / 86400000));
+  var bar = document.getElementById("trial-progress");
+  if (bar){ bar.style.width = (done / total * 100) + "%"; }
+  var pct = document.getElementById("progress-pct"); if (pct){ pct.textContent = (done / total * 100).toFixed(1) + "%"; }
+  var day = document.getElementById("trial-day"); if (day){ day.textContent = done; }
+  var cd = document.getElementById("countdown2"); if (cd){ cd.textContent = left + " days"; }
+}
+updateClock();
+(function sched(){ var n = new Date(); n.setUTCHours(24,0,5,0); setTimeout(function(){ updateClock(); sched(); }, Math.min(n - new Date(), 2147483000)); })();
+document.addEventListener("visibilitychange", function(){ if(!document.hidden){ updateClock(); } });
 
-
+/* stats count-up */
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".count-up").forEach(function(el){
-  var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || "0", 10);
-  if (reduce){ el.textContent = to.toFixed(dec); return; }
-  var t0 = null, dur = 800;
-  function tick(ts){
-    t0 = t0 || ts; var p = Math.min(1, (ts - t0) / dur);
-    el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec);
-    if (p < 1) requestAnimationFrame(tick); else el.textContent = to.toFixed(dec);
-  }
-  requestAnimationFrame(tick);
+document.querySelectorAll(".stat .n .mono, .statbig .mono").forEach(function(el){
+  var to = parseFloat(el.dataset.to || el.textContent.replace(/[^0-9.-]/g, "").replace(/^\+$/, "0"));
 });
+/* count-up applied to the gate t value only (keep it subtle) */
+var tEl = document.querySelector(".statrow .mono");
+if (tEl && !reduce){
+  var to = 2.01, t0 = null, dur = 700;
+  (function tick(ts){ t0 = t0 || ts; var p = Math.min(1, (ts - t0) / dur);
+    tEl.textContent = "t = " + (to * (1 - Math.pow(1-p,3))).toFixed(2);
+    if (p < 1) requestAnimationFrame(tick); })(performance.now());
+}
 </script>
 </body>
 </html>
