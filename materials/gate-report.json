@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-20T12:51:13.656312+00:00",
+  "engine": "pit_gate_report",
+  "gate_marker": 1.5,
+  "horizons": {
+    "21": {
+      "metric_realized_rank_ic": {
+        "metric": "realized_rank_ic",
+        "unit": "spearman",
+        "gate_t_stat": 1.5,
+        "n": 118,
+        "mean": 0.004883,
+        "ci_low": -0.027277,
+        "ci_high": 0.040785,
+        "ci_excludes_zero": false,
+        "t_stat": 0.285,
+        "positive_share": 0.449,
+        "t_gate": "realized_rank_ic: t=0.285 vs 1.5 -> FAIL"
+      },
+      "metric_top_minus_bottom_decile": {
+        "metric": "top_minus_bottom_decile",
+        "unit": "fraction/month",
+        "gate_t_stat": 1.5,
+        "n": 118,
+        "mean": 0.002323,
+        "ci_low": -0.006513,
+        "ci_high": 0.012083,
+        "ci_excludes_zero": false,
+        "t_stat": 0.491,
+        "positive_share": 0.483,
+        "t_gate": "top_minus_bottom_decile: t=0.491 vs 1.5 -> FAIL"
+      },
+      "metric_long_only_top10_excess": {
+        "metric": "long_only_top10_net_excess",
+        "unit": "of $1M/month",
+        "gate_t_stat": 1.5,
+        "n": 118,
+        "mean": 0.009271,
+        "ci_low": 0.000316,
+        "ci_high": 0.019205,
+        "ci_excludes_zero": true,
+        "t_stat": 1.893,
+        "positive_share": 0.542,
+        "t_gate": "long_only_top10_net_excess: t=1.893 vs 1.5 -> PASS"
+      }
+    },
+    "63": {
+      "metric_realized_rank_ic": {
+        "metric": "realized_rank_ic",
+        "unit": "spearman",
+        "gate_t_stat": 1.5,
+        "n": 39,
+        "mean": 0.00794,
+        "ci_low": -0.035462,
+        "ci_high": 0.054372,
+        "ci_excludes_zero": false,
+        "t_stat": 0.338,
+        "positive_share": 0.487,
+        "t_gate": "realized_rank_ic: t=0.338 vs 1.5 -> FAIL"
+      },
+      "metric_top_minus_bottom_decile": {
+        "metric": "top_minus_bottom_decile",
+        "unit": "fraction/month",
+        "gate_t_stat": 1.5,
+        "n": 39,
+        "mean": 0.015501,
+        "ci_low": -0.00825,
+        "ci_high": 0.040427,
+        "ci_excludes_zero": false,
+        "t_stat": 1.195,
+        "positive_share": 0.513,
+        "t_gate": "top_minus_bottom_decile: t=1.195 vs 1.5 -> FAIL"
+      },
+      "metric_long_only_top10_excess": {
+        "metric": "long_only_top10_net_excess",
+        "unit": "of $1M/month",
+        "gate_t_stat": 1.5,
+        "n": 39,
+        "mean": 0.024784,
+        "ci_low": 0.001932,
+        "ci_high": 0.048109,
+        "ci_excludes_zero": true,
+        "t_stat": 2.012,
+        "positive_share": 0.615,
+        "t_gate": "long_only_top10_net_excess: t=2.012 vs 1.5 -> PASS"
+      }
+    },
+    "126": {
+      "metric_realized_rank_ic": {
+        "metric": "realized_rank_ic",
+        "unit": "spearman",
+        "gate_t_stat": 1.5,
+        "n": 19,
+        "mean": 0.016394,
+        "ci_low": -0.055547,
+        "ci_high": 0.097993,
+        "ci_excludes_zero": false,
+        "t_stat": 0.418,
+        "positive_share": 0.526,
+        "t_gate": "realized_rank_ic: t=0.418 vs 1.5 -> FAIL"
+      },
+      "metric_top_minus_bottom_decile": {
+        "metric": "top_minus_bottom_decile",
+        "unit": "fraction/month",
+        "gate_t_stat": 1.5,
+        "n": 19,
+        "mean": 0.048543,
+        "ci_low": -0.002974,
+        "ci_high": 0.108641,
+        "ci_excludes_zero": false,
+        "t_stat": 1.709,
+        "positive_share": 0.684,
+        "t_gate": "top_minus_bottom_decile: t=1.709 vs 1.5 -> PASS"
+      },
+      "metric_long_only_top10_excess": {
+        "metric": "long_only_top10_net_excess",
+        "unit": "of $1M/month",
+        "gate_t_stat": 1.5,
+        "n": 19,
+        "mean": 0.038164,
+        "ci_low": -0.017894,
+        "ci_high": 0.094184,
+        "ci_excludes_zero": false,
+        "t_stat": 1.327,
+        "positive_share": 0.632,
+        "t_gate": "long_only_top10_net_excess: t=1.327 vs 1.5 -> FAIL"
+      }
+    }
+  },
+  "segment_positivity": {
+    "reference_threshold": 0.6,
+    "reference_source": "external MIT-style trader-skill review (>=60% of OOS segments positive); recorded for comparison only, not a gate here",
+    "horizons": {
+      "21": {
+        "realized_rank_ic": {
+          "positive_windows": 53,
+          "n_windows": 118,
+          "share": 0.449
+        },
+        "top_minus_bottom_decile": {
+          "positive_windows": 57,
+          "n_windows": 118,
+          "share": 0.483
+        },
+        "long_only_top10_excess": {
+          "positive_windows": 64,
+          "n_windows": 118,
+          "share": 0.542
+        }
+      },
+      "63": {
+        "realized_rank_ic": {
+          "positive_windows": 19,
+          "n_windows": 39,
+          "share": 0.487
+        },
+        "top_minus_bottom_decile": {
+          "positive_windows": 20,
+          "n_windows": 39,
+          "share": 0.513
+        },
+        "long_only_top10_excess": {
+          "positive_windows": 24,
+          "n_windows": 39,
+          "share": 0.615
+        }
+      },
+      "126": {
+        "realized_rank_ic": {
+          "positive_windows": 10,
+          "n_windows": 19,
+          "share": 0.526
+        },
+        "top_minus_bottom_decile": {
+          "positive_windows": 13,
+          "n_windows": 19,
+          "share": 0.684
+        },
+        "long_only_top10_excess": {
+          "positive_windows": 12,
+          "n_windows": 19,
+          "share": 0.632
+        }
+      }
+    },
+    "note": "Diagnostic share of positive windows per realized stream. Never feeds the verdict \u2014 this report's criteria stay t/CI/DSR."
+  },
+  "fdr_benjamini_hochberg": {
+    "method": "benjamini_hochberg_step_up",
+    "q": 0.1,
+    "m": 9,
+    "critical_value": null,
+    "n_survive": 0,
+    "entries": [
+      {
+        "name": "H63:long_only_top10_excess",
+        "t_stat": 2.012,
+        "n_windows": 39,
+        "p_two_sided": 0.05134895138432423,
+        "bh_rank": 1,
+        "passes_fdr": false
+      },
+      {
+        "name": "H21:long_only_top10_excess",
+        "t_stat": 1.893,
+        "n_windows": 118,
+        "p_two_sided": 0.06082835362754484,
+        "bh_rank": 2,
+        "passes_fdr": false
+      },
+      {
+        "name": "H126:top_minus_bottom_decile",
+        "t_stat": 1.709,
+        "n_windows": 19,
+        "p_two_sided": 0.10463579367590799,
+        "bh_rank": 3,
+        "passes_fdr": false
+      },
+      {
+        "name": "H126:long_only_top10_excess",
+        "t_stat": 1.327,
+        "n_windows": 19,
+        "p_two_sided": 0.2010970108921748,
+        "bh_rank": 4,
+        "passes_fdr": false
+      },
+      {
+        "name": "H63:top_minus_bottom_decile",
+        "t_stat": 1.195,
+        "n_windows": 39,
+        "p_two_sided": 0.23949215004636937,
+        "bh_rank": 5,
+        "passes_fdr": false
+      },
+      {
+        "name": "H21:top_minus_bottom_decile",
+        "t_stat": 0.491,
+        "n_windows": 118,
+        "p_two_sided": 0.6243461594294341,
+        "bh_rank": 6,
+        "passes_fdr": false
+      },
+      {
+        "name": "H126:realized_rank_ic",
+        "t_stat": 0.418,
+        "n_windows": 19,
+        "p_two_sided": 0.6808913770819451,
+        "bh_rank": 7,
+        "passes_fdr": false
+      },
+      {
+        "name": "H63:realized_rank_ic",
+        "t_stat": 0.338,
+        "n_windows": 39,
+        "p_two_sided": 0.7372234614600646,
+        "bh_rank": 8,
+        "passes_fdr": false
+      },
+      {
+        "name": "H21:realized_rank_ic",
+        "t_stat": 0.285,
+        "n_windows": 118,
+        "p_two_sided": 0.776148012317092,
+        "bh_rank": 9,
+        "passes_fdr": false
+      }
+    ],
+    "note": "Family = the horizon x realized-stream t-tests this report prints (three horizons x three streams). p-values are exact Student-t on n-1 window df (closed-form beta function, no normal approx). FDR controls the FALSE-DISCOVERY RATE among these parallel tests; like the DSR it can only remove evidence, and it inherits each stream's overlap caveat.",
+    "excluded_no_t": {}
+  },
+  "deflated_sharpe": {
+    "21": {
+      "stream": "long_only_top10_net_excess_vs_spy",
+      "unit": "USD/month (Sharpe is scale-invariant)",
+      "series_independence": {
+        "stride_calendar_days": 31.0,
+        "step_trading_days_approx": 22.14,
+        "overlap_factor": 0.948,
+        "independent": true,
+        "reason": "step covers the horizon"
+      },
+      "n_trials": 7,
+      "n_trials_source": "cli",
+      "observed_sharpe": 0.175,
+      "observed_sharpe_annualised": 0.6063,
+      "expected_max_sharpe": 0.1286,
+      "n_observations": 118,
+      "skew": 0.9385,
+      "kurtosis_raw": 6.3788,
+      "sr_variance": 0.00860326,
+      "sr_variance_source": "iid_floor_wins_over_measured",
+      "z": 0.5357,
+      "dsr": 0.7039,
+      "passes": false,
+      "note": "Per-period Sharpe, never annualised. DSR is the probability the Sharpe survives N independent trials; it can only remove evidence.",
+      "sr_variance_floor_iid": 0.00860326,
+      "sr_variance_measured_candidate": 0.00525024
+    },
+    "63": {
+      "stream": "long_only_top10_net_excess_vs_spy",
+      "unit": "USD/month (Sharpe is scale-invariant)",
+      "series_independence": {
+        "stride_calendar_days": 91.0,
+        "step_trading_days_approx": 65.0,
+        "overlap_factor": 0.969,
+        "independent": true,
+        "reason": "step covers the horizon"
+      },
+      "n_trials": 7,
+      "n_trials_source": "cli",
+      "observed_sharpe": 0.3264,
+      "observed_sharpe_annualised": 1.1305,
+      "expected_max_sharpe": 0.2278,
+      "n_observations": 39,
+      "skew": 1.0015,
+      "kurtosis_raw": 4.4569,
+      "sr_variance": 0.02697151,
+      "sr_variance_source": "iid_floor_wins_over_measured",
+      "z": 0.6949,
+      "dsr": 0.7564,
+      "passes": false,
+      "note": "Per-period Sharpe, never annualised. DSR is the probability the Sharpe survives N independent trials; it can only remove evidence.",
+      "sr_variance_floor_iid": 0.02697151,
+      "sr_variance_measured_candidate": 0.00525024
+    },
+    "126": {
+      "stream": "long_only_top10_net_excess_vs_spy",
+      "unit": "USD/month (Sharpe is scale-invariant)",
+      "series_independence": {
+        "stride_calendar_days": 182.0,
+        "step_trading_days_approx": 130.0,
+        "overlap_factor": 0.969,
+        "independent": true,
+        "reason": "step covers the horizon"
+      },
+      "n_trials": 7,
+      "n_trials_source": "cli",
+      "observed_sharpe": 0.3127,
+      "observed_sharpe_annualised": 1.0831,
+      "expected_max_sharpe": 0.3254,
+      "n_observations": 19,
+      "skew": 0.5256,
+      "kurtosis_raw": 2.6037,
+      "sr_variance": 0.05506887,
+      "sr_variance_source": "iid_floor_wins_over_measured",
+      "z": -0.0579,
+      "dsr": 0.4769,
+      "passes": false,
+      "note": "Per-period Sharpe, never annualised. DSR is the probability the Sharpe survives N independent trials; it can only remove evidence.",
+      "sr_variance_floor_iid": 0.05506887,
+      "sr_variance_measured_candidate": 0.00525024
+    }
+  },
+  "deflation_provenance": {
+    "n_trials": 7,
+    "n_trials_source": "cli",
+    "measured_horizons": 3,
+    "sr_variance_selection": "suite_curves_measured",
+    "sr_variance_measured": {
+      "n_curves": 7,
+      "curves": {
+        "S1": 0.727292926838062,
+        "S2": 0.6891674625492612,
+        "S3": 0.830199158714264,
+        "momentum": 0.8987210960503895,
+        "mean_reversion": 0.7467914895380625,
+        "low_volatility": 0.6553686149261475,
+        "sector_rotation": 0.8523800732295745
+      },
+      "annual_population_variance": 0.00700032,
+      "monthly_equivalent_variance": 0.00525024,
+      "conversion": "Var(monthly-scale) = (3/4) x Var(annualised): SR_m = sqrt(3) x SR_q and Var(SR_ann) = 4 x Var(SR_q); population moments across the candidate curves",
+      "source": "data/strategy_suite/summary.json"
+    },
+    "note": "N counts the horizon selection this report performs. The wider research program tried more (features, alphas, fold rules, weighting), so this deflation is WEAKER than the true search: treat the DSR as an upper bound on the honest probability, and pass --n-trials to be harsher. sr_variance is measured across the suite's candidate curves (same 40-quarter windows, 20 bps) \u2014 floored per horizon at the estimator's own iid sampling variance (max rule), so measured dispersion can only tighten the deflation, never loosen it; the (candidate x parameter) family that produced the DSRd stream is deliberately NOT double-counted as n_trials."
+  },
+  "_126d_vs_63d_ic_difference": {
+    "question": "126d mean realized IC minus 63d mean realized IC",
+    "observed": 0.008454,
+    "n63": 39,
+    "n126": 19,
+    "ci_low": -0.074181,
+    "ci_high": 0.100841,
+    "note": "Overlap is audited from the ledger's freeze dates: H21 step 22.14 td vs 21 td horizon (factor 0.948); H63 step 65.0 td vs 63 td horizon (factor 0.969); H126 step 130.0 td vs 126 td horizon (factor 0.969)."
+  },
+  "verdict": "H126 (19 windows): 1/3 evidence metrics pass the t>=1.5 marker (top_minus_bottom_decile). Deflated Sharpe on the 19-window monthly P&L stream: SR=0.3127 vs E[max over N=7]=0.3254 -> DSR=0.4769 (fails the 0.95 bar). Benjamini-Hochberg (q=0.1) across the 9-entry family: 0 survive \u2014 none. Still not a promotion \u2014 long-only book evidence and the locked window remain the arbiters.",
+  "limits": [
+    "Evidence on walk-forward + realized replay windows; the locked window 2026-12-01 -> 2027-11-30 is untouched and single-use.",
+    "The formal promotion gates (strategies.yaml) apply to engine books vs benchmark \u2014 this report applies t=1.5 informationally.",
+    "Window overlap is audited per horizon from the ledger's freeze dates; streams with overlap_factor > 1.05 get no DSR and their CIs are optimistic.",
+    "DSR assumes a per-period (monthly) non-overlapping series and an iid-normal Sharpe variance; it can only remove evidence.",
+    "The FDR block reads the printed t-tests as one parallel family; it can only demote their t-marker passes, never promote a stream.",
+    "Segment positivity is diagnostic; the >=60% reference is an external panel's calibration, not a gate.",
+    "Research evidence, not trading advice."
+  ]
+}

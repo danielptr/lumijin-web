@@ -203,6 +203,7 @@
       <a href="#trial">The trial</a>
       <a href="diary/">Diary</a>
       <a href="#risks">Risks</a>
+      <a href="materials/">Materials</a>
       <a href="#about">About</a>
     </nav>
     <a class="cta" href="#trial">Follow the clock</a>
@@ -223,8 +224,8 @@
       <a class="btn primary" href="#evidence">See the evidence</a>
       <a class="btn ghost" href="diary/">Watch the verdict — the weekly diary</a>
     </div>
-    <p class="meta"><b>+2.48%</b> vs the market, 39 quarters, after costs<span class="sep">|</span>
-      <b>185</b> measurement windows published<span class="sep">|</span>
+    <p class="meta"><b>+2.48%</b> mean net excess per quarter, 39 historical-simulation windows<span class="sep">|</span>
+      <b>185</b> measurement records published (2016→2026)<span class="sep">|</span>
       <b>0</b> look-ahead violations in 75,000 rows</p>
       </div>
       <div class="mark-hero" aria-hidden="true">
@@ -248,13 +249,16 @@
 
     <div class="bento">
       <div class="tile a1 reveal">
-        <h4>THE RESULT · 39 SEQUENTIAL QUARTERS · NET OF 20 BPS</h4>
+        <h4>THE RESULT · HISTORICAL SIMULATION · 39 SEQUENTIAL QUARTERS · NET OF 20 BPS</h4>
         <div class="statbig">+<span class="count-up" data-to="2.48" data-dec="2">0.00</span><small>% vs S&P 500</small></div>
         <img src="assets/chart-cumulative.svg" alt="Cumulative strategy vs S&P 500" style="width:100%; height:auto; margin-top:12px; border-radius:12px; border:1px solid #e0e6ea;">
         <div class="d">Compounded over the same <b class="mono">39</b> windows: <b class="mono">CHF 100 → 854</b> for the top-10 rule
-          versus <b class="mono">SPY → 364</b> — the measured net excess, reinvested each quarter.
-          Positive in <b class="mono">24 of 39</b> periods (<b class="mono">61.5%</b>).</div>
-        <div class="fine" style="position:static; margin-top:10px;">Historical, simulated, after costs. S&P 500 price return (dividends excluded — stated so you don't have to ask).</div>
+          versus <b class="mono">SPY → 364</b> — the registered net excess, reinvested each quarter.
+          Positive in <b class="mono">24 of 39</b> periods (<b class="mono">61.5%</b>).
+          <a href="metric-definitions.html" style="color:var(--gold); font-weight:600;">Definitions &amp; assumptions →</a></div>
+        <div class="fine" style="position:static; margin-top:10px;"><b>Labels:</b> this tile is a <b>historical simulation</b> (CHF-illustrative, compounded (1+SPY return)×(1+net excess), dividends excluded, 20 bps in every figure).
+        <b>+2.48% per quarter is the arithmetic mean of the stream;</b> the compounded path equals a geometric +5.65%/quarter.
+        Definitions, units, period and sources: <a href="metric-definitions.html">metric-definitions</a>.</div>
       </div>
 
       <div class="tile reveal">
@@ -278,7 +282,7 @@
           <div class="gate-row"><span>Deflated Sharpe ≥ 0.95 (declared N=7)</span><span class="v mono">0.756</span><span class="verdict fail">FAIL</span></div>
           <div class="gate-row"><span>Benjamini–Hochberg q=0.10</span><span class="v mono">0 / 9 survive</span><span class="verdict hold">AT DECISION DAY</span></div>
           <div class="gate-row"><span>Non-overlap independence audit</span><span class="v mono">0.97</span><span class="verdict pass">PASS</span></div>
-          <div class="gate-row"><span>Windows accumulated</span><span class="v mono">47 / 45+</span><span class="verdict hold">ACCRUING</span></div>
+          <div class="gate-row"><span>Windows collected (measured + pending)</span><span class="v mono">47 / 45+</span><span class="verdict hold">ACCRUING</span></div>
         </div>
         <div class="d" style="margin-top:12px;">Net: <b>promotion readiness insufficient — verdict withheld to 2027-11-30.</b>
           The red rows are exactly why no one is being asked for money yet.</div>
@@ -308,7 +312,8 @@
       <div class="tile reveal" style="grid-column:span 2;">
         <h4>COST SENSITIVITY · HOW MUCH TRADING MAY COST BEFORE EACH RULE LOSES</h4>
         <img src="assets/chart-costs.svg" alt="Cost breakeven per curve" style="width:100%; height:auto; border-radius:10px;">
-        <p class="one" style="margin-top:10px;"><b>How to read it:</b> we charged every strategy a fee per buy+sell round trip and raised the fee.
+        <p class="one" style="margin-top:10px;"><b>Assumptions:</b> 20 bps round trip is the comparability baseline; 100 bps is the sweep ceiling (values above are "censored", stated as &gt;100); the benchmark is the S&amp;P 500 price return, <b>dividends excluded</b>. A dividend-inclusive supplement is pending data and will be labelled separately when available.</p>
+        <p class="one" style="margin-top:8px;"><b>How to read it:</b> we charged every strategy a fee per buy+sell round trip and raised the fee.
         The bar shows where the strategy stops beating the S&amp;P 500. <b>The longer the bar, the tougher the strategy.</b>
         100 bps = 1% per round trip — about ten times what the machine actually pays.</p>
         <p class="one">The three gold bars never stop in the whole test — the true limit is above 100 bps.
@@ -386,26 +391,21 @@
         <div class="step last"><b>After Nov 2027</b><p>The verdict is read once: pass or fail, in the open.</p></div>
       </div>
     </div>
+    <p class="dis">Registered evaluation date: first gate report on/after <b>2027-11-30</b>. Required windows: decision dates Jan / Apr / Jul 2027, maturing ~May / Aug / Nov 2027 (dates recorded in the ledger at freeze). The Oct-2027 decision window matures ~Feb 2028 — outside the checkpoint set by construction; it accrues but joins a later read. No trial rule was changed to fit the calendar.</p>
   </section>
 
   <!-- ===================== DIARY ===================== -->
   <section id="diary">
     <div class="kicker">UNEDITED RECORD</div>
     <h2>Lumijin research diary</h2>
-    <div class="diary reveal" style="margin-top:14px;">
-      <h3>WEEK 46 — 14–20 DEC 2026 <span class="badge">SAMPLE — MACHINE DRAFT</span></h3>
-      <dl>
-        <dt>TRIAL STATUS</dt><dd>Registered 2026-12-19; feature freeze in force.</dd>
-        <dt>OBSERVATION PERIOD</dt><dd>2026-07-31 → 2026-10-31 quarter measured through Dec; one window (Nov 2026) awaiting month-end candles.</dd>
-        <dt>RESULTS THIS WEEK</dt><dd>No new window outcomes. Diary, ledger and gate report unchanged this week.</dd>
-        <dt>BENCHMARK</dt><dd>S&P 500 price return; dividend disclaimer applies.</dd>
-        <dt>FAILURES / MISSES</dt><dd>None new; promotion checks remain "not passed" by design.</dd>
-        <dt>NEXT MILESTONE</dt><dd>Quarter-close freeze (2026-12-31); decision-date list 2027-01-29.</dd>
-      </dl>
-      <p class="disclaimer">Historical, after costs, not investment advice, full data published. Simulated results are not the same as actual trading.</p>
+    <div class="diary reveal" style="margin-top:14px;" id="diary-live">
+      <h3>THE CURRENT DIARY ENTRY <span class="badge" id="diary-live-state">LOADING…</span></h3>
+      <div id="diary-live-body" style="font-size:13px; color:var(--ink-soft);">Loading the live entry from <a href="diary/">lumijin.com/diary</a>…</div>
+      <noscript><p class="one">JavaScript is off — read the full entry at <a href="diary/">lumijin.com/diary/</a>.</p></noscript>
+      <p class="disclaimer">Published every Friday ~17:00 Europe/Zurich. The raw gate report and ledger sit beside it, open for inspection.</p>
     </div>
     <div class="cta-line">
-      <a class="btn primary" href="#">Subscribe to the weekly diary <span style="opacity:.55;">(placeholder)</span></a>
+      <a class="btn primary" href="diary/">Read the current diary</a>
       <a class="btn ghost" href="#risks">Read the risks first</a>
     </div>
   </section>
@@ -430,7 +430,7 @@
       <div class="card reveal"><h4>A REPLICABLE CLAIM</h4><p>Every number maps to a hash-checked file. Bring your own spreadsheet; reproduce us.</p></div>
       <div class="card reveal"><h4>A CLEAN RULING DATE</h4><p>One read at the end of 2027. No restarted clocks, no "we improved the model" mid-test.</p></div>
       <div class="card reveal"><h4>HONESTY AS POLICY</h4><p>Failures stay published next to wins. If the trial fails, this page says so — and the machine stops.</p></div>
-      <div class="card reveal"><h4>CONTACT</h4><p><a href="mailto:hello@lumijin.com">hello@lumijin.com</a> — lumijin.com</p></div>
+      <div class="card reveal"><h4>CONTACT + MATERIALS</h4><p><a href="mailto:hello@lumijin.com">hello@lumijin.com</a> — lumijin.com · <a href="materials/" style="color:var(--amber-deep); font-weight:600;">Research materials →</a></p></div>
     </div>
   </section>
 
@@ -499,6 +499,28 @@
 
 <script>
 document.documentElement.classList.add("js");
+
+/* live diary embed: pull the current published entry; labelled fallback on failure */
+fetch("diary/index.html").then(function(r){ return r.ok ? r.text() : Promise.reject(r.status); }).then(function(t){
+  var doc = new DOMParser().parseFromString(t, "text/html");
+  var cards = doc.querySelectorAll(".card");
+  var body = document.getElementById("diary-live-body");
+  if (!body || !cards.length){ throw new Error("empty"); }
+  body.innerHTML = "";
+  var maxShow = Math.min(3, cards.length);
+  for (var i = 0; i < maxShow; i++){
+    var clone = cards[i].cloneNode(true);
+    clone.style.cssText = "background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0;";
+    body.appendChild(clone);
+  }
+  var st = document.getElementById("diary-live-state");
+  if (st){ st.textContent = "LIVE — PUBLISHED ENTRY"; }
+}).catch(function(){
+  var st = document.getElementById("diary-live-state");
+  var body = document.getElementById("diary-live-body");
+  if (st){ st.textContent = "EXAMPLE"; }
+  if (body){ body.innerHTML = 'Could not load the live entry — read it at <a href="diary/">lumijin.com/diary/</a>.'; }
+});
 var io = new IntersectionObserver(function(entries){
   entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
 }, {threshold:.12});

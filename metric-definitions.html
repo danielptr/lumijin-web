@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumijin — metric definitions</title>
+<link rel="icon" type="image/png" href="https://lumijin.com/assets/lumijin-icon-trans.png">
+<style>
+  :root{--bg:#fbfaf7;--panel:#f5f7f9;--line:#e2e8ee;--line-dark:#c9d3dc;--ink:#15273a;--muted:#5d7080;--amber-deep:#8f5c14;--amber-bright:#e0a94f;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Verdana,sans-serif;line-height:1.55;font-size:14px}
+  main{max-width:900px;margin:0 auto;padding:0 22px 48px}
+  header{padding:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+  .logo img{width:26px;height:26px;display:block}
+  .logo b{font-size:15px;color:var(--ink)}
+  a.back{font-size:12.5px;color:var(--amber-deep)}
+  h1{font-size:25px;letter-spacing:-.02em;margin:12px 0 4px}
+  p.sub{font-size:12.5px;color:var(--muted)}
+  h3{font-size:11px;letter-spacing:1.6px;color:var(--amber-deep);margin:22px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:12px}
+  .card p{margin:6px 0}
+  .card b{color:var(--ink)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--panel);padding:1px 5px;border-radius:4px}
+  dl{display:grid;grid-template-columns:200px 1fr;gap:7px 16px}
+  dt{color:var(--muted);font-size:11px;letter-spacing:.8px}
+  .dis{font-size:10.5px;color:var(--muted);margin-top:14px}
+</style></head><body><main>
+<header>
+  <a class="logo" href="https://lumijin.com/"><img src="https://lumijin.com/assets/lumijin-icon-trans.png" alt="Lumijin"><b>lumijin</b></a>
+  <a class="back" href="https://lumijin.com/">← evidence page</a>
+</header>
+<h1>Metric definitions &amp; trial calendar</h1>
+<p class="sub">Every figure displayed on the homepage, with its definition, unit, observation period and source. Last reconciled against source records: 2026-12-20.</p>
+
+<h3>THE WINDOW LEDGER — WHY THREE DIFFERENT COUNTS</h3>
+<div class="card">
+  <p><b>185 measurement windows (all horizons)</b> — every measurement record in the ledger
+  <code>pit/replay_history.json</code>, across three horizons (21, 63 and 126 trading days) and
+  several campaign batches, spanning 2016-10-31 → 2026-11-30. Scope: full panel history.</p>
+  <p><b>39 quarterly observations (measured)</b> — the subset the trial judges: horizon-63 windows,
+  measured, non-overlapping (independence audited, factor 0.97), 2016 → 2026. Source of the t=2.01
+  and the +2.48% figure. <b>Unit used on the homepage:</b> per-window net excess as a fraction of a
+  fixed CHF 1,000,000 book, net of 20 bps round-trip costs.</p>
+  <p><b>47 accumulated / 8 pending (horizon-63)</b> — 47 = all horizon-63 records in the ledger
+  (39 measured + 8 recorded but not yet measured; they wait for month-end candles and become
+  measured automatically). The gate's "windows accumulated 47/45+" row counts all horizon-63
+  records, measured and pending.</p>
+  <p class="dis">Counts recomputed from the ledger on every publish; last verification run 2026-12-20 (185 = 118+1+39+8+19 records).</p>
+</div>
+
+<h3>THE TWO PERCENTAGES — WHY THEY DIFFER</h3>
+<div class="card">
+  <dl>
+    <dt>+2.48% per quarter</dt><dd><b>Arithmetic mean of the measured net excess stream</b> — average of the 39
+    per-window values (<code>portfolio.net_excess_vs_spy_usd / 1,000,000</code>). Statistical tests (t, CI) run on this stream.</dd>
+    <dt>+5.65% per quarter (equiv.)</dt><dd><b>Geometric mean of the compounded strategy path</b> — the reinvested
+    reality of (1 + SPY return) × (1 + net excess) per window; the curve that compounds to CHF 100 → 854.
+    The two differ (2.48% vs 5.65%) because compounding multiplies, adds don't. Both are labelled where they appear.</dd>
+  </dl>
+</div>
+
+<h3>THE CHF 100 → 854 CHART — ASSUMPTIONS</h3>
+<div class="card">
+  <dl>
+    <dt>Currency</dt><dd>Illustrative in CHF; the ledger measures in USD of a fixed $1,000,000 book — currency is a display choice, the returns are currency-free ratios.</dd>
+    <dt>Benchmark</dt><dd>S&amp;P 500 <b>price return, dividends excluded</b> — the registered comparison kept as-is.</dd>
+    <dt>Reinvestment</dt><dd>Each window compounds (1 + SPY return) × (1 + net excess); windows are the non-overlapping quarterly series sorted by freeze date.</dd>
+    <dt>Costs</dt><dd>20 bps round trip already deducted inside every excess value; the 0–100 bps chart is the sensitivity sweep (100 bps = grid ceiling, i.e. the sweep only certifies "more than 100").</dd>
+    <dd class="dis"><b>Supplementary dividend-inclusive comparison:</b> not yet published — it requires a dividend-adjusted benchmark series; when available it will be added as a separately labelled supplement. The registered comparison above stays unchanged.</dd>
+  </dl>
+</div>
+
+<h3>THE GATES — PLAIN LANGUAGE</h3>
+<div class="card">
+  <p><b>Bootstrap CI excludes zero.</b> The t-statistic per window (mean stream value vs its block-bootstrap
+  95% confidence interval, overlap-corrected). Today: t=2.01, CI [+0.0019, +0.0481] — excludes zero →
+  <code>pass</code>. It says the average result is unlikely to be pure luck, nothing more.</p>
+  <p><b>Deflated Sharpe Ratio ≥ 0.95.</b> A probability test: is a Sharpe ratio this large plausible if we had
+  tried N competing strategies? Computed with the campaign's declared <b>N=7</b> (bar-sharper than the
+  horizon-count default, deliberately) and the suite's measured Sharpe variance. Today: 0.756 → <code>fail</code>.
+  Meaning: at 7 tries, a result this good is still plausibly one of the better draws — the multiple-selection
+  haircut is heavier.</p>
+  <p><b>Benjamini–Hochberg q=0.10.</b> Family-level false-discovery control over the 9 printed metric rows;
+  reads only at the decision day. Today: 0/9 survive → <code>pending</code>.</p>
+  <p><b>Independence audit ⊙ 0.97.</b> The stride between windows covers the horizon (≈65 trading days stride vs
+  63-day horizon, factor ≤1.05 required) → <code>pass</code>.</p>
+  <p class="dis">All four are relayed verbatim from <code>gate_report_door1.json</code>; none is decided by this website.</p>
+</div>
+
+<h3>TRIAL CALENDAR — REGISTERED DATES AND MATURITIES</h3>
+<div class="card">
+  <dl>
+    <dt>Signed / frozen</dt><dd>2026-12-19 (campaign <code>door1_h63_long_only_top10</code>, registered on that date).</dd>
+    <dt>Going-forward windows</dt><dd>Decision dates: last NYSE session of Jan / Apr / Jul / Oct 2027. Each window
+    matures +63 trading days after its decision date — approximately <b>May, August, November 2027</b> and February 2028.
+    Exact maturity dates are recorded in the ledger at freeze time and re-measured automatically.</dd>
+    <dt>Registered evaluation date</dt><dd>The first gate report computed on/after <b>2027-11-30</b>, on windows with
+    measurement date ≤ 2027-11-30. One read, then published.</dd>
+    <dt>Documented discrepancy</dt><dd>The <b>October-2027 decision window</b> matures ~February 2028 — outside the
+    checkpoint evaluation set by construction; it accrues normally but joins the evidence only at a later
+    read. No trial rule was changed to fit the calendar.</dd>
+  </dl>
+</div>
+
+<h3>THE PUBLICATION SCHEDULE</h3>
+<div class="card">
+  <dl>
+    <dt>Weekly</dt><dd>Friday ~17:00 Europe/Zurich: diary entry — trial status, newly matured windows and their results, missing observations, failed checks, next milestone. If nothing has matured, the entry says so explicitly.</dd>
+    <dt>Month-end</dt><dd>Data-coverage and operational summary; separately labelled paper-account observations when appropriate.</dd>
+    <dt>Each matured window</dt><dd>Outcome, benchmark, assumed costs, dates, limitations.</dd>
+    <dt>Missed deadline</dt><dd>If a scheduled entry is late, a dated correction records the gap.</dd>
+    <dt>Corrections</dt><dd>Published at <a href="/diary/corrections.md" style="color:var(--amber-deep)">/diary/corrections</a> with original context — none to date.</dd>
+  </dl>
+</div>
+
+<p class="dis">Historical, after costs, not investment advice, full data published. Simulated results are not the same as actual trading; IBKR paper observations and trial measurements are reported separately.</p>
+</main></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumijin — research materials</title>
+<link rel="icon" type="image/png" href="https://lumijin.com/assets/lumijin-icon-trans.png">
+<style>
+  :root{--bg:#fbfaf7;--panel:#f5f7f9;--line:#e2e8ee;--line-dark:#c9d3dc;--ink:#15273a;--muted:#5d7080;--amber-deep:#8f5c14;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Verdana,sans-serif;line-height:1.55;font-size:14px}
+  main{max-width:900px;margin:0 auto;padding:0 22px 48px}
+  header{padding:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+  .logo img{width:26px;height:26px;display:block}
+  .logo b{font-size:15px;color:var(--ink)}
+  a.back{font-size:12.5px;color:var(--amber-deep)}
+  h1{font-size:25px;letter-spacing:-.02em;margin:12px 0 4px}
+  p.sub{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:12px}
+  .card h3{font-size:11px;letter-spacing:1.6px;color:var(--amber-deep);margin-bottom:9px}
+  table{width:100%;border-collapse:collapse;font-size:12.6px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px dashed var(--line-dark)}
+  th{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  a.f{color:var(--amber-deep);font-weight:600}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+  .dis{font-size:10.5px;color:var(--muted);margin-top:12px}
+</style></head><body><main>
+<header>
+  <a class="logo" href="https://lumijin.com/"><img src="https://lumijin.com/assets/lumijin-icon-trans.png" alt="Lumijin"><b>lumijin</b></a>
+  <a class="back" href="https://lumijin.com/">← evidence page</a>
+</header>
+<h1>Research materials</h1>
+<p class="sub">The registered trial rules, the unedited gate verdict and the measurement ledger — the files this site reports from. Copies taken at publication time; the diary records the vintage.</p>
+
+<div class="card">
+<h3>REGISTERED TRIAL</h3>
+<table>
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td><a class="f" href="trial-protocol.json">trial-protocol.json</a></td><td>The pre-registered promotion campaign: hypothesis, instrument, acceptance criteria, N=7 deflation, evaluation set, feature freeze, stopping rule, real-money protocol.</td></tr>
+<tr><td><a class="f" href="gate-report.json">gate-report.json</a></td><td>The unedited gate verdict relayed on the homepage — bootstrap CIs, Deflated Sharpe with declared N, Benjamini–Hochberg family read, independence audits.</td></tr>
+<tr><td><a class="f" href="measurement-ledger.json">measurement-ledger.json</a></td><td>The measurement ledger: every window record (185 total; per-window results, benchmarks and sources for the 39 measured horizon-63 windows the trial uses).</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>EXPLANATIONS</h3>
+<table>
+<tr><th>Page</th><th>What it explains</th></tr>
+<tr><td><a class="f" href="../metric-definitions.html">Metric definitions &amp; trial calendar</a></td><td>Every homepage figure — definition, unit, observation period, source; the two per-quarter percentages; curve assumptions; each gate in plain language; registered dates and window maturities.</td></tr>
+<tr><td><a class="f" href="/diary/">The research diary</a></td><td>The weekly entry — trial status, this week's numbers, missing observations, failed checks, next milestone.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>SUPPORTING RECORDS (NOT LICENSED FOR REDISTRIBUTION)</h3>
+<p style="font-size:12.6px">Underlying candle and filing data (Twelve Data, SEC EDGAR, FRED, SSGA) are referenced
+by provenance inside the ledger and available from their providers under their terms — they are not republished here.</p>
+</div>
+
+<p class="dis">Historical, after costs, not investment advice, full data published. Simulated results are not the same as actual trading.</p>
+</main></body></html>

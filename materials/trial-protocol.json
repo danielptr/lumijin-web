@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "campaign": "door1_h63_long_only_top10",
+  "registered_at": "2026-12-19",
+  "status": "registered",
+  "hypothesis": "The long-only top-10 cohort (BrokerAI decision-day ranking order, excess vs SPY, net of costs, measured +63 trading days) clears the promotion bar with the full accumulated + going-forward window ledger: Deflated Sharpe >= 0.95 at the campaign's own declared trial count, survival of Benjamini-Hochberg at q=0.10, and a bootstrap CI that excludes zero. This is the Door-1 (asset-manager track) promotion campaign: the only instrument that may be proposed for real capital.",
+  "instrument": {
+    "cohort": "top-10 names in the decision-day S3 ranking order (the live cohort the suite publishes per decision date; identical selection rules on every window)",
+    "side": "long-only, equal weight per window",
+    "horizon_days": 63,
+    "target": "excess_forward_return_63d (benchmark-relative, SPY)",
+    "costs_bps": "20 bps round trip is the comparability line; the live measured cost model is the authority; the published table carries the breakeven sweep",
+    "stream": "monthly long-only net-excess-vs-SPY P&L per window, exactly the pit/tools/gate_report.py ledger stream 'metric_long_only_top10_excess'"
+  },
+  "windows": {
+    "historical": "every measured H63 window already in pit/replay_history.json (39 as of registration; the non-overlap stride is audited by gate_report per run)",
+    "going_forward": "one window per decision date (last NYSE trading day of Jan/Apr/Jul/Oct), frozen by pit/tools/replay_campaign.py at the quarter close and measured a few days after +63 trading days, appended to the same ledger",
+    "accrual_inside_locked_window": "accrual and measurement continue normally through the locked evidence window 2026-12-01 -> 2027-11-30; the lock forbids TUNING or SELECTION choices, not mechanical accrual"
+  },
+  "n_trials_declared": 7,
+  "n_trials_rationale": "the suite's candidate-curve family (S1, S2, S3, SPY, momentum, mean-reversion, sector-rotation; breakout added later is disclosed and counted by raising N when used) — the campaign-level Deflated Sharpe uses this N, harsher than the horizon-based default, and --sr-variance measured is the declared variance mode",
+  "acceptance_criteria": [
+    "Deflated Sharpe Ratio >= 0.95 for the H63 long_only_top10_net_excess stream, computed with --n-trials 7 and --sr-variance measured",
+    "the metric survives Benjamini-Hochberg at q=0.10 over the printed horizon x stream family",
+    "bootstrap 95% CI of the per-window net excess excludes zero (fixed seed family, same boot parameters as gate_report defaults)",
+    "window count at the checkpoint >= 45 non-overlapping H63 windows (39 today + the going-forward accrual), independence factors <= 1.10 audited per run"
+  ],
+  "promotion_checkpoint": {
+    "date": "first gate report computed on or after 2027-11-30",
+    "reason": "the locked evidence window (2026-12-01 -> 2027-11-30) may be consumed once, only after it closes; interim reports are monitoring-only and carry no decision",
+    "evaluation_set": "all ledger windows with measurement date <= 2027-11-30",
+    "no_peeking_rule": "no promotion claim, no partial-credit reading, and no parameter/cohort change may reference interim verdicts before the checkpoint"
+  },
+  "feature_freeze": "while this campaign is registered: no new ranking features, no cohort-rule changes, no new candidate curves that count toward the suite family, no new books on the bot side; any such change = campaign INVALIDATED and must be re-registered",
+  "stopping_rule": "the campaign is measured once at the checkpoint and reported regardless of sign; a failed campaign goes to the decision log with its full verdict and the decision becomes 'no external capital'; no retry may restart the clock on overlapping windows",
+  "will_report_regardless": true,
+  "real_money_protocol": {
+    "on_pass": "operator decision only; IBKR paper -> live with modest fixed size: risk per name 0.5% NAV (the policy risk_budget_pct_nav), max weight 10% NAV caps unchanged, operator approves every order through PAPER_MANUAL; size is NOT scaled to the backtest Sharpe until a live quarter completes",
+    "on_fail": "no external capital; the campaign documents its own failure; the next campaign (if any) must be registered against new windows only"
+  },
+  "result_artifacts": [
+    "pit/backtest/gate_report.json",
+    "pit/backtest/gate_report_door1.json",
+    "docs/DOOR1_TRACK_RECORD.md"
+  ],
+  "monitoring": {
+    "tool": "pit/tools/door1_track.py",
+    "cadence": "weekly (renders docs/DOOR1_TRACK_RECORD.md via pit/tools/publish_track_record.py); verdicts inside the locked window are labeled MONITORING-ONLY"
+  }
+}
