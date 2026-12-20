@@ -189,7 +189,7 @@
   .mv-walkfar{animation:mvwalkfar 5.5s linear both;}
   @keyframes mvwalkfar{0%{transform:translateX(-70px);} 100%{transform:translateX(190px);}}
   .mv-cross{animation:mvcross 6s linear both;}
-  @keyframes mvcross{0%{transform:translateX(-120px);} 100%{transform:translateX(1060px);}}
+  @keyframes mvcross{0%{transform:translateX(0);} 100%{transform:translateX(560px);}}
   .mv-lega{transform-origin:top; animation:lega .3s linear infinite alternate;}
   .mv-legb{transform-origin:top; animation:legb .3s linear infinite alternate;}
   @keyframes lega{0%{transform:rotate(13deg);} 100%{transform:rotate(-13deg);}}
@@ -917,29 +917,42 @@ var M = (function(){
         + '<text x="242" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + INK + '">PORTFOLIO = TOP-10 · EQUAL WEIGHT · LONG-ONLY</text></g>';
       return stageTop(chips + cut + port, "ALL 500 SORTED — THE RANKING");
     }
-    var bars2 = '<g transform="translate(120,20)">'
-      + '<rect x="0" y="0" width="46" height="120" rx="6" fill="' + GOLD_SOFT + '"/><text x="23" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + INK + '">TOP-10</text><text x="23" y="150" text-anchor="middle" class="mono" font-size="9" fill="' + MUTED + '">+6.1%</text>'
-      + '<rect x="120" y="44" width="46" height="96" rx="6" fill="#c9d3dc"/><text x="143" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + MUTED + '">SPY 500</text><text x="143" y="150" text-anchor="middle" class="mono" font-size="9" fill="' + MUTED + '">+3.7%</text>'
-      + '<line x1="16" y1="26" x2="50" y2="26" stroke="' + INK + '" stroke-dasharray="4 3"/><line x1="136" y1="50" x2="170" y2="50" stroke="' + MUTED + '" stroke-dasharray="4 3"/>'
-      + '<text x="60" y="12" font-size="10" fill="' + MUTED + '">same quarter</text></g>';
+    function bar(cx, top, h, fill, name, val, colname){
+      return '<rect x="' + (cx-30) + '" y="' + top + '" width="60" height="' + h + '" rx="6" fill="' + fill + '"/>'
+        + '<text x="' + cx + '" y="' + (top + h + 16) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + INK + '">' + name + '</text>'
+        + '<text x="' + cx + '" y="' + (top + h + 30) + '" text-anchor="middle" font-size="9" fill="' + MUTED + '" class="mono">' + val + '</text>';
+    }
+    function bar(cx, top, h, fill, name, val, colname){
+      return '<rect x="' + (cx-30) + '" y="' + top + '" width="60" height="' + h + '" rx="6" fill="' + fill + '"/>'
+        + '<text x="' + cx + '" y="' + (top + h + 16) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + INK + '">' + name + '</text>'
+        + '<text x="' + cx + '" y="' + (top + h + 30) + '" text-anchor="middle" font-size="9" fill="' + MUTED + '" class="mono">' + val + '</text>';
+    }
+    // BAND 1 (y 30-130): the two bars + their datum lines
+    function bar(cx, top, h, fill, name, val){
+      return '<rect x="' + (cx-30) + '" y="' + top + '" width="60" height="' + h + '" rx="6" fill="' + fill + '"/>'
+        + '<text x="' + cx + '" y="' + (top + 20) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">' + name + '</text>'
+        + '<text x="' + cx + '" y="' + (top + 36) + '" text-anchor="middle" font-size="9" fill="#ffffff" class="mono">' + val + '</text>';
+    }
+    function datum(cx, y, col){ return '<line x1="' + (cx-32) + '" y1="' + y + '" x2="' + (cx+32) + '" y2="' + y + '" stroke="' + col + '" stroke-dasharray="4 3"/>'; }
+    // BAND 1 (y 52-148): the two measured bars — names and values rendered INSIDE the bars
+    var bars2 = bar(102, 52, 96, GOLD_SOFT, "TOP-10", "+6.1%") + bar(202, 76, 72, "#c9d3dc", "SPY 500", "+3.7%")
+      + datum(102, 52, INK) + datum(202, 76, MUTED);
+    // BAND 2 (y 32-104 right side): the excess bracket + the graded stamp
     var bracket = '<g>'
-      + '<path d="M 170 20 L 300 20 L 300 38" fill="none" stroke="' + GREEN + '" stroke-width="2.4"/>'
-      + '<path d="M 293 36 L 300 46 L 307 36" fill="none" stroke="' + GREEN + '" stroke-width="2.4"/>'
-      + '<text x="312" y="30" font-size="12" font-weight="800" fill="' + GREEN + '">THE GRADE: +2.4%</text>'
-      + '<text x="312" y="46" font-size="9.5" fill="' + MUTED + '">EXCESS, NET — measured from the two tops</text></g>'
-;
-    var tort = '<g transform="translate(0,158)"><g class="mv-cross"><ellipse cx="0" cy="0" rx="24" ry="14" fill="#8fae8b" stroke="#6d8a69" stroke-width="2"/><circle cx="26" cy="-4" r="7" fill="#a7c2a3"/></g>'
-      + '<text x="0" y="34" text-anchor="middle" font-size="8" font-weight="700" fill="' + MUTED + '" letter-spacing="1">🐢 THE BENCHMARK WALKS THE SAME QUARTER</text></g>';
-    var stamp = '<g class="mv-stampbig" transform="translate(450,28)">'
-      + '<rect x="0" y="0" width="240" height="72" rx="12" fill="#ffffff" stroke="' + GOLD + '" stroke-width="2.6"/>'
-      + '<text x="120" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="' + GREEN + '" letter-spacing="2">✓ GRADED &amp; PUBLISHED</text>'
-      + '<text x="120" y="50" text-anchor="middle" font-size="10" fill="' + MUTED + '">+2.4% excess vs S&amp;P 500 · net of 20 bps</text>'
-      + '<text x="120" y="64" text-anchor="middle" font-size="9" fill="' + MUTED + '">→ one more row in the ledger 📒</text>'
-      + '<g class="mv-conf1" transform="translate(-14,20)"><rect width="7" height="7" fill="' + GOLD_SOFT + '"/></g>'
-      + '<g class="mv-conf2" transform="translate(246,30)"><rect width="6" height="6" fill="' + RED + '"/></g>'
-      + '<g class="mv-conf3" transform="translate(30,-6)"><rect width="6" height="6" fill="' + GOLD + '"/></g>'
-      + '<g class="mv-conf4" transform="translate(210,60)"><rect width="7" height="7" fill="' + INK + '"/></g></g>';
-    return stageTop(bars2 + bracket + tort + stamp, "JUDGED VS THE S&P 500 — THE DIFFERENCE IS THE GRADE");
+      + '<path d="M 142 52 L 158 52 L 158 68" fill="none" stroke="' + GREEN + '" stroke-width="2.4"/>'
+      + '<path d="M 152 68 L 158 78 L 164 68" fill="none" stroke="' + GREEN + '" stroke-width="2.4"/>'
+      + '<text x="170" y="56" font-size="12" font-weight="800" fill="' + GREEN + '">THE GRADE: +2.4%</text>'
+      + '<text x="170" y="70" font-size="9.5" fill="' + MUTED + '">EXCESS, NET</text></g>';
+    var stamp = '<g class="mv-stampbig" transform="translate(480,32)">'
+      + '<rect x="0" y="0" width="180" height="64" rx="12" fill="' + INK + '"/>'
+      + '<text x="90" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + GOLD + '" letter-spacing="2">✓ GRADED</text>'
+      + '<text x="90" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">+2.4% vs S&amp;P 500 · net</text>'
+      + '<text x="90" y="56" text-anchor="middle" font-size="8.5" fill="#c7d2d8">→ ledger 📒</text></g>';
+    // BAND 3 (y 150-208): the benchmark lane — walker only, label beside it
+    var walker = '<g transform="translate(0,186)"><g class="mv-cross"><ellipse cx="0" cy="0" rx="22" ry="12" fill="#8fae8b" stroke="#6d8a69" stroke-width="2"/><circle cx="24" cy="-4" r="7" fill="#a7c2a3"/></g></g>'
+      + '<g class="mv-fade"><text x="255" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="' + MUTED + '" letter-spacing=".5">🐢 the S&amp;P 500 walks the same quarter →</text></g>';
+    return stageTop(bars2 + bracket + stamp + walker, "JUDGED VS THE S&P 500 — THE DIFFERENCE IS THE GRADE");
+
   }
 
   function skin_b(){ return "#f5d9b8"; }
