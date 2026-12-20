@@ -192,6 +192,12 @@
   .mv-legb{transform-origin:top; animation:legb .3s linear infinite alternate;}
   @keyframes lega{0%{transform:rotate(13deg);} 100%{transform:rotate(-13deg);}}
   @keyframes legb{0%{transform:rotate(-13deg);} 100%{transform:rotate(13deg);}}
+  .mv-arma{transform-origin:50% 0; animation:arma .34s linear infinite alternate;}
+  .mv-armb{transform-origin:50% 0; animation:armb .34s linear infinite alternate;}
+  @keyframes arma{0%{transform:rotate(15deg);} 100%{transform:rotate(-15deg);}}
+  @keyframes armb{0%{transform:rotate(-15deg);} 100%{transform:rotate(15deg);}}
+  .mv-wave{transform-box:fill-box; transform-origin:50% 100%; animation:wave .5s ease-in-out infinite alternate;}
+  @keyframes wave{0%{transform:rotate(-24deg);} 100%{transform:rotate(-58deg);}}
   .mv-armslam{transform-origin:52% 30%; animation:armslam .5s 2.8s cubic-bezier(.2,.8,.2,1.3) both;}
   @keyframes armslam{0%,40%{transform:rotate(28deg);} 70%{transform:rotate(-38deg);} 100%{transform:rotate(-34deg);}}
   .mv-flyoffL{animation:flyoffL .8s 3.4s cubic-bezier(.4,0,.6,1) both;}
@@ -743,48 +749,84 @@ var M = (function(){
     {n:"5️⃣", label:"WAIT &amp; GRADE",
      cap:"<b>Patience is the last instrument.</b> 63 trading days pass, then the grade: excess vs the S&amp;P 500, net of 20 bps — one more row in the public ledger. Next month starts again."},
   ];
+  /* drawn human template: walkable, scalable, dressed */
+  function person(x, y, s, o){
+    o = o || {};
+    var shirt = o.shirt || GOLD_SOFT;
+    var skin = "#f5d9b8";
+    var hair = o.hair || "#2a2a30";
+    var tie = o.tie ? '<path d="M -2.5,-50 L 2.5,-50 L 1,-38 L 0,-30 L -1,-38 Z" fill="' + RED + '"/>' : "";
+    var tieN = o.tie ? '<path d="M -3,-54 L 3,-54 L 0,-49 Z" fill="' + skin + '"/>' : "";
+    var arms = (o.wave || o.walking)
+      ? '<rect class="' + (o.wave ? 'mv-arma' : 'mv-armb') + '" x="-19" y="-52" width="5.5" height="18" rx="2.7" fill="' + skin + '"/>'
+        + '<rect class="' + (o.wave ? 'mv-armb' : 'mv-arma') + '" x="13.5" y="-52" width="5.5" height="18" rx="2.7" fill="' + skin + '"/>'
+      : '<rect x="-19" y="-52" width="5.5" height="18" rx="2.7" fill="' + skin + '"/>'
+        + '<rect x="13.5" y="-52" width="5.5" height="18" rx="2.7" fill="' + skin + '"/>';
+    var wave = o.wave ? '<rect class="mv-wave" x="16.5" y="-72" width="5.5" height="20" rx="2.7" fill="' + skin + '"/>' : "";
+    var glasses = o.glasses ? '<rect x="-7.5" y="-76" width="15" height="5" rx="2" fill="' + INK + '"/>' : "";
+    var eyes = '<circle cx="-3" cy="-74" r="1.1" fill="' + INK + '"/><circle cx="3" cy="-74" r="1.1" fill="' + INK + '"/>';
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">'
+      + '<g class="' + (o.walking ? 'mv-walk' : '') + '" style="animation-duration:' + (o.speed || 4) + 's'
+      + (o.walking && o.delay ? '; animation-delay:' + o.delay + 's' : '') + '">'
+      + '<rect class="mv-lega" x="-8" y="-22" width="7" height="22" rx="3" fill="' + (o.pants || INK) + '"/>'
+      + '<rect class="mv-legb" x="1" y="-22" width="7" height="22" rx="3" fill="' + (o.pants || INK) + '"/>'
+      + '<path d="M -12,-54 Q -12,-58 0,-58 Q 12,-58 12,-54 L 12,-24 Q 12,-20 0,-20 Q -12,-20 -12,-24 Z" fill="' + shirt + '"/>'
+      + arms + wave
+      + '<circle cx="0" cy="-73" r="10" fill="' + skin + '"/>'
+      + '<path d="M -10.5,-73 a 10.5,10.5 0 0 1 21,0 z" fill="' + hair + '"/>'
+      + eyes + '<path d="M -3,-68 q 3,3 6,0" stroke="' + INK + '" stroke-width="1" fill="none"/>' + glasses
+      + tieN + tie
+      + '</g></g>';
+  }
+  function nameTag(x, y, text){
+    return '<g transform="translate(' + x + ',' + y + ')"><rect x="-38" y="-16" width="76" height="19" rx="9.5" fill="#ffffff" stroke="#e0e6ea"/>'
+      + '<text x="0" y="-3" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + INK + '">' + text + '</text></g>';
+  }
   function drawScene(s){
     var sky = '<rect x="0" y="0" width="720" height="200" fill="url(#mvsky)"/>'
             + '<line x1="0" y1="196" x2="720" y2="196" stroke="#cdbf9f" stroke-width="2"/>';
-    var glow = '<circle cx="600" cy="26" r="66" fill="rgba(224,169,79,.16)"/>';
-    function stageTop(inner){ return '<svg class="m-svg" viewBox="0 0 720 208" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcf8"/><stop offset="1" stop-color="#f4edda"/></linearGradient></defs>' + sky + glow + inner + '</svg>'; }
-    function paper(x, y, label, cls, delay, walk){
-      return '<g class="' + cls + '" style="animation-delay:' + delay + 's" transform="translate(' + x + ',' + y + ')">'
+    var floorpad = '<rect x="0" y="196" width="720" height="14" fill="#efe6d4"/>';
+    function stageTop(inner){ return '<svg class="m-svg" viewBox="0 0 720 208" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcf8"/><stop offset="1" stop-color="#f4edda"/></linearGradient></defs>' + sky + floorpad + inner + '</svg>'; }
+    function paper(x, y, label, delay, walk){
+      return '<g class="mv-walkfar" style="animation-delay:' + delay + 's" transform="translate(' + x + ',' + y + ')">'
         + '<rect x="-26" y="-30" width="52" height="58" rx="5" fill="#ffffff" stroke="#d8cdb8"/>'
         + '<text x="0" y="-6" text-anchor="middle" font-size="8" fill="' + INK + '" font-weight="700">' + label + '</text>'
-        + (walk ? '<g class="mv-walk"><rect x="-7" y="28" width="6" height="12" rx="2" fill="' + INK + '" class="mv-lega"/><rect x="2" y="28" width="6" height="12" rx="2" fill="' + INK + '" class="mv-legb"/></g>' : '')
+        + (walk ? '<g class="mv-walk"><rect class="mv-lega" x="-7" y="28" width="6" height="12" rx="2" fill="' + INK + '"/><rect class="mv-legb" x="2" y="28" width="6" height="12" rx="2" fill="' + INK + '"/></g>' : '')
         + '</g>';
     }
     if (s === 0){
-      return stageTop('<text x="360" y="64" text-anchor="middle" font-size="30" font-weight="800" fill="' + INK + '" style="letter-spacing:-.5px">ONE MONTH</text>'
-        + '<text x="360" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="' + GOLD + '" letter-spacing="2">OF THE MACHINE — LIVE</text>'
-        + '<g class="mv-walk" transform="translate(80,150)"><circle cx="0" cy="-24" r="7" fill="#f5d9b8"/><rect x="-9" y="-16" width="18" height="22" rx="6" fill="' + GOLD_SOFT + '"/><rect x="-7" y="6" width="5" height="12" rx="2" fill="' + INK + '" class="mv-lega"/><rect x="3" y="6" width="5" height="12" rx="2" fill="' + INK + '" class="mv-legb"/></g>'
-        + '<text x="360" y="170" text-anchor="middle" font-size="10.5" fill="' + MUTED + '">the little figure below is one company; there are ~500 of them — press play ▶</text>');
+      var founders = person(250, 196, 1.7, { shirt: GOLD_SOFT, tie: true, walking: true, speed: 3.6, wave: false })
+        + nameTag(250, 52, "DANIEL · RESEARCH")
+        + person(420, 196, 1.7, { shirt: "#1b2735", tie: true, walking: true, speed: 3.6, delay: 0.2, wave: true })
+        + nameTag(420, 52, "COSMIN · EXECUTION");
+      var flag = '<g transform="translate(560,116)" class="mv-fade"><line x1="0" y1="80" x2="0" y2="0" stroke="' + INK + '" stroke-width="4"/>'
+        + '<rect x="0" y="0" width="86" height="40" rx="6" fill="' + GOLD_SOFT + '"/>'
+        + '<text x="43" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + INK + '">LUMIJIN</text>'
+        + '<text x="43" y="30" text-anchor="middle" font-size="7" fill="' + INK + '">THE MACHINE</text></g>';
+      var note = '<text x="360" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="' + GOLD + '" letter-spacing="1.5">TWO HUMANS. ONE MACHINE.</text>';
+      return stageTop(note + founders + flag);
     }
     if (s === 1){
       var door = '<g transform="translate(560,60)"><rect x="0" y="0" width="96" height="136" rx="10" fill="' + INK + '"/>'
         + '<text x="48" y="-12" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + GOLD + '" letter-spacing="1">TIME-MACHINE CLUB</text>'
         + '<circle cx="80" cy="70" r="3.5" fill="' + GOLD_SOFT + '"/></g>';
-      var bouncer = '<g transform="translate(520,84)"><rect x="-24" y="-34" width="52" height="86" rx="10" fill="' + INK + '"/>'
-        + '<circle cx="2" cy="-44" r="11" fill="#f5d9b8"/><rect x="-8" y="-50" width="20" height="6" rx="3" fill="' + INK + '"/>'
-        + '<rect x="-5" y="-46" width="14" height="5" rx="2" fill="' + GOLD + '"/>'
-        + '<g class="mv-armslam"><rect x="20" y="-16" width="34" height="9" rx="4" fill="' + INK + '"/><circle cx="0" cy="0" r="0"/></g>'
-        + '<text x="2" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="' + MUTED + '" letter-spacing="1">THE BOUNCER</text></g>';
-      var walkers = paper(160, 160, "SEC FILING", "mv-walkfar", 0, true)
-                  + paper(60, 160, "PRICES", "mv-walkfar", 0.3, true)
-                  + paper(360, 160, "CPI +17d", "mv-walkfar", 0.6, true);
-      var sneaky = '<g class="mv-late" style="animation-delay:1.9s" transform="translate(320,170)"><rect x="-30" y="-34" width="60" height="64" rx="5" fill="#d9d9df" stroke="#b9b9c2"/>'
-        + '<text x="0" y="-10" text-anchor="middle" font-size="8" fill="' + INK + '" font-weight="700">⚠ TOMORROW\\U2019S PRICE</text>'
-        + '<text x="0" y="2" text-anchor="middle" font-size="7.5" fill="' + MUTED + '">(somebody leaked it…)</text>'
-        + '<text x="0" y="16" text-anchor="middle" font-size="8" font-weight="800" fill="' + RED + '">REJECTED</text></g>';
-      var glove = '<text class="mv-glove" x="520" y="120">🖐️🚫</text>';
-      return stageTop(door + bouncer + walkers + sneaky + glow);
+      var bouncer = person(512, 196, 1.6, { shirt: INK, tie: true, glasses: true })
+        + nameTag(512, 60, "THE BOUNCER");
+      var walkers = paper(150, 172, "SEC FILING", 0, true)
+                  + paper(50, 172, "PRICES", 0.25, true)
+                  + paper(330, 172, "CPI +17d", 0.5, true);
+      var sneaky = '<g class="mv-late" style="animation-delay:1.9s" transform="translate(310,178)"><rect x="-34" y="-36" width="68" height="70" rx="5" fill="#d9d9df" stroke="#b9b9c2"/>'
+        + '<text x="0" y="-12" text-anchor="middle" font-size="8" font-weight="700" fill="' + INK + '">⚠ LEAKED PRICE — TOMORROW</text>'
+        + '<text x="0" y="2" text-anchor="middle" font-size="7.5" fill="' + MUTED + '">(somebody tried to hand it in…)</text>'
+        + '<text x="0" y="18" text-anchor="middle" font-size="8" font-weight="800" fill="' + RED + '">REJECTED</text></g>';
+      var arm = '<g class="mv-armslam" transform="translate(486,116)"><rect x="-6" y="-6" width="54" height="10" rx="5" fill="' + skin_b() + '"/></g>';
+      var glove = '<text class="mv-glove" x="528" y="118">🖐️🚫</text>';
+      return stageTop(door + bouncer + arm + glove + walkers + sneaky);
     }
     if (s === 2){
       var bill = '<g class="mv-drop" transform="translate(250,40)"><rect x="0" y="0" width="230" height="96" rx="8" fill="#dbeede" stroke="#9fbcab"/>'
         + '<ellipse cx="115" cy="48" rx="52" ry="28" fill="#cfe4d5"/><text x="115" y="55" text-anchor="middle" font-size="15" font-weight="800" fill="#3f6f52">$50,000,000</text></g>';
-      var tear = '<g class="mv-tear" transform="translate(250,40)"><rect x="0" y="0" width="230" height="96" fill="none"/>'
-        + '<text x="115" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="' + RED + '">DOLLARS DO NOT COMPARE ✂</text></g>';
+      var tear = '<g class="mv-tear" transform="translate(250,40)"><text x="115" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="' + RED + '">DOLLARS DO NOT COMPARE ✂</text></g>';
       var chips = '<g class="mv-chips">'
         + '<g transform="translate(40,128)"><rect width="190" height="52" rx="10" fill="#ffffff" stroke="#e0a94f"/><text x="12" y="22" font-size="11.5" font-weight="700" fill="' + INK + '">MARGIN 34% ↑</text><text x="12" y="40" font-size="9.5" fill="' + MUTED + '">ratio — accepted ✓</text></g>'
         + '<g transform="translate(250,128)"><rect width="190" height="52" rx="10" fill="#ffffff" stroke="#e0a94f"/><text x="12" y="22" font-size="11.5" font-weight="700" fill="' + INK + '">FCF RANK TOP 10%</text><text x="12" y="40" font-size="9.5" fill="' + MUTED + '">rank — accepted ✓</text></g>'
@@ -793,47 +835,37 @@ var M = (function(){
       return stageTop(bill + tear + chips + note);
     }
     if (s === 3){
+      var expert = '<g class="mv-mega" transform="translate(310,196)" style="transform-box:fill-box; transform-origin:50% 100%;">'
+        + person(0, 0, 1, { shirt: RED, tie: true }).replace('<g transform="translate(0,0) scale(1)">', '<g>').replace('</g></g></g>', '</g></g></g>')
+        + '<path class="mv-drop" d="M 20,-70 L 52,-58 L 20,-46 Z" fill="#c94b4b"/></g>';
       var bars = "";
       for (var i = 0; i < 14; i++){
-        var x = 90 + i * 40;
-        var mega = (i === 7);
-        var h = mega ? 120 : 40 + (i % 3) * 9;
-        bars += '<g class="' + (mega ? 'mv-mega' : '') + '" style="transform-box:fill-box; transform-origin:50% 100%;" transform="translate(' + x + ',' + (200 - h) + ')">'
-          + '<rect x="0" y="0" width="16" height="' + h + '" rx="4" fill="' + (mega ? RED : GOLD_SOFT) + '"/>'
-          + '<circle cx="8" cy="-12" r="7" fill="#f5d9b8"/>'
-          + '<rect x="-3" y="-24" width="22" height="7" rx="3" fill="' + (mega ? RED : INK) + '"/></g>';
+        if (i === 4){ continue; }
+        var x = 70 + i * 40;
+        bars += '<g transform="translate(' + x + ',' + (196 - (34 + (i % 3) * 10)) + ')"><rect width="14" height="' + (34 + (i % 3) * 10) + '" rx="4" fill="' + GOLD_SOFT + '"/><circle cx="7" cy="-10" r="6" fill="#f5d9b8"/></g>';
       }
-      var bubble = '<g class="mv-bubble" transform="translate(300,26)"><rect width="150" height="34" rx="9" fill="#ffffff" stroke="#d8cdb8"/>'
-        + '<text x="75" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + INK + '">ME!! I AM THE SIGNAL!!</text>'
-        + '<text x="75" y="28" text-anchor="middle" font-size="8" fill="' + MUTED + '">the megaphone expert</text></g>';
-      var leash = '<path class="mv-leash" d="M 370 0 C 380 60 350 74 378 78" fill="none" stroke="' + GOLD + '" stroke-width="2.6" stroke-dasharray="230" stroke-dashoffset="230"/>'
-        + '<text class="mv-fade" style="animation-delay:2.1s" x="402" y="52" font-size="16">⚖️ α</text>';
-      var humbled = '<text class="mv-late" x="440" y="66" font-size="10" font-weight="700" fill="' + GOLD + '"/>';
-      var note = '<text x="360" y="200" text-anchor="middle" font-size="10" fill="' + MUTED + '">ridge regression: the leash (α) shrinks loud opinions — prediction = 30 humble votes, weighted</text>';
-      return stageTop(bars + bubble + leash + note);
+      var lever = '<g class="mv-leash" transform="translate(360,30)">⚖️</g>'
+        + '<path class="mv-leash" d="M 372 40 C 380 90 340 110 318 118" fill="none" stroke="' + GOLD + '" stroke-width="2.4" stroke-dasharray="230" stroke-dashoffset="230"/>';
+      var note = '<text x="360" y="200" text-anchor="middle" font-size="10" fill="' + MUTED + '">ridge regression: the leash (α) humbles loud opinions — the prediction is 30 weighted, modest votes</text>';
+      return stageTop(bars + lever + expert + note);
     }
     if (s === 4){
       var lanes = '<rect x="0" y="118" width="720" height="82" fill="#e9efdf"/>';
       var runners = "";
       for (var i = 0; i < 12; i++){
-        var x = 60 + i * 12, y = 130 + (i % 4) * 16, spd = 4.2 - (i % 3) * 0.6;
+        var x = 40 + i * 16, y = 128 + (i % 4) * 17, spd = 4 - (i % 3) * 0.5;
         var isTop = i < 6;
-        runners += '<g transform="translate(' + x + ',' + y + ')"><g class="' + (isTop ? 'mv-walk' : '') + '" style="animation-duration:' + spd + 's; animation-delay:' + (i * 0.4) + 's">'
-          + '<circle cx="0" cy="-16" r="6" fill="#f5d9b8"/><rect x="-7" y="-9" width="14" height="16" rx="5" fill="' + (isTop ? GOLD : INK) + '"/>'
-          + '<rect x="-5" y="7" width="4.5" height="10" rx="2" fill="' + INK + '" class="mv-lega"/><rect x="2" y="7" width="4.5" height="10" rx="2" fill="' + INK + '" class="mv-legb"/></g></g>';
+        runners += person(x, y, 0.62, { shirt: isTop ? GOLD_SOFT : "#5a6577", walking: true, speed: spd, delay: i * 0.22, pants: isTop ? "#9a6a18" : INK });
       }
-      var tortoise = '<g class="mv-cross" style="animation-duration:8s" transform="translate(0,190)"><ellipse cx="0" cy="0" rx="24" ry="14" fill="#8fae8b" stroke="#6d8a69" stroke-width="2"/><circle cx="26" cy="-4" r="7" fill="#a7c2a3"/>'
+      var tortoise = '<g class="mv-cross" style="animation-duration:8.5s" transform="translate(0,190)"><ellipse cx="0" cy="0" rx="24" ry="14" fill="#8fae8b" stroke="#6d8a69" stroke-width="2"/><circle cx="26" cy="-4" r="7" fill="#a7c2a3"/>'
         + '<text x="0" y="26" text-anchor="middle" font-size="8" font-weight="700" fill="' + MUTED + '" letter-spacing="1">🐢 S&amp;P 500</text></g>';
-      var flag = '<text x="700" y="110" font-size="14">🏁</text>';
-      var rings = '<g class="mv-ring" style="animation-delay:1.6s"><text x="360" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="' + GOLD + '">THE LEADING TOP-10 ENTER THE PORTFOLIO</text></g>';
-      return stageTop(lanes + runners + tortoise + flag + rings);
+      var rings = '<g class="mv-ring" style="animation-delay:1.6s"><text x="360" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="' + GOLD + '">THE LEADING SIX IN GOLD — THE TOP-10 RULE ENTERS THE PORTFOLIO</text></g>';
+      var flag = '<text x="480" y="110" font-size="14">🏁</text>';
+      return stageTop(lanes + runners + tortoise + rings + flag);
     }
-    var flip = '<g transform="translate(120,60)">'
-      + '<rect class="mv-f1" x="0" y="0" width="84" height="60" rx="6" fill="#ffffff" stroke="#d8cdb8"/>'
-      + '<rect class="mv-f2" x="20" y="0" width="84" height="60" rx="6" fill="#fdf9ef" stroke="#d8cdb8"/>'
-      + '<rect class="mv-f3" x="40" y="0" width="84" height="60" rx="6" fill="#ffffff" stroke="#d8cdb8"/>'
-      + '<text x="82" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + GOLD + '">63 TRADING DAYS 💤</text></g>';
-    var graded = '<g class="mv-stampbig" transform="translate(430,54)">'
+    var auditors = person(140, 196, 1.35, { shirt: "#556", tie: false, walking: false })
+      + nameTag(140, 96, "THE GRADE KEEPER")
+      + '<g class="mv-stampbig" transform="translate(430,54)">'
       + '<rect x="0" y="0" width="230" height="96" rx="12" fill="#ffffff" stroke="' + GOLD + '" stroke-width="3"/>'
       + '<text x="115" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="' + GREEN + '" letter-spacing="2">QUARTER GRADED ✓</text>'
       + '<text x="115" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">+2.4% vs S&amp;P 500</text>'
@@ -844,11 +876,13 @@ var M = (function(){
       + '<g class="mv-conf4" transform="translate(160,-12)"><rect width="7" height="7" fill="' + INK + '"/></g></g>';
     var ledger = '<g transform="translate(640,150)"><rect x="0" y="0" width="60" height="44" rx="6" fill="' + INK + '"/>'
       + '<text x="30" y="-8" text-anchor="middle" font-size="9" font-weight="700" fill="' + GOLD + '" letter-spacing="1">LEDGER 📒</text>'
-      + '<g class="mv-flyledger" transform="translate(-260,10)"><rect width="34" height="26" rx="4" fill="#ffffff" stroke="#d8cdb8"/></g></g>'
-      + '<text x="640" y="44" text-anchor="middle" font-size="10" fill="' + MUTED + '"></text>';
-    var note = '<text x="360" y="200" text-anchor="middle" font-size="10" fill="' + MUTED + '">this grade is one more public row — next scene: the next month</text>';
-    return stageTop(flip + graded + ledger + note);
+      + '<g transform="translate(-380,44)" style="animation:fadein .5s 1s ease both;">' + person(0, 0, 0.8, { shirt: GOLD_SOFT, walking: false }) + '</g>'
+      + '<g class="mv-flyledger" transform="translate(-300,6)"><rect x="0" y="-16" width="34" height="26" rx="4" fill="#ffffff" stroke="#d8cdb8"/></g></g>'
+      + '<text x="360" y="200" text-anchor="middle" font-size="10" fill="' + MUTED + '">this grade is one more public row — next scene: the next month</text>';
+    return stageTop(ledger + auditors);
   }
+  function skin_b(){ return "#f5d9b8"; }
+
 
 
   var caps = [];
