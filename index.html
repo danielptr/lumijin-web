@@ -501,13 +501,23 @@ var io = new IntersectionObserver(function(entries){
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
 var start = new Date("2026-12-19T00:00:00Z"), end = new Date("2027-11-30T23:59:59Z");
-var now = new Date();
-var total = Math.round((end - start) / 86400000), done = Math.max(0, Math.min(total, Math.round((now - start) / 86400000)));
-var left = Math.max(0, Math.round((end - now) / 86400000));
-document.getElementById("trial-progress").style.width = (done / total * 100) + "%";
-document.getElementById("progress-pct").textContent = (done / total * 100).toFixed(1) + "%";
-document.getElementById("trial-day").textContent = done;
-document.getElementById("countdown2").textContent = left + " days";
+function updateClock(){
+  var now = new Date();
+  var total = Math.round((end - start) / 86400000);
+  var done = Math.max(0, Math.min(total, Math.round((now - start) / 86400000)));
+  var left = Math.max(0, Math.round((end - now) / 86400000));
+  document.getElementById("trial-progress").style.width = (done / total * 100) + "%";
+  document.getElementById("progress-pct").textContent = (done / total * 100).toFixed(1) + "%";
+  document.getElementById("trial-day").textContent = done;
+  document.getElementById("countdown2").textContent = left + " days";
+}
+updateClock();
+/* stay current on long-open tabs: recompute at midnight UTC and whenever the tab returns */
+(function scheduleMidnight(){
+  var next = new Date(); next.setUTCHours(24, 0, 5, 0);
+  setTimeout(function(){ updateClock(); scheduleMidnight(); }, Math.min(next - new Date(), 2147483000));
+})();
+document.addEventListener("visibilitychange", function(){ if(!document.hidden){ updateClock(); } });
 
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".count-up").forEach(function(el){
