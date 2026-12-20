@@ -720,7 +720,7 @@ document.addEventListener("visibilitychange", function(){ if(!document.hidden){ 
 
 /* ---------- machine explainer ---------- */
 var M = (function(){
-  var INK = "#15273a", MUTED = "#5d7080", GOLD = "#a1711c", GOLD_SOFT = "#e0a94f", RED = "#b23c3c";
+  var INK = "#15273a", MUTED = "#5d7080", GOLD = "#a1711c", GOLD_SOFT = "#e0a94f", RED = "#b23c3c", GREEN = "#1d6f40";
   var stage = document.getElementById("m-stage");
   var cap = document.getElementById("m-cap");
   var btns = document.querySelectorAll(".m-step-btn");
@@ -730,10 +730,6 @@ var M = (function(){
   function later(fn, ms){ var t = setTimeout(fn, ms); timersAll.push(t); return t; }
   function clearAll(){ timersAll.forEach(clearTimeout); timersAll = []; timers = []; }
 
-  var scenes = [
-    {t:"ONE MONTH OF LUMIJIN", dur: 3000, draw: function(){ return "";
-      cap: 0; } },
-  ];
   steps = [
     {n:"0️⃣", label:"WHERE THE DATA COMES FROM",
      cap:"<b>Three public taps feed the machine</b> — SEC filings (stamped with the real filing date), daily OHLCV prices from Twelve Data, and macro releases (CPI, fed funds, curve) with their publication lags. No paid secrets, no gut feeling — every input is checkable."},
@@ -904,7 +900,7 @@ var M = (function(){
     btns.forEach(function(b){ b.classList.toggle("active", b.dataset.s === String(i)); });
     var lbl = document.getElementById("m-scene-label");
     if (lbl){ lbl.textContent = (i === 0 ? "WHERE THE DATA COMES FROM" : i === 1 ? "NO PEEKING" : i === 2 ? "WORK THE DATA" : i === 3 ? "APPLY RIDGE" : i === 4 ? "THE OUTCOME" : "VS THE S&P 500") + " · SCENE " + i + "/5"; }
-    stage.innerHTML = '<div style="font-size:12px; font-weight:700; letter-spacing:1.4px; color:var(--amber-deep); margin-bottom:12px;">SCENE ' + i + ' / 5</div>' + drawScene(i % scenes.length);
+    stage.innerHTML = '<div style="font-size:12px; font-weight:700; letter-spacing:1.4px; color:var(--amber-deep); margin-bottom:12px;">SCENE ' + i + ' / 5</div>' + drawScene(i);
     var idx = Math.max(0, Math.min(5, i));
     cap.innerHTML = steps[idx].cap;
   }
