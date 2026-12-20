@@ -479,17 +479,16 @@
     <div class="kicker">HOW IT WORKS</div>
     <h2>The machine — the movie <span class="m-flag">AUTO-LOOPING · ~30s</span></h2>
     <p style="color:var(--muted); font-size:13.5px; margin:8px 0 16px;">
-      One month, five scenes, forever. Every fact stamped, every voice humbled, one portfolio — and the same
-      loop that produced every published number. Pause any time; click a scene to jump.</p>
+      Five scenes: <b>data in → worked → ridge → ranking → judged vs the S&amp;P 500</b>. It loops; pause or click a scene. The same steps that produced every published number.</p>
 
     <div class="machine-console reveal">
       <div class="m-steps" role="tablist" aria-label="Movie scenes">
-        <button class="m-step-btn" data-s="0"><span class="n">🎬</span>OPENING</button>
-        <button class="m-step-btn" data-s="1"><span class="n">SCENE 1</span>THE BOUNCER</button>
-        <button class="m-step-btn" data-s="2"><span class="n">SCENE 2</span>DOLLARS REJECTED</button>
-        <button class="m-step-btn" data-s="3"><span class="n">SCENE 3</span>MEGA vs α</button>
-        <button class="m-step-btn" data-s="4"><span class="n">SCENE 4</span>THE RACE</button>
-        <button class="m-step-btn" data-s="5"><span class="n">SCENE 5</span>THE GRADE</button>
+        <button class="m-step-btn" data-s="0"><span class="n">SCENE 0</span>THE DATA</button>
+        <button class="m-step-btn" data-s="1"><span class="n">SCENE 1</span>NO PEEKING</button>
+        <button class="m-step-btn" data-s="2"><span class="n">SCENE 2</span>WORK THE DATA</button>
+        <button class="m-step-btn" data-s="3"><span class="n">SCENE 3</span>APPLY RIDGE</button>
+        <button class="m-step-btn" data-s="4"><span class="n">SCENE 4</span>THE OUTCOME</button>
+        <button class="m-step-btn" data-s="5"><span class="n">SCENE 5</span>VS S&amp;P 500</button>
       </div>
       <div class="m-stage" id="m-stage"></div>
       <div class="m-cap" id="m-cap"></div>
@@ -736,18 +735,18 @@ var M = (function(){
       cap: 0; } },
   ];
   steps = [
-    {n:"🎬", label:"OPENING",
-     cap:"<b>Lumijin presents: one month of the machine.</b> Five small steps, ~500 companies, repeated forever — and everything it produces is published."},
-    {n:"1️⃣", label:"STAMP THE FACTS",
-     cap:"<b>The bouncer at the door.</b> Three facts arrive wearing real date stamps — and one spy (tomorrow\u2019s price, leaked 🙊) is thrown out: <b>not public yet, not on the table.</b>"},
-    {n:"2️⃣", label:"SCORECARD",
-     cap:"<b>Dollar levels are thrown out.</b> \u201c$50,000,000 revenue\u201d sounds serious — but dollars don\u2019t compare across companies. Ratios and ranks only: margins, growth, cash-flow rank."},
-    {n:"3️⃣", label:"30 EXPERTS VOTE",
-     cap:"<b>One expert gets a megaphone… the leash says: humble.</b> A naive model lets the loudest voice win — the ridge penalty (α) shrinks every bar back to an honest size. Prediction = the weighted sum of 30 humble votes."},
-    {n:"4️⃣", label:"THE HORSE RACE",
-     cap:"<b>Every company races; the S&amp;P 500 walks.</b> The top 10, equal weight, long-only, enter the portfolio for one quarter. No leverage, no options, no shorting — and nobody scalps."},
-    {n:"5️⃣", label:"WAIT &amp; GRADE",
-     cap:"<b>Patience is the last instrument.</b> 63 trading days pass, then the grade: excess vs the S&amp;P 500, net of 20 bps — one more row in the public ledger. Next month starts again."},
+    {n:"0️⃣", label:"WHERE THE DATA COMES FROM",
+     cap:"<b>Three public taps feed the machine</b> — SEC filings (stamped with the real filing date), daily OHLCV prices from Twelve Data, and macro releases (CPI, fed funds, curve) with their publication lags. No paid secrets, no gut feeling — every input is checkable."},
+    {n:"1️⃣", label:"NO PEEKING (THE BOUNCER)",
+     cap:"<b>The quality gate.</b> Every input is re-checked: is it knowable on the decision date? A leaked tomorrow-price is thrown out on sight — zero peeking violations across 75,000 rows."},
+    {n:"2️⃣", label:"WORK THE DATA",
+     cap:"<b>Raw dollars become comparable signals.</b> $50,000,000 revenue is struck out; margins, growth, cash-flow ranks stay. Each company becomes ~30 machine-ready numbers — the scorecard."},
+    {n:"3️⃣", label:"APPLY RIDGE",
+     cap:"<b>Ridge regression = 30 weighted votes.</b> The model computes one predicted number per company (its excess vs the S&amp;P 500 for the next quarter). The leash (α) keeps every weight modest, so no single signal dominates the vote."},
+    {n:"4️⃣", label:"THE OUTCOME — RANKING",
+     cap:"<b>The outcome is a ranking, not a number.</b> ~500 companies sorted by predicted excess; the top 10, equal weight, long-only, enter the portfolio for one quarter. That ranking is what the diary publishes."},
+    {n:"5️⃣", label:"VS THE S&amp;P 500",
+     cap:"<b>The S&amp;P 500 is subtracted after the quarter.</b> 63 trading days later the top-10 result is compared with what the index did in the same window — the difference (net of 20 bps) is the graded excess. Positive in 24 of 39 windows so far."},
   ];
   /* drawn human template: walkable, scalable, dressed */
   function person(x, y, s, o){
@@ -795,16 +794,31 @@ var M = (function(){
         + '</g>';
     }
     if (s === 0){
-      var founders = person(250, 196, 1.7, { shirt: GOLD_SOFT, tie: true, walking: true, speed: 3.6, wave: false })
-        + nameTag(250, 52, "DANIEL · RESEARCH")
-        + person(420, 196, 1.7, { shirt: "#1b2735", tie: true, walking: true, speed: 3.6, delay: 0.2, wave: true })
-        + nameTag(420, 52, "COSMIN · EXECUTION");
-      var flag = '<g transform="translate(560,116)" class="mv-fade"><line x1="0" y1="80" x2="0" y2="0" stroke="' + INK + '" stroke-width="4"/>'
-        + '<rect x="0" y="0" width="86" height="40" rx="6" fill="' + GOLD_SOFT + '"/>'
-        + '<text x="43" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + INK + '">LUMIJIN</text>'
-        + '<text x="43" y="30" text-anchor="middle" font-size="7" fill="' + INK + '">THE MACHINE</text></g>';
-      var note = '<text x="360" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="' + GOLD + '" letter-spacing="1.5">TWO HUMANS. ONE MACHINE.</text>';
-      return stageTop(note + founders + flag);
+      var sec = '<g transform="translate(60,64)"><rect x="0" y="0" width="110" height="96" rx="6" fill="' + INK + '"/>'
+        + '<rect x="0" y="0" width="110" height="60" rx="6" fill="#22354d"/>'
+        + '<text x="55" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" letter-spacing="1">SEC EDGAR</text>'
+        + '<rect x="16" y="44" width="14" height="46" fill="' + GOLD_SOFT + '"/><rect x="48" y="44" width="14" height="46" fill="' + GOLD_SOFT + '"/><rect x="80" y="44" width="14" height="46" fill="' + GOLD_SOFT + '"/>'
+        + '<text x="55" y="82" text-anchor="middle" font-size="7" fill="#c7d2d8" letter-spacing="1">FILINGS · FILED-DATE</text></g>';
+      var term = '<g transform="translate(300,58)"><rect x="0" y="0" width="120" height="82" rx="8" fill="#1b2735"/>'
+        + '<rect x="8" y="8" width="104" height="50" rx="4" fill="#0d1622"/>'
+        + '<polyline points="16,44 40,30 58,38 76,22 96,28 106,18" fill="none" stroke="#7fb08a" stroke-width="2.5"/>'
+        + '<text x="60" y="72" text-anchor="middle" font-size="7.5" fill="#c7d2d8" letter-spacing="1">TWELVE DATA · OHLCV 63-TD</text></g>';
+      var macro = '<g transform="translate(520,64)"><rect x="0" y="0" width="130" height="80" rx="8" fill="#ffffff" stroke="#d8cdb8"/>'
+        + '<text x="65" y="22" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + INK + '">FED 4.14% · CPI 2.9%</text>'
+        + '<text x="65" y="38" text-anchor="middle" font-size="8.5" fill="' + MUTED + '">SLOPE +0.19 · HY 3.91pp</text>'
+        + '<text x="65" y="60" text-anchor="middle" font-size="7.5" fill="' + MUTED + '" letter-spacing="1">FRED + TREASURY · RELEASE LAGS APPLIED</text></g>';
+      var papers = '<g class="mv-walkfar"><rect x="230" y="118" width="30" height="20" rx="3" fill="#ffffff" stroke="#a9b6c2"/><text x="245" y="133" text-anchor="middle" font-size="6" fill="' + INK + '">filed ✓</text></g>'
+        + '<g class="mv-walkfar" style="animation-delay:.4s"><rect x="400" y="118" width="30" height="20" rx="3" fill="#ffffff" stroke="#a9b6c2"/><text x="415" y="133" text-anchor="middle" font-size="6" fill="' + INK + '">63td ✓</text></g>'
+        + '<g class="mv-walkfar" style="animation-delay:.8s"><rect x="560" y="118" width="30" height="20" rx="3" fill="#ffffff" stroke="#a9b6c2"/><text x="575" y="133" text-anchor="middle" font-size="6" fill="' + INK + '">lagged ✓</text></g>';
+      var funnel = '<g transform="translate(300,150)">'
+        + '<polygon points="70,0 130,0 112,44 88,44" fill="' + INK + '"/>'
+        + '<rect x="88" y="44" width="24" height="10" fill="' + GOLD_SOFT + '"/>'
+        + '<text x="100" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">THE MACHINE</text></g>';
+      var arrows = '<path d="M 250 128 C 280 138 300 146 300 150" fill="none" stroke="' + MUTED + '" stroke-width="2"/>'
+        + '<path d="M 470 128 C 450 138 430 146 400 150" fill="none" stroke="' + MUTED + '" stroke-width="2"/>'
+        + '<path d="M 585 130 C 540 142 480 146 402 150" fill="none" stroke="' + MUTED + '" stroke-width="2"/>';
+      var title = '<text x="360" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">STEP 0 — WHERE THE DATA COMES FROM</text>';
+      return stageTop(sec + term + macro + papers + arrows + funnel + title);
     }
     if (s === 1){
       var door = '<g transform="translate(560,60)"><rect x="0" y="0" width="96" height="136" rx="10" fill="' + INK + '"/>'
@@ -889,7 +903,7 @@ var M = (function(){
   function show(i){
     btns.forEach(function(b){ b.classList.toggle("active", b.dataset.s === String(i)); });
     var lbl = document.getElementById("m-scene-label");
-    if (lbl){ lbl.textContent = (i === 0 ? "OPENING" : i === 1 ? "THE BOUNCER" : i === 2 ? "DOLLARS REJECTED" : i === 3 ? "MEGA vs α" : i === 4 ? "THE RACE" : "THE GRADE") + " · SCENE " + i + "/5"; }
+    if (lbl){ lbl.textContent = (i === 0 ? "WHERE THE DATA COMES FROM" : i === 1 ? "NO PEEKING" : i === 2 ? "WORK THE DATA" : i === 3 ? "APPLY RIDGE" : i === 4 ? "THE OUTCOME" : "VS THE S&P 500") + " · SCENE " + i + "/5"; }
     stage.innerHTML = '<div style="font-size:12px; font-weight:700; letter-spacing:1.4px; color:var(--amber-deep); margin-bottom:12px;">SCENE ' + i + ' / 5</div>' + drawScene(i % scenes.length);
     var idx = Math.max(0, Math.min(5, i));
     cap.innerHTML = steps[idx].cap;
