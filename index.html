@@ -988,10 +988,17 @@ var M = (function(){
     runLoop(0);
   }
   var nextUp = 1;
-  btns.forEach(function(b){ b.addEventListener("click", function(){ paused = true; stopAll(); nextUp = (+b.dataset.s + 1) % 6; show(+b.dataset.s); playBtn.textContent = "▶ Resume"; }); });
-  playBtn.addEventListener("click", function(){ paused = false; playBtn.textContent = "▮▮ Pause while playing"; play(); });
+  function pause(){ paused = true; stopAll(); playBtn.textContent = "▶ Play the movie"; }
+  btns.forEach(function(b){ b.addEventListener("click", function(){ paused = true; stopAll(); nextUp = (+b.dataset.s + 1) % 6; show(+b.dataset.s); playBtn.textContent = "▶ Play the movie"; }); });
+  playBtn.addEventListener("click", function(){
+    if (paused){ paused = false; playBtn.textContent = "▮▮ Pause"; runFrom(nextUp); }
+    else { pause(); }
+  });
+  var resetBtn = document.getElementById("m-reset");
+  if (resetBtn){ resetBtn.addEventListener("click", function(){
+    paused = false; stopAll(); nextUp = 1; playBtn.textContent = "▮▮ Pause"; runLoop(0); }); }
   show(0); runLoop(0);
-  return { play: play };
+  return { play: play, reset: function(){ if (resetBtn){ resetBtn.click(); } } };
 })();
 
 
