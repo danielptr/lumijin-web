@@ -824,10 +824,7 @@ document.addEventListener("visibilitychange", function(){ if(!document.hidden){ 
 
 /* stats count-up */
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".stat .n .mono, .statbig .mono").forEach(function(el){
-  var to = parseFloat(el.dataset.to || el.textContent.replace(/[^0-9.-]/g, "").replace(/^\+$/, "0"));
-});
-/* count-up applied to the gate t value only (keep it subtle) */
+/* count-up applied to the gate t value (subtle; guarded) */
 var tEl = document.querySelector(".statrow .mono");
 if (tEl && !reduce){
   var to = 2.01, t0 = null, dur = 700;
