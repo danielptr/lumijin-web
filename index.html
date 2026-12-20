@@ -880,20 +880,22 @@ var M = (function(){
     if (s === 3){
       var bars = "";
       for (var i = 0; i < 14; i++){
-        var x = 90 + i * 40;
-        var h = (i === 7) ? 120 : 34 + (i % 3) * 9;
-        bars += '<g transform="translate(' + x + ',' + (196 - h) + ')"><rect width="16" height="' + h + '" rx="4" fill="' + (i === 7 ? RED : GOLD_SOFT) + '"/>'
-          + (i === 7 ? '<text x="8" y="-12" text-anchor="middle" font-size="9" font-weight="800" fill="' + RED + '">LOUD</text>' : '') + '</g>';
+        var x = 60 + i * 34;
+        var h = (i === 7) ? 100 : 34 + (i % 3) * 9;
+        bars += '<g transform="translate(' + x + ',' + (198 - h) + ')"><rect width="16" height="' + h + '" rx="4" fill="' + (i === 7 ? RED : GOLD_SOFT) + '"/>'
+          + (i === 7 ? '<text x="8" y="-10" text-anchor="middle" font-size="9" font-weight="800" fill="' + RED + '">LOUD</text>' : '') + '</g>';
       }
-      var leash = '<path class="mv-leash" d="M 424 30 C 436 70 408 82 404 88" fill="none" stroke="' + GOLD + '" stroke-width="2.6" stroke-dasharray="230" stroke-dashoffset="230"/>'
-        + '<text x="446" y="56" font-size="15">⚖️ α</text>';
-      var formula = '<g transform="translate(360,120)"><rect x="-150" y="0" width="300" height="30" rx="8" fill="#ffffff" stroke="#d8cdb8"/>'
-        + '<text x="0" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="' + INK + '">prediction = Σ (weight × signal) + b</text></g>';
-      var out = '<g class="mv-pop" style="animation-delay:2.2s" transform="translate(230,158)">'
-        + '<rect width="260" height="44" rx="10" fill="#ffffff" stroke="' + GOLD + '" stroke-width="2.4"/>'
-        + '<text x="130" y="20" text-anchor="middle" font-size="10" fill="' + MUTED + '">OUTPUT — one per company:</text>'
-        + '<text x="130" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="' + GOLD + '">PREDICTED EXCESS +2.1%</text></g>';
-      return stageTop(bars + leash + formula + out, "30 SIGNALS → ONE PREDICTION");
+      var leash = '<text x="344" y="88" font-size="15">⚖️ α</text>'
+        + '<path class="mv-leash" d="M 350 94 C 330 100 322 104 318 108" fill="none" stroke="' + GOLD + '" stroke-width="2.4" stroke-dasharray="230" stroke-dashoffset="230"/>';
+      var formula = '<g transform="translate(330,34)"><rect x="-150" y="0" width="300" height="32" rx="8" fill="#ffffff" stroke="#d8cdb8"/>'
+        + '<text x="0" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="' + INK + '">prediction = Σ (weight × signal) + b</text></g>';
+      var out = '<g class="mv-pop" style="animation-delay:2.1s" transform="translate(536,74)">'
+        + '<rect width="178" height="70" rx="10" fill="#ffffff" stroke="' + GOLD + '" stroke-width="2.4"/>'
+        + '<text x="89" y="20" text-anchor="middle" font-size="9" fill="' + MUTED + '">OUTPUT — one per company:</text>'
+        + '<text x="89" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + INK + '">PREDICTED EXCESS</text>'
+        + '<text x="89" y="60" text-anchor="middle" font-size="15" font-weight="800" fill="' + GOLD + '">+2.1%</text></g>';
+      var arrow = '<path d="M 480 66 C 500 76 518 84 530 92" fill="none" stroke="' + GOLD + '" stroke-width="1.6" stroke-dasharray="4 3"/>';
+      return stageTop(bars + leash + formula + out + arrow, "30 SIGNALS → ONE PREDICTION");
     }
     if (s === 4){
       var chips = "";
