@@ -818,22 +818,35 @@ var M = (function(){
       return stageTop(sec + term + macro + papers + arrows + funnel, "public data is collected from three taps and funnels into the machine");
     }
     if (s === 1){
-      var banner = '<g><rect x="230" y="10" width="260" height="24" rx="6" fill="' + RED + '" opacity=".18"/>'
-        + '<text x="360" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="' + RED + '">GATE: IS IT KNOWABLE ON DECISION DATE?</text></g>';
-      var door = '<g transform="translate(560,66)"><rect x="0" y="0" width="96" height="130" rx="10" fill="' + INK + '"/>'
-        + '<text x="48" y="-8" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + GOLD + '" letter-spacing="1">TIME-MACHINE CLUB</text>'
-        + '<circle cx="80" cy="66" r="3.5" fill="' + GOLD_SOFT + '"/></g>';
-      var walkers = paper(150, 168, "FILED 05-08 ✓", 0, true)
-                  + paper(50, 168, "CLOSE 12-01 ✓", 0.25, true)
-                  + paper(330, 168, "CPI +17d ✓", 0.5, true);
-      var sneaky = '<g class="mv-late" style="animation-delay:1.9s" transform="translate(310,176)"><rect x="-38" y="-38" width="76" height="74" rx="5" fill="#d9d9df" stroke="#b9b9c2"/>'
-        + '<text x="0" y="-14" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + INK + '">⚠ LEAKED PRICE — TOMORROW</text>'
-        + '<text x="0" y="2" text-anchor="middle" font-size="7.5" fill="' + MUTED + '">(knows the future → NOT allowed)</text>'
-        + '<text x="0" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="' + RED + '">REJECTED</text></g>';
-      var arm = '<g class="mv-armslam" transform="translate(486,110)"><rect x="-6" y="-6" width="54" height="10" rx="5" fill="' + INK + '"/></g>'
-        + '<text class="mv-glove" x="524" y="116">🖐️🚫</text>';
-      var passNote = '<text x="360" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="' + GREEN + '">green stamps = knowable → pass to the machine</text>';
-      return stageTop(banner + door + arm + walkers + sneaky + passNote, "the bouncer only passes facts knowable on the decision date");
+      // layout: lane left (papers walk in one by one) | gate right | sneaky paper joins the END of the queue
+      var banner = '<g><rect x="180" y="34" width="360" height="24" rx="6" fill="' + RED + '" opacity=".15"/>'
+        + '<text x="360" y="51" text-anchor="middle" font-size="11" font-weight="800" fill="' + RED + '">GATE: KNOWABLE ON THE DECISION DATE?</text></g>';
+      var door = '<g transform="translate(596,64)"><rect x="0" y="0" width="92" height="132" rx="10" fill="' + INK + '"/>'
+        + '<text x="46" y="-10" text-anchor="middle" font-size="9" font-weight="700" fill="' + GOLD + '" letter-spacing="1">TIME-MACHINE CLUB</text>'
+        + '<circle cx="76" cy="66" r="3.5" fill="' + GOLD_SOFT + '"/></g>';
+      var bouncer = '<g transform="translate(532,196) scale(1.45)">'
+        + '<rect class="mv-lega" x="-8" y="-22" width="7" height="22" rx="3" fill="#0e1723"/>'
+        + '<rect class="mv-legb" x="1" y="-22" width="7" height="22" rx="3" fill="#0e1723"/>'
+        + '<path d="M -12,-54 Q -12,-58 0,-58 Q 12,-58 12,-54 L 12,-24 Q 12,-20 0,-20 Q -12,-20 -12,-24 Z" fill="' + INK + '"/>'
+        + '<rect x="13.5" y="-52" width="5.5" height="18" rx="2.7" fill="#f5d9b8"/>'
+        + '<circle cx="0" cy="-73" r="10" fill="#f5d9b8"/>'
+        + '<path d="M -10.5,-73 a 10.5,10.5 0 0 1 21,0 z" fill="#20242c"/>'
+        + '<rect x="-7.5" y="-76" width="15" height="5" rx="2" fill="' + INK + '"/>'
+        + '<path d="M -2.5,-50 L 2.5,-50 L 1,-40 Z" fill="' + GOLD + '"/></g>'
+        + nameTag(532, 100, "THE BOUNCER");
+      // three honest papers, evenly spaced along the lane so they never touch
+      var walkers = paper(110, 196, "FILED 05-08 ✓", 0, true)
+                  + paper(230, 196, "CLOSE 12-01 ✓", 0.35, true)
+                  + paper(350, 196, "CPI +17d ✓", 0.7, true)
+                  + '<text x="230" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + GREEN + '">green stamps = knowable → pass ✓</text>';
+      var sneaky = '<g class="mv-late" style="animation-delay:1.9s" transform="translate(395,96)">'
+        + '<rect x="-42" y="-26" width="84" height="52" rx="6" fill="#d9d9df" stroke="#b9b9c2"/>'
+        + '<text x="0" y="-10" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + INK + '">⚠ LEAKED PRICE — TOMORROW</text>'
+        + '<text x="0" y="6" text-anchor="middle" font-size="7.5" fill="' + MUTED + '">(knows the future → not allowed)</text>'
+        + '<text x="0" y="22" text-anchor="middle" font-size="9" font-weight="800" fill="' + RED + '">REJECTED</text></g>'
+        + '<g class="mv-glove" transform="translate(486,104)">🖐️🚫</g>';
+      var passNote = '<text x="230" y="70" text-anchor="middle" font-size="9.5" fill="' + MUTED + '" class="mv-fade" style="animation-delay:1.2s">one by one, no crowding</text>';
+      return stageTop(banner + walkers + passNote + door + bouncer + sneaky, "the bouncer only passes facts knowable on the decision date");
     }
     if (s === 2){
       var raw = '<g transform="translate(70,66)"><rect width="200" height="110" rx="10" fill="#e9e9ef" stroke="#b9b9c2" stroke-dasharray="5 4"/>'
