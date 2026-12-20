@@ -591,7 +591,7 @@ var M = (function(){
   var rnd = function(a, b){ return a + Math.random()*(b-a); };
   var steps = [
     {t:"Filings arrive — every number carries its own stamp.",
-     cap:'<b>Step 1 — the time-machine rule.</b> Gross margins, debt, cash flow: each fact enters the machine stamped with the day it became public (<code>available_at ≤ decision date</code>). Facts from the future simply don't exist here — verified zero violations on 75,000 rows.'},
+     cap:'<b>Step 1 — the time-machine rule.</b> Gross margins, debt, cash flow: each fact enters the machine stamped with the day it became public (<code>available_at ≤ decision date</code>). Facts from the future simply do not exist here — verified zero violations on 75,000 rows.'},
     {t:"Raw numbers become ratios and ranks",
      cap:'<b>Step 2 — the scorecard.</b> "Revenue" or "debt" alone mean nothing — raw dollars are excluded by policy. Each company becomes a scorecard of ratios and ranks: margins and their growth, debt relative to earnings, cash-flow rank in the market. About 30 numbers per company, all comparable.'},
     {t:"30 experts vote — each pulled toward humility",
@@ -599,7 +599,7 @@ var M = (function(){
     {t:"500 companies ranked — the top 10 bought",
      cap:'<b>Step 4 — the monthly horse race.</b> On the decision date the model scores every company; they sort into a ranking. The top 10 enter a portfolio — <b>equal weight, long-only</b> — and everyone else waits for next month. No leverage, no shorting.'},
     {t:"Wait 63 trading days, then grade against the market",
-     cap:'<b>Step 5 — the grade.</b> The portfolio is held one full quarter; the outcome can't be known earlier, so the machine simply waits. At maturity: the excess vs the S&amp;P 500, net of 20 bps round-trip costs, is recorded — one more row in the ledger, one more line in the diary. This is the only step the trial publishes.'}
+     cap:'<b>Step 5 — the grade.</b> The portfolio is held one full quarter; the outcome cannot be known earlier, so the machine simply waits. At maturity: the excess vs the S&amp;P 500, net of 20 bps round-trip costs, is recorded — one more row in the ledger, one more line in the diary. This is the only step the trial publishes.'}
   ];
 
   function visual(n){
@@ -608,7 +608,7 @@ var M = (function(){
         + '<div class="m-doc"><b>SEC 10-Q · filing 2026-05-08</b>Gross margin <b style="color:var(--gold)">34% ↑</b><br>Debt/Earnings 1.2× <span class="stamp">AVAILABLE 05-08</span></div>'
         + '<div class="m-doc"><b>Prices · close 2026-11-30</b>Return 63d <b style="color:var(--gold)">+4.1%</b><br>Vol(60d) 18% <span class="stamp">AVAILABLE 12-01</span></div>'
         + '<div class="m-doc"><b>FRED CPI · released +17d</b>Inflation 2.9% <b style="color:var(--gold)">stable</b><br>Curve slope +0.19 <span class="stamp">AVAILABLE +17D</span></div>'
-        + '</div><p class="m-leashlabel">Tomorrow's facts are not on the table — the machine cannot see them, by construction.</p>';
+        + '</div><p class="m-leashlabel">The facts of tomorrow are not on the table — the machine cannot see them, by construction.</p>';
     }
     if (n === 2){
       var chips = ['GROSS MARGIN 34% <b>↑2.1pts</b>','DEBT/EARNINGS 1.2× <b>↓</b>','FCF RANK <b>TOP 10%</b>','PRICE VS SMA200 <b>+12%</b>','60D VOL 18% <b>median</b>','SALES GROWTH <b>+9% YoY</b>'];
