@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumijin research diary — 2026-W51</title>
+<meta name="description" content="The weekly research diary of the Lumijin Door-1 trial: every prediction measured against the market, published as-is.">
+<link rel="icon" type="image/png" href="https://lumijin.com/assets/lumijin-icon-trans.png">
+<style>
+  :root{--bg:#fbfaf7;--panel:#f5f7f9;--panel-deep:#eef2f5;--line:#e2e8ee;--line-dark:#c9d3dc;
+        --ink:#15273a;--muted:#5d7080;--amber-deep:#8f5c14;--amber-bright:#e0a94f;
+        --green:#1d6f40;--red:#b23c3c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Verdana,sans-serif;line-height:1.55}
+  main{max-width:900px;margin:0 auto;padding:0 22px 48px}
+  header{padding:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+  .logo img{width:26px;height:26px;display:block}
+  .logo b{font-size:15px;color:var(--ink)}
+  a.back{font-size:12.5px;color:var(--amber-deep)}
+  h1{font-size:25px;letter-spacing:-.02em;margin:12px 0 4px}
+  .sub{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-top:12px}
+  .card h3{font-size:10.5px;letter-spacing:1.6px;color:var(--amber-deep);margin-bottom:9px}
+  table{width:100%;border-collapse:collapse;font-size:12.6px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px dashed var(--line-dark)}
+  th{font-size:9.5px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .verdict{display:inline-block;font-size:9.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line-dark)}
+  .pass{color:var(--green);border-color:#bcd8c5;background:#eefaf1}
+  .fail{color:var(--red);border-color:#e6c4c4;background:#fdf1f1}
+  .hold{color:var(--muted);background:var(--panel-deep)}
+  .mono{font-variant-numeric:tabular-nums}
+  .dis{font-size:10.5px;color:var(--muted);margin-top:9px}
+  footer{border-top:1px solid var(--line);margin-top:24px;padding:12px 0;font-size:10px;color:var(--muted)}
+</style></head><body><main>
+<header>
+  <a class="logo" href="https://lumijin.com/">
+    <img src="https://lumijin.com/assets/lumijin-icon-trans.png" alt="Lumijin"><b>lumijin</b>
+  </a>
+  <a class="back" href="https://lumijin.com/">← back to the evidence page</a>
+</header>
+<h1>Lumijin research diary — 2026-W51</h1>
+<p class="sub">Machine-drafted and machine-published every week from the measurement ledger; the raw gate report and ledger sit beside it, open for inspection.
+All verdicts <b>MONITORING-ONLY</b> until the promotion checkpoint (2027-11-30).</p>
+
+<div class="card"><h3>TRIAL STATUS · DOOR-1 — DOOR_1_H63_LONG_ONLY_TOP10</h3>
+<p style="font-size:13px;margin-bottom:8px">Instrument: long-only top-10 of the monthly ranking, held one quarter,
+net excess vs the S&amp;P 500 after 20 bps round-trip costs.</p>
+<table><thead><tr><th>run</th><th>horizon</th><th>entry → exit</th></tr></thead><tbody><tr><td>Deflated Sharpe ≥ 0.95 at the campaign&#x27;s declared N=7</td><td><span class="verdict fail">not yet</span></td></tr>
+<tr><td>bootstrap CI excludes zero</td><td><span class="verdict pass">pass</span></td></tr>
+<tr><td>windows ≥ 45 at the checkpoint</td><td><span class="verdict fail">not yet</span></td></tr>
+<tr><td>Benjamini–Hochberg q=0.10 survival</td><td><span class="verdict fail">not yet</span></td></tr></tbody></table>
+</div>
+
+<div class="card"><h3>NEW MATURED WINDOWS THIS WEEK</h3>
+<p style="font-size:13px">No window outcomes matured in the last 7 days — the trial clock continues; next maturation follows the quarter-close freeze.</p>
+</div>
+
+<div class="card"><h3>THE NUMBERS THIS WEEK</h3>
+<p style="font-size:13px">instrument: t=2.012 over n=39 measured windows ·
+mean net per window: <b class="mono">+0.0248</b> ·
+95% CI <b class="mono">[0.001932, 0.048109]</b> ·
+Deflated Sharpe <b class="mono">0.7564</b> <span style="color:var(--muted)">(bar 0.95)</span></p>
+<p class="dis">ledger: 185 windows —
+H126/measured=19; H21/frozen=1; H21/measured=118; H63/None=8; H63/measured=39 ·
+decision-day cohort published: 2026-10-30 (25 names)</p>
+</div>
+
+<div class="card"><h3>RECENT MEASURED WINDOWS · newest window BT21_20260831: realized rank IC -0.070</h3>
+<table><thead><tr><th>run</th><th>horizon</th><th>entry → exit</th></tr></thead><tbody><tr><td>BT126_20260130</td><td>H126</td><td>2026-01-30 → 2026-08-03</td></tr>
+<tr><td>BT21_20260227</td><td>H21</td><td>2026-02-27 → 2026-03-30</td></tr>
+<tr><td>BT63_20260227</td><td>H63</td><td>2026-02-27 → 2026-05-29</td></tr>
+<tr><td>BT21_20260331</td><td>H21</td><td>2026-03-31 → 2026-04-30</td></tr>
+<tr><td>BT21_20260430</td><td>H21</td><td>2026-04-30 → 2026-06-01</td></tr>
+<tr><td>BT21_20260529</td><td>H21</td><td>2026-05-29 → 2026-06-30</td></tr>
+<tr><td>BT63_20260529</td><td>H63</td><td>2026-05-29 → 2026-08-28</td></tr>
+<tr><td>BT21_20260630</td><td>H21</td><td>2026-06-30 → 2026-07-30</td></tr>
+<tr><td>BT21_20260731</td><td>H21</td><td>2026-07-31 → 2026-08-31</td></tr>
+<tr><td>BT21_20260831</td><td>H21</td><td>2026-08-31 → 2026-09-30</td></tr></tbody></table>
+</div>
+
+<div class="card"><h3>FAILURES / MISSING</h3>
+<p style="font-size:13px">None new; promotion checks remain unpassed by design until the checkpoint —
+and that verdict is part of the published record.</p>
+</div>
+
+<div class="card"><h3>BENCHMARK &amp; COST ASSUMPTIONS</h3>
+<p style="font-size:13px">Benchmark: S&amp;P 500 <b>price return (dividends excluded)</b> — the registered comparison.
+Costs: <b>20 bps round trip</b> already deducted in every figure; 100 bps is the sensitivity-sweep ceiling.
+A dividend-inclusive supplement is not yet published and will be labelled separately when available.</p>
+</div>
+
+<div class="card"><h3>MISSING DATA &amp; OPERATIONAL EXCEPTIONS</h3>
+<p style="font-size:13px; margin-bottom:6px">• Window <b>REPLAY20261130_H21</b> frozen 2026-11-30 — awaiting month-end candles to measure; expected with the next data refresh.
+• Watchdog: the Dec-9 stale-alarm follow-up remains documented in the runbook.</p>
+<p class="dis">No exceptions affecting published numbers.</p>
+</div>
+
+<div class="card"><h3>SUPPORTING RECORDS</h3>
+<p style="font-size:13px"><a href="https://lumijin.com/materials/" style="color:var(--amber-deep); font-weight:600;">/materials/</a> —
+trial protocol, unedited gate verdict, measurement ledger ·
+<a href="https://lumijin.com/metric-definitions.html" style="color:var(--amber-deep); font-weight:600;">/metric-definitions.html</a> —
+every displayed figure with definition, unit, period and source.</p>
+</div>
+
+<div class="card"><h3>NEXT SCHEDULED MILESTONE</h3>
+<p style="font-size:13px">Quarter-close freeze (2026-12-31); decision-date list 2027-01-29;
+measurement lands a few days after each +63-trading-day window closes.</p>
+</div>
+
+<p class="dis">Historical, after costs, not investment advice, full data published.
+Simulated results are not the same as actual trading.</p>
+<footer>Lumijin research diary · machine-generated from hash-checked artifacts · <a href="https://lumijin.com/">lumijin.com</a></footer>
+</main></body></html>
