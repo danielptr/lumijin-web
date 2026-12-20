@@ -76,9 +76,12 @@
   .hero h1 em{font-style:normal; color:var(--gold);}
   .hero .sub{font-size:17px; color:var(--soft); max-width:600px; margin-top:16px;}
   .hero .sub em{color:var(--gold); font-style:normal; font-weight:600;}
-  .meta{margin-top:22px; font-size:13.5px; color:var(--muted);}
-  .meta b{color:var(--ink); font-weight:600;}
-  .meta .sep{margin:0 10px; color:var(--line-dark,#d9d3c6);}
+  .meta-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:22px; max-width:780px;}
+  @media (max-width:700px){.meta-row{grid-template-columns:1fr; gap:10px;}}
+  .mstat{display:block; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+         font-size:13px; color:var(--muted);}
+  .mstat b{color:var(--ink); font-weight:700; font-size:15px;}
+  .mstat .mnote{display:block; font-size:10.5px; color:var(--faint); margin-top:2px;}
   .mark{display:grid; place-items:center; background:linear-gradient(165deg,#20304a 0%,#0b1522 72%);
         border-radius:26px; padding:20px 14px; width:170px;
         box-shadow:inset 0 0 0 1px rgba(232,182,90,.28), 0 18px 44px rgba(13,22,34,.28);}
@@ -350,10 +353,11 @@
         <img src="assets/lumijin-logo-trans.png" alt="" style="width:150px; height:auto;">
       </div>
     </div>
-    <p class="meta" style="max-width:760px;">
-      <b class="mono">+2.48%</b> per quarter vs the S&amp;P 500, 39 windows, after costs<span class="sep">|</span>
-      <b class="mono">185</b> measurement records published<span class="sep">|</span>
-      <b class="mono">0</b> look-ahead violations in 75,000 rows</p>
+    <div class="meta-row">
+      <span class="mstat"><b class="mono">+2.48%</b> per quarter vs the S&amp;P 500<span class="mnote">39 windows · after costs</span></span>
+      <span class="mstat"><b class="mono">185</b> measurement records<span class="mnote">published, 2016 → 2026</span></span>
+      <span class="mstat"><b class="mono">0</b> look-ahead violations<span class="mnote">checked across 75,000 rows</span></span>
+    </div>
   </section>
 
   <!-- ===================== EVIDENCE ===================== -->
