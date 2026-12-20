@@ -818,11 +818,11 @@ var M = (function(){
       var lane = '<line x1="125" y1="171" x2="632" y2="171" stroke="#cdbf9f" stroke-width="2.5"/>'  // the baseline the tiles sit on
                + '<path d="M 634 165 L 644 171 L 634 177" fill="none" stroke="' + GOLD + '" stroke-width="2"/>';
       var machine = '<g>'
-          + '<rect x="648" y="118" width="66" height="106" rx="10" fill="' + INK + '"/>'
+          + '<rect x="648" y="118" width="66" height="86" rx="10" fill="' + INK + '"/>'
           + '<rect x="656" y="132" width="50" height="22" rx="4" fill="' + GOLD_SOFT + '"/>'
           + '<text x="681" y="147" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + INK + '" letter-spacing=".5">INTAKE</text>'
-          + '<text x="681" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">THE</text>'
-          + '<text x="681" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">MACHINE</text></g>';
+          + '<text x="681" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">THE</text>'
+          + '<text x="681" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">MACHINE</text></g>';
       var note = '<text x="125" y="206" text-anchor="middle" font-size="9" fill="' + MUTED + '">3 public data taps enter the machine — every document carries its stamp</text>';
       return stageTop(boxes + lane + papers + machine + note, "public data is collected from three taps and enters the machine");
     }
