@@ -118,14 +118,14 @@
 
   /* ticket + receipt cards (light) */
   .paper{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); overflow:hidden;}
-  .paper .head{padding:12px 18px; font-size:10.5px; letter-spacing:1.6px; font-weight:700; color:var(--gold);
+  .paper .head{padding:9px 15px; font-size:10px; letter-spacing:1.6px; font-weight:700; color:var(--gold);
                background:var(--gold-wash); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:10px;}
   .paper dl{padding:4px 0;}
-  .paper .row{display:grid; grid-template-columns:150px 1fr; gap:10px; padding:10px 18px; border-bottom:1px dashed var(--hair); font-size:13px;}
+  .paper .row{display:grid; grid-template-columns:150px 1fr; gap:6px 14px; padding:8px 15px; border-bottom:1px dashed var(--hair); font-size:12.6px;}
   .paper .row:last-of-type{border-bottom:none;}
   .paper dt{color:var(--muted); font-size:10.5px; letter-spacing:1px; font-weight:600;}
   .paper dd b{color:var(--gold); font-weight:600;}
-  .paper .sign{padding:10px 18px; font-size:10.5px; color:var(--muted); background:var(--gold-wash); border-top:1px solid var(--border); letter-spacing:.8px;}
+  .paper .sign{padding:8px 15px; font-size:10px; color:var(--muted); background:var(--gold-wash); border-top:1px solid var(--border); letter-spacing:.8px;}
 
   /* locks */
   .locks{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
@@ -135,9 +135,9 @@
   .mail:hover{color:var(--gold);}
   @media (max-width:900px){.locks{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:560px){.locks{grid-template-columns:1fr;}}
-  .lock{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow-card);}
-  .lock .ic{width:34px; height:34px; border-radius:9px; background:var(--gold-wash); color:var(--gold);
-            display:grid; place-items:center; margin-bottom:12px;}
+  .lock{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-card);}
+  .lock .ic{width:28px; height:28px; border-radius:8px; background:var(--gold-wash); color:var(--gold);
+            display:grid; place-items:center; margin-bottom:8px;}
   .lock h3{font-size:13px; font-weight:700; letter-spacing:.4px; margin-bottom:6px;}
   .lock p{font-size:12.6px; color:var(--muted);}
 
@@ -343,18 +343,16 @@
   <section id="rule">
     <div class="kicker">FOR TRADERS</div>
     <h2>The whole system is one ticket</h2>
-    <p class="sub" style="color:var(--muted); font-size:13.5px; margin-bottom:16px;">
-      Everything else in this machine exists to make sure this ticket is measured honestly.</p>
-    <div class="grid-2">
+    <p class="sub" style="color:var(--muted); font-size:13px; margin-bottom:10px;">
+      Everything else in this machine exists to measure this ticket honestly.</p>
+    <div class="grid-2" style="gap:16px;">
       <div class="paper reveal">
         <div class="head"><span>LUMIJIN · RESEARCH TICKET — SIMULATED</span><span>EFFECTIVE 2026-12-19</span></div>
         <dl>
-          <div class="row"><dt>INSTRUMENT</dt><dd>Top-10 names of the monthly ranking, <b>equal weight, long-only</b></dd></div>
-          <div class="row"><dt>HOLD</dt><dd>One quarter — 63 trading days; decision dates: last NYSE session of Jan / Apr / Jul / Oct</dd></div>
-          <div class="row"><dt>INPUTS</dt><dd>SEC filings (real filing-date stamps) + daily prices + macro regime; ranks and ratios only — no absolute price levels</dd></div>
-          <div class="row"><dt>BENCHMARK</dt><dd>S&P 500; every published number is an <b>excess</b> return, after costs</dd></div>
-          <div class="row"><dt>COSTS</dt><dd>20 bps round trip assumed; the measured curve still beats SPY at <b>100 bps</b> (sweep ceiling)</dd></div>
-          <div class="row"><dt>EXCLUDED</dt><dd>Leverage, options, shorting, daily scalping — and any new signal until the verdict</dd></div>
+          <div class="row"><dt>INSTRUMENT</dt><dd><b>Top-10, equal weight, long-only</b> · held one quarter (63 trading days) · decision dates Jan / Apr / Jul / Oct</dd></div>
+          <div class="row"><dt>INPUTS</dt><dd>SEC filings (real filing-date stamps) + daily prices + macro · ranks and ratios only</dd></div>
+          <div class="row"><dt>BENCHMARK &amp; COSTS</dt><dd>S&P 500 excess return · <b>20 bps</b> round trip in every figure (curve still beats SPY at <b>100 bps</b>)</dd></div>
+          <div class="row"><dt>EXCLUDED</dt><dd>Leverage, options, shorting, scalping — and any new signal until the verdict</dd></div>
         </dl>
         <div class="sign">SIGNED &amp; FROZEN 2026-12-19 · ANY CHANGE TO THE METHOD VOIDS THE TRIAL</div>
       </div>
