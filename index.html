@@ -186,6 +186,75 @@
   footer{border-top:1px solid var(--border); margin-top:48px; padding:18px 0 2px; font-size:11px; color:var(--faint);
          display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
   footer .fine{flex:1; min-width:280px;}
+  /* ---------- machine movie ---------- */
+  .machine-console{background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .m-flag{display:inline-block; font-size:10px; letter-spacing:1.4px; font-weight:700; color:var(--amber-deep);
+          border:1px solid #eadfc4; background:var(--panel-deep); border-radius:999px; padding:3px 12px; margin-left:8px; vertical-align:middle;}
+  .m-steps{display:flex; border-bottom:1px solid var(--line); background:var(--panel-deep);}
+  .m-step-btn{flex:1; background:none; border:none; border-right:1px solid var(--line); padding:9px 5px; cursor:pointer;
+              font-family:inherit; font-size:10px; font-weight:700; letter-spacing:.7px; color:var(--muted);}
+  .m-step-btn:last-child{border-right:none;}
+  .m-step-btn .n{display:block; font-size:8.5px; color:var(--amber-deep); margin-bottom:3px; letter-spacing:1px;}
+  .m-step-btn.active{background:var(--panel); color:var(--ink);}
+  .m-step-btn:hover{color:var(--ink);}
+  .m-stage{min-height:258px; padding:22px 28px; position:relative; overflow:hidden;}
+  .m-cap{border-top:1px dashed var(--line-dark); padding:11px 16px; background:var(--panel); font-size:12.6px; color:var(--ink-soft); min-height:56px;}
+  .m-cap b{color:var(--ink);}
+  .m-controls{display:flex; gap:8px; justify-content:flex-end; padding:8px 12px; background:var(--panel); border-top:1px solid var(--line); align-items:center;}
+  .m-controls .l{font-size:10.5px; color:var(--muted); margin-right:auto; letter-spacing:1px;}
+  .m-btn{font-size:11.5px; font-weight:600; border:1px solid var(--line); background:#ffffff; color:var(--ink-soft); border-radius:999px; padding:6px 14px; cursor:pointer; font-family:inherit;}
+  .m-btn.primary{background:var(--amber-bright); color:#04121f; border-color:var(--amber-bright);}
+  .m-h1{font-size:28px; font-weight:800; letter-spacing:-.02em; animation:zoomin 1s ease both; text-align:center; margin-top:74px;}
+  .m-h1 small{display:block; font-size:11.5px; color:var(--amber-deep); font-weight:700; letter-spacing:2.4px; margin-top:10px; animation:fadein .8s .5s ease both;}
+  .m-count{font-size:44px; font-weight:800; color:var(--amber-deep); text-align:center; margin-top:18px; animation:pulse 1s ease infinite;}
+  .m-fade{animation:fadein .7s ease both;}
+  .m-slideL{animation:slideL .6s cubic-bezier(.2,.8,.2,1) both;}
+  .m-slideR{animation:slideR .6s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes slideL{0%{opacity:0; transform:translateX(-46px) rotate(-2deg);} 100%{opacity:1; transform:none;}}
+  @keyframes slideR{0%{opacity:0; transform:translateX(46px) rotate(2deg);} 100%{opacity:1; transform:none;}}
+  .m-doc{width:150px; background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:11px; font-size:11px; color:var(--muted); display:inline-block; vertical-align:top; margin-right:10px;}
+  .m-doc b{color:var(--ink); display:block; margin-bottom:5px; font-size:11px;}
+  .m-doc .stamp{display:inline-block; border:1.6px solid var(--green); color:var(--green); font-size:8.5px; font-weight:700; padding:1px 6px; border-radius:4px; transform:rotate(-6deg); letter-spacing:.5px; margin-top:6px;}
+  .m-doc.rej{border-color:var(--red);}
+  .m-doc.rej .stamp{border-color:var(--red); color:var(--red);}
+  .m-reject{animation:rejectout .8s 3.1s ease both;}
+  @keyframes rejectout{0%,55%{opacity:1; transform:none;} 80%{transform:translateX(-16px) rotate(-8deg);} 100%{opacity:0; transform:translateX(-70px) rotate(-12deg);}}
+  .m-glove{font-size:32px; animation:slam .4s 2.9s ease both; position:absolute; right:64px; top:96px;}
+  @keyframes slam{0%{opacity:0; transform:scale(2.6) rotate(18deg);} 70%{opacity:1; transform:scale(.9) rotate(4deg);} 100%{opacity:1; transform:scale(1);}}
+  .m-strike{position:relative; display:inline-block;}
+  .m-strike:after{content:""; position:absolute; left:-4px; right:-4px; top:50%; height:3px; background:var(--red); transform:scaleX(0); transform-origin:left; animation:strike .5s 1.4s ease both;}
+  @keyframes strike{to{transform:scaleX(1);}}
+  .m-bars{display:flex; gap:5px; align-items:flex-end; height:118px;}
+  .m-bars i{width:13px; background:var(--amber-bright); border-radius:3px 3px 0 0; display:block; height:92px; transition:all .5s cubic-bezier(.2,.8,.2,1);}
+  .m-bars i.mega{background:#c94b4b; height:0; animation:mega .9s .5s cubic-bezier(.1,.7,.3,1.4) both;}
+  .m-bars i.mega.shrunk{height:16px; background:var(--amber-bright); transition:all .6s cubic-bezier(.2,.8,.2,1);}
+  @keyframes mega{0%{height:4px;} 100%{height:110px;}}
+  .m-bubble{position:relative; top:-70px; left:34px; display:inline-block; background:#ffffff; border:1px solid var(--line);
+            border-radius:10px; padding:5px 10px; font-size:10.5px; font-weight:700; color:var(--ink);
+            animation:fadein .4s .9s ease both; box-shadow:0 2px 8px rgba(20,24,40,.08);}
+  .m-bubble small{display:block; font-size:8px; color:var(--muted); font-weight:400;}
+  .m-leash{font-size:26px; opacity:0; animation:leashin .5s 2s ease both; position:absolute; top:34px; left:190px;}
+  @keyframes leashin{0%{opacity:0; transform:rotate(-30deg) scale(2);} 100%{opacity:1; transform:none;}}
+  .m-leashline{font-size:11px; color:var(--muted); margin-top:14px;}
+  .m-race{position:relative; height:138px;}
+  .m-race i{position:absolute; left:3%; width:11px; height:11px; border-radius:50%; background:var(--line-dark); display:block;}
+  .m-race i.sorted{background:var(--amber-bright);}
+  .m-race i.gold{background:var(--amber-deep); box-shadow:0 0 0 3px rgba(224,169,79,.22);}
+  .m-tortoise{position:absolute; bottom:2px; left:2%; font-size:15px; color:var(--muted); animation:walk 6s linear both;}
+  .m-tortoise small{font-size:8px; letter-spacing:1px;}
+  @keyframes walk{0%{left:2%;} 100%{left:86%;}}
+  .m-portfolio{margin-top:78px; border:1.6px dashed var(--amber-deep); border-radius:10px; padding:7px 13px; display:inline-block;
+               font-size:10.5px; font-weight:700; color:var(--amber-deep); letter-spacing:1px; animation:slam .45s 1.15s ease both;}
+  .m-grade{margin-top:16px; display:inline-flex; align-items:center; gap:9px; background:var(--panel); border:1px solid #eadfc4;
+           border-radius:10px; padding:10px 15px; font-size:13px; font-weight:700; color:var(--ink); animation:slam .45s 2.7s ease both;}
+  .m-grade .up{color:var(--green); font-size:15px;}
+  .m-fly{animation:fly .9s 3.4s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes fly{0%,55%{opacity:1; transform:none;} 100%{opacity:0; transform:translateY(-26px) translateX(120px) scale(.8);}}
+  .m-sleep{position:absolute; right:24%; top:40%; font-size:20px; animation:sleepy 2.4s ease both; color:var(--muted);}
+  @keyframes sleepy{0%{opacity:0;} 30%{opacity:1;} 80%{opacity:1; transform:translateY(6px);} 100%{opacity:.15;}}
+  .m-next{font-size:30px; font-weight:800; text-align:center; margin-top:58px; animation:zoomin 1s ease both;}
+  .m-next small{display:block; font-size:11.5px; color:var(--amber-deep); letter-spacing:2.2px; margin-top:10px; font-weight:700; animation:fadein .5s .5s ease both;}
+
 </style>
 </head>
 <body>
@@ -343,24 +412,26 @@
   <!-- ===================== HOW IT WORKS ===================== -->
   <section id="machine">
     <div class="kicker">HOW IT WORKS</div>
-    <h2>Watch the machine score one month</h2>
+    <h2>The machine — the movie <span class="m-flag">AUTO-LOOPING · ~30s</span></h2>
     <p style="color:var(--muted); font-size:13.5px; margin:8px 0 16px;">
-      The whole machine is five small steps, repeated every month for ~500 companies. Below is one pass, step by step —
-      the same steps that produced every number published here.</p>
+      One month, five scenes, forever. Every fact stamped, every voice humbled, one portfolio — and the same
+      loop that produced every published number. Pause any time; click a scene to jump.</p>
 
     <div class="machine-console reveal">
-      <div class="m-steps" role="tablist" aria-label="Machine steps">
-        <button class="m-step-btn active" data-s="1"><span class="n">STEP 1</span>STAMP THE FACTS</button>
-        <button class="m-step-btn" data-s="2"><span class="n">STEP 2</span>BUILD THE SCORECARD</button>
-        <button class="m-step-btn" data-s="3"><span class="n">STEP 3</span>30 EXPERTS VOTE</button>
-        <button class="m-step-btn" data-s="4"><span class="n">STEP 4</span>THE HORSE RACE</button>
-        <button class="m-step-btn" data-s="5"><span class="n">STEP 5</span>WAIT &amp; GRADE</button>
+      <div class="m-steps" role="tablist" aria-label="Movie scenes">
+        <button class="m-step-btn" data-s="0"><span class="n">🎬</span>OPENING</button>
+        <button class="m-step-btn" data-s="1"><span class="n">SCENE 1</span>THE BOUNCER</button>
+        <button class="m-step-btn" data-s="2"><span class="n">SCENE 2</span>DOLLARS REJECTED</button>
+        <button class="m-step-btn" data-s="3"><span class="n">SCENE 3</span>MEGA vs α</button>
+        <button class="m-step-btn" data-s="4"><span class="n">SCENE 4</span>THE RACE</button>
+        <button class="m-step-btn" data-s="5"><span class="n">SCENE 5</span>THE GRADE</button>
       </div>
       <div class="m-stage" id="m-stage"></div>
       <div class="m-cap" id="m-cap"></div>
       <div class="m-controls">
-        <button class="m-btn" id="m-reset">↺ Replay step</button>
-        <button class="m-btn primary" id="m-play">▶ Play the month</button>
+        <span class="l" id="m-scene-label">SCENE: OPENING…</span>
+        <button class="m-btn" id="m-reset">↺ Replay</button>
+        <button class="m-btn primary" id="m-play">▮▮ Pause</button>
       </div>
     </div>
     <p class="disclaimer" style="margin-top:10px;">Stylized walkthrough — the real machine runs this loop on full history for ~500 companies;
@@ -588,92 +659,132 @@ var M = (function(){
   var stage = document.getElementById("m-stage");
   var cap = document.getElementById("m-cap");
   var btns = document.querySelectorAll(".m-step-btn");
-  var rnd = function(a, b){ return a + Math.random()*(b-a); };
-  var steps = [
-    {t:"Filings arrive — every number carries its own stamp.",
-     cap:'<b>Step 1 — the time-machine rule.</b> Gross margins, debt, cash flow: each fact enters the machine stamped with the day it became public (<code>available_at ≤ decision date</code>). Facts from the future simply do not exist here — verified zero violations on 75,000 rows.'},
-    {t:"Raw numbers become ratios and ranks",
-     cap:'<b>Step 2 — the scorecard.</b> "Revenue" or "debt" alone mean nothing — raw dollars are excluded by policy. Each company becomes a scorecard of ratios and ranks: margins and their growth, debt relative to earnings, cash-flow rank in the market. About 30 numbers per company, all comparable.'},
-    {t:"30 experts vote — each pulled toward humility",
-     cap:'<b>Step 3 — ridge regression, the leash (α).</b> Each bar is one expert opinion ("margins matter"). A naive fit lets loud opinions dominate and noise in — the ridge penalty pulls every bar toward modest height unless an expert truly earns influence. The final prediction is just the weighted sum of these humble votes.'},
-    {t:"500 companies ranked — the top 10 bought",
-     cap:'<b>Step 4 — the monthly horse race.</b> On the decision date the model scores every company; they sort into a ranking. The top 10 enter a portfolio — <b>equal weight, long-only</b> — and everyone else waits for next month. No leverage, no shorting.'},
-    {t:"Wait 63 trading days, then grade against the market",
-     cap:'<b>Step 5 — the grade.</b> The portfolio is held one full quarter; the outcome cannot be known earlier, so the machine simply waits. At maturity: the excess vs the S&amp;P 500, net of 20 bps round-trip costs, is recorded — one more row in the ledger, one more line in the diary. This is the only step the trial publishes.'}
+  var playBtn = document.getElementById("m-play");
+  var paused = false, timers = [], timersAll = [];
+  function rnd(a, b){ return a + Math.random()*(b-a); }
+  function later(fn, ms){ var t = setTimeout(fn, ms); timersAll.push(t); return t; }
+  function clearAll(){ timersAll.forEach(clearTimeout); timersAll = []; timers = []; }
+
+  var scenes = [
+    {t:"ONE MONTH OF LUMIJIN", dur: 3000, draw: function(){ return "";
+      cap: 0; } },
   ];
-
-  function visual(n){
-    if (n === 1){
-      return '<div class="m-rowcards">'
-        + '<div class="m-doc"><b>SEC 10-Q · filing 2026-05-08</b>Gross margin <b style="color:var(--gold)">34% ↑</b><br>Debt/Earnings 1.2× <span class="stamp">AVAILABLE 05-08</span></div>'
-        + '<div class="m-doc"><b>Prices · close 2026-11-30</b>Return 63d <b style="color:var(--gold)">+4.1%</b><br>Vol(60d) 18% <span class="stamp">AVAILABLE 12-01</span></div>'
-        + '<div class="m-doc"><b>FRED CPI · released +17d</b>Inflation 2.9% <b style="color:var(--gold)">stable</b><br>Curve slope +0.19 <span class="stamp">AVAILABLE +17D</span></div>'
-        + '</div><p class="m-leashlabel">The facts of tomorrow are not on the table — the machine cannot see them, by construction.</p>';
+  steps = [
+    {n:"🎬", label:"OPENING",
+     cap:"<b>Lumijin presents: one month of the machine.</b> Five small steps, ~500 companies, repeated forever — and everything it produces is published."},
+    {n:"1️⃣", label:"STAMP THE FACTS",
+     cap:"<b>The bouncer at the door.</b> Three facts arrive wearing real date stamps — and one spy (tomorrow\u2019s price, leaked 🙊) is thrown out: <b>not public yet, not on the table.</b>"},
+    {n:"2️⃣", label:"SCORECARD",
+     cap:"<b>Dollar levels are thrown out.</b> \u201c$50,000,000 revenue\u201d sounds serious — but dollars don\u2019t compare across companies. Ratios and ranks only: margins, growth, cash-flow rank."},
+    {n:"3️⃣", label:"30 EXPERTS VOTE",
+     cap:"<b>One expert gets a megaphone… the leash says: humble.</b> A naive model lets the loudest voice win — the ridge penalty (α) shrinks every bar back to an honest size. Prediction = the weighted sum of 30 humble votes."},
+    {n:"4️⃣", label:"THE HORSE RACE",
+     cap:"<b>Every company races; the S&amp;P 500 walks.</b> The top 10, equal weight, long-only, enter the portfolio for one quarter. No leverage, no options, no shorting — and nobody scalps."},
+    {n:"5️⃣", label:"WAIT &amp; GRADE",
+     cap:"<b>Patience is the last instrument.</b> 63 trading days pass, then the grade: excess vs the S&amp;P 500, net of 20 bps — one more row in the public ledger. Next month starts again."},
+  ];
+  function drawScene(s){
+    if (s === 0){
+      stage.innerHTML = '<div class="m-h1"><span style="color:var(--amber-deep)">ONE MONTH</span> OF THE MACHINE<small>AN ILLUSTRATED WALKTHROUGH — MEASURED, NOT ANIMATED</small></div>'
+        + '<div class="m-count" id="m-count">3</div>';
+      var c = document.getElementById("m-count"), k = 3;
+      var iv = setInterval(function(){ k--; if (k > 0){ c.textContent = k; } else { clearInterval(iv); } }, 700);
+      timersAll.push(iv);
+      return;
     }
-    if (n === 2){
-      var chips = ['GROSS MARGIN 34% <b>↑2.1pts</b>','DEBT/EARNINGS 1.2× <b>↓</b>','FCF RANK <b>TOP 10%</b>','PRICE VS SMA200 <b>+12%</b>','60D VOL 18% <b>median</b>','SALES GROWTH <b>+9% YoY</b>'];
-      return '<div class="m-chips">' + chips.map(function(c,i){return '<div class="m-chip" style="animation-delay:'+(i*80)+'ms">'+c+'</div>';}).join('') + '</div>'
-        + '<p class="m-leashlabel">Ratios and ranks — raw dollar levels are excluded by policy.</p>';
+    if (s === 1){
+      stage.innerHTML = '<div style="margin-top:26px;">'
+        + '<div class="m-doc m-slideL"><b>SEC 10-Q · FILED 2026-05-08</b>Gross margin 34%<br>Debt/earnings 1.2×<span class="stamp">KNOWN-ON-TABLE ✓ 05-08</span></div>'
+        + '<div class="m-doc m-slideL" style="animation-delay:.3s"><b>PRICES · CLOSE 2026-11-30</b>Return 63d +4.1%<br>Vol(60d) 18%<span class="stamp">KNOWN ✓ 12-01</span></div>'
+        + '<div class="m-doc m-slideL" style="animation-delay:.6s"><b>CPI · RELEASED +17 DAYS</b>Inflation 2.9%<br>Slope +0.19<span class="stamp">KNOWN ✓ +17D</span></div>'
+        + '<div class="m-doc rej m-slideR" id="m-spydoc" style="animation-delay:1.6s"><b>⚠ TOMORROW\u2019S PRICE</b>(somebody leaked it)<span class="stamp">NOT PUBLIC — REJECTED</span></div>'
+        + '<div class="m-glove" id="m-glove">🚫</div></div>';
+      later(function(){ var d = document.getElementById("m-spydoc"); if (d){ d.classList.add("m-reject"); } }, 2900);
+      return;
     }
-    if (n === 3){
-      var bars = '';
-      for (var i=0;i<30;i++){ bars += '<i style="animation-delay:'+(300+i*18)+'ms"></i>'; }
-      return '<div class="m-bars">'+bars+'</div><div class="m-leashlabel">Prediction = w₁·margin + w₂·momentum + … — the leash <b>α</b> is what keeps the model humble.</div>';
+    if (s === 2){
+      stage.innerHTML = '<div style="margin-top:30px;">'
+        + '<div class="m-doc m-fade"><b>REVENUE</b><span class="m-strike" style="font-size:16px;">$50,000,000</span><br><span class="stamp" style="border-color:var(--green); color:var(--green);">DOLLARS: REJECTED</span></div>'
+        + '<div style="display:inline-block; vertical-align:top; margin-left:24px; animation:fadein .5s 1.8s ease both;">'
+        + '<div class="m-chip" style="display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:12px;margin-right:10px;">MARGIN 34% <b style="color:var(--amber-deep)">↑</b></div>'
+        + '<div class="m-chip" style="display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:12px;">FCF RANK <b style="color:var(--amber-deep)">TOP 10%</b></div>'
+        + '<div class="m-leashline" style="margin-top:14px; font-size:11px;">Ratios in, dollars out — every company becomes ~30 comparable numbers.</div></div></div>';
+      return;
     }
-    if (n === 4){
-      var dots = '', gold = '';
-      var pos = [];
-      for (var i=0;i<40;i++){
-        var goldn = i < 10;
-        dots += '<i style="--x0:'+rnd(4,92)+'%; --y0:'+rnd(8,78)+'%;" data-g="'+goldn+'"></i>';
+    if (s === 3){
+      var bars = "";
+      for (var i = 0; i < 30; i++){
+        bars += '<i' + (i === 13 ? ' class="mega"' : '') + ' style="animation-delay:' + (200 + i*16) + 'ms"></i>';
       }
-      var race = '<div class="m-race" id="m-race">'+dots+'</div>'
-        + '<div class="m-portfolio">TOP-10 → PORTFOLIO · EQUAL WEIGHT · LONG-ONLY</div>';
-      return race;
+      stage.innerHTML = '<div style="margin-top:20px;"><div class="m-bars">' + bars + '</div>'
+        + '<div class="m-bubble">ME!! I AM THE SIGNAL!! <small>the megaphone expert</small></div>'
+        + '<div class="m-leash" id="m-leash">⚖️ α</div>'
+        + '<div class="m-leashline" style="margin-top:6px;">Ridge: every opinion shrinks unless it truly earns its voice. Prediction = 30 humble votes, weighted.</div></div>';
+      later(function(){ var b = stage.querySelector(".m-bars i.mega"); if (b){ b.classList.add("shrunk"); } }, 2000);
+      return;
     }
-    if (n === 5){
-      return '<div class="m-days"><span>decision day</span><b>63 TRADING DAYS</b><span>maturity</span></div>'
-        + '<div class="m-timer"><span></span></div>'
-        + '<div class="m-grade" id="m-grade"><span class="up">▲</span> QUARTER CLOSED — GRADE: +2.4% vs S&amp;P 500, NET OF 20 BPS <span style="color:var(--muted); font-weight:400; font-size:11px;">→ next row in the ledger &amp; diary</span></div>';
-    }
-  }
-
-  var timer = null;
-  function show(n){
-    btns.forEach(function(b){ b.classList.toggle("active", b.dataset.s == n); });
-    stage.innerHTML = '<div class="m-cap" style="border:none; padding:0 0 10px; background:none; font-size:13.5px; color:var(--soft);"><b>' + steps[n-1].t + '</b></div>' + visual(n);
-    cap.innerHTML = steps[n-1].cap;
-    stage.classList.remove("reveal-in");
-    void stage.offsetWidth;
-    if (n === 4){
-      requestAnimationFrame(function(){
-        var dots = stage.querySelectorAll("#m-race i");
-        dots.forEach(function(d, idx){
-          var g = d.dataset.g === "true";
-          setTimeout(function(){
+    if (s === 4){
+      var dots = "";
+      for (var i = 0; i < 40; i++){ dots += "<i></i>"; }
+      stage.innerHTML = '<div class="m-race">' + dots
+        + '<div class="m-tortoise">🐢 <small>S&amp;P 500 — slow, steady, unbeaten at walking</small></div></div>'
+        + '<div class="m-portfolio">TOP-10 ENTER THE PORTFOLIO · EQUAL WEIGHT · LONG-ONLY</div>';
+      later(function(){
+        var items = stage.querySelectorAll("#m-race i");
+        items.forEach(function(d, i){
+          later(function(){
             d.classList.add("sorted");
-            if (g) d.classList.add("gold");
-            d.style.setProperty("--x0", ((idx % 20) * 4.6 + 2) + "%");
-            d.style.setProperty("--y0", (idx < 20 ? 8 : 62) + "%");
-            d.style.left = d.style.getPropertyValue("--x0"); d.style.top = d.style.getPropertyValue("--y0");
-          }, 60 + idx * 22);
+            d.style.left = ((i % 20) * 4.8 + 2) + "%";
+            d.style.top = (i < 20 ? 10 : 58) + "%";
+            if (i < 10){ d.classList.add("gold"); }
+          }, 30 + i * 22);
         });
-      });
+      }, 250);
+      return;
     }
+    stage.innerHTML = '<div style="margin-top:26px;">'
+      + '<div class="m-sleep">💤 …patience…</div>'
+      + '<div class="m-days" style="max-width:540px;"><span>DECISION DAY</span><b style="color:var(--amber-deep)">63 TRADING DAYS</b><span>MATURITY</span></div>'
+      + '<div class="m-timer" style="max-width:540px;"><span id="m-fill"></span></div>'
+      + '<div class="m-grade" id="m-grade"><span class="up">▲</span> QUARTER GRADED: <span class="mono">+2.4%</span> vs S&amp;P 500, net of 20 bps — next row in the ledger 📒</div></div>';
+    later(function(){ var f = document.getElementById("m-fill"); if (f){ f.style.width = "100%"; f.style.transition = "width 2.2s ease"; } }, 200);
+    return;
   }
-  btns.forEach(function(b){ b.addEventListener("click", function(){ stop(); show(+b.dataset.s); }); });
+  var caps = [];
+  function show(i){
+    btns.forEach(function(b){ b.classList.toggle("active", b.dataset.s === String(i)); });
+    var lbl = document.getElementById("m-scene-label");
+    if (lbl){ lbl.textContent = (i === 0 ? "OPENING" : i === 1 ? "THE BOUNCER" : i === 2 ? "DOLLARS REJECTED" : i === 3 ? "MEGA vs α" : i === 4 ? "THE RACE" : "THE GRADE") + " · SCENE " + i + "/5"; }
+    stage.innerHTML = '<div style="font-size:12px; font-weight:700; letter-spacing:1.4px; color:var(--amber-deep); margin-bottom:12px;">SCENE ' + i + ' / 5</div>' + drawScene(i % scenes.length);
+    var idx = Math.max(0, Math.min(5, i));
+    cap.innerHTML = steps[idx].cap;
+  }
+  function runFrom(i){
+    show(i);
+    if (paused){ return; }
+    later(function(){ var nxt = (i + 1) % 6; if (nxt === 0 && !paused){ /* interstitial handled inline */ } runLoop(nxt); }, i === 0 ? 3000 : 5600);
+  }
+  function runLoop(i){
+    if (i >= 6){
+      show(0);
+      stage.innerHTML = '<div class="m-next">NEXT MONTH →<small>THE MACHINE REPEATS · THE LEDGER GROWS · THE VERDICT WAITS</small></div>';
+      later(function(){ runLoop(0); }, 2400);
+      return;
+    }
+    runFrom(i);
+  }
+  function stopAll(){ timersAll.forEach(clearTimeout); timersAll = []; }
   function play(){
-    stop();
-    var n = 1;
-    show(1);
-    timer = setInterval(function(){ n = n % 5 + 1; show(n); }, 3400);
+    if (paused){ paused = false; runFrom(nextUp); return; }
+    runLoop(0);
   }
-  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
-  document.getElementById("m-play").addEventListener("click", play);
-  document.getElementById("m-reset").addEventListener("click", function(){ stop(); var cur=document.querySelector(".m-step-btn.active"); show(cur.dataset.s); });
-  show(1);
-  return {show: show};
+  var nextUp = 1;
+  btns.forEach(function(b){ b.addEventListener("click", function(){ paused = true; stopAll(); nextUp = (+b.dataset.s + 1) % 6; show(+b.dataset.s); playBtn.textContent = "▶ Resume"; }); });
+  playBtn.addEventListener("click", function(){ paused = false; playBtn.textContent = "▮▮ Pause while playing"; play(); });
+  show(0); runLoop(0);
+  return { play: play };
 })();
+
 
 
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
