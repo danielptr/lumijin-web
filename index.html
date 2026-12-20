@@ -792,38 +792,39 @@ var M = (function(){
         + '</g>';
     }
     if (s === 0){
-      // aligned source row + one shared walk lane + the machine funnel
-      var boxes =
-        '<g transform="translate(36,44)"><rect x="0" y="0" width="150" height="66" rx="8" fill="' + INK + '"/>'
-        + '<text x="75" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" letter-spacing="1">SEC EDGAR</text>'
-        + '<rect x="18" y="32" width="16" height="22" fill="' + GOLD_SOFT + '"/><rect x="48" y="32" width="16" height="22" fill="' + GOLD_SOFT + '"/><rect x="78" y="32" width="16" height="22" fill="' + GOLD_SOFT + '"/>'
-        + '<rect x="108" y="32" width="16" height="22" fill="' + GOLD_SOFT + '"/></g>'
-        + '<text x="111" y="132" text-anchor="middle" font-size="9" fill="' + MUTED + '" font-weight="600">gives: margins + filed-dates</text>'
-        + '<g transform="translate(285,44)"><rect x="0" y="0" width="150" height="66" rx="8" fill="#1b2735"/>'
-        + '<rect x="12" y="10" width="126" height="30" rx="4" fill="#0d1622"/>'
-        + '<polyline points="20,32 46,20 66,27 88,14 112,20 132,15" fill="none" stroke="#7fb08a" stroke-width="2.4"/>'
-        + '<text x="75" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c7d2d8" letter-spacing="1">TWELVE DATA</text></g>'
-        + '<text x="360" y="132" text-anchor="middle" font-size="9" fill="' + MUTED + '" font-weight="600">gives: prices + 63-day labels</text>'
-        + '<g transform="translate(534,44)"><rect x="0" y="0" width="150" height="66" rx="8" fill="#ffffff" stroke="#d8cdb8"/>'
-        + '<text x="75" y="20" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + INK + '">FED 4.14% · CPI 2.9%</text>'
-        + '<text x="75" y="36" text-anchor="middle" font-size="8.5" fill="' + MUTED + '">SLOPE +0.19 · HY 3.91pp</text>'
-        + '<text x="75" y="54" text-anchor="middle" font-size="7.5" fill="' + MUTED + '" letter-spacing="1">FRED + TREASURY</text></g>'
-        + '<text x="609" y="132" text-anchor="middle" font-size="9" fill="' + MUTED + '" font-weight="600">gives: macro lags</text>';
-      var arrows = '<line x1="111" y1="138" x2="111" y2="170" stroke="' + MUTED + '" stroke-width="1.6"/>'
-        + '<line x1="360" y1="138" x2="360" y2="170" stroke="' + MUTED + '" stroke-width="1.6"/>'
-        + '<line x1="609" y1="138" x2="609" y2="170" stroke="' + MUTED + '" stroke-width="1.6"/>'
-        + '<path d="M 106 166 L 111 172 L 116 166" fill="none" stroke="' + MUTED + '" stroke-width="1.6"/>'
-        + '<path d="M 355 166 L 360 172 L 365 166" fill="none" stroke="' + MUTED + '" stroke-width="1.6"/>'
-        + '<path d="M 604 166 L 609 172 L 614 166" fill="none" stroke="' + MUTED + '" stroke-width="1.6"/>';
-      var lane = '<line x1="40" y1="182" x2="352" y2="182" stroke="#cdbf9f" stroke-width="2" stroke-dasharray="6 4"/>';
-      var walkers = paper(80, 196, "FILED ✓", 0, true) + paper(200, 196, "63TD ✓", 0.35, true) + paper(310, 196, "LAGGED ✓", 0.7, true)
-        + '<text x="120" y="158" text-anchor="middle" font-size="9" fill="' + MUTED + '" class="mv-fade">the walk lane →</text>';
-      var funnel = '<g transform="translate(352,148)">'
-        + '<polygon points="0,0 120,0 96,40 24,40" fill="' + INK + '"/>'
-        + '<rect x="24" y="40" width="72" height="12" fill="' + GOLD_SOFT + '"/>'
-        + '<text x="60" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" letter-spacing="1.5">THE MACHINE</text></g>';
-      var note = '<text x="360" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="' + MUTED + '">three public taps feed one machine — every paper walks its stamp in</text>';
-      return stageTop(boxes + arrows + lane + walkers + funnel + note, "public data is collected from three taps and funnels into the machine");
+      // aligned, static, UI-correct: three equal source panels -> arrows -> document tiles on one baseline -> machine chip
+      var linecol = "#dfe6ec";
+      function srcPanel(cx, color, title, gives){
+        var x = cx - 85;
+        return '<g>'
+          + '<rect x="' + x + '" y="38" width="170" height="62" rx="10" fill="#ffffff" stroke="' + linecol + '"/>'
+          + '<rect x="' + (x + 10) + '" y="38" width="150" height="5" rx="2.5" fill="' + color + '"/>'
+          + '<text x="' + cx + '" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="' + INK + '">' + title + '</text>'
+          + '<text x="' + cx + '" y="84" text-anchor="middle" font-size="9.5" fill="' + MUTED + '">' + gives + '</text>'
+          + '</g>'
+          + '<line x1="' + cx + '" y1="106" x2="' + cx + '" y2="126" stroke="' + MUTED + '" stroke-width="1.5"/>'
+          + '<path d="M ' + (cx - 5) + ' 124 L ' + cx + ' 132 L ' + (cx + 5) + ' 124" fill="none" stroke="' + MUTED + '" stroke-width="1.6"/>';
+      }
+      function docTile(cx, stamp){
+        return '<g>'
+          + '<rect x="' + (cx - 34) + '" y="150" width="68" height="42" rx="8" fill="#ffffff" stroke="#d8cdb8"/>'
+          + '<text x="' + cx + '" y="176" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + GREEN + '">' + stamp + '</text>'
+          + '</g>';
+      }
+      var boxes = srcPanel(125, "#7fb08a", "SEC EDGAR", "filings · filed-dates")
+                + srcPanel(360, "#e0a94f", "TWELVE DATA", "prices · 63-day labels")
+                + srcPanel(595, "#9fb5c8", "MACRO · FED + CPI", "release-lag adjusted");
+      var papers = docTile(125, "FILED ✓") + docTile(360, "63TD ✓") + docTile(595, "LAGGED ✓");
+      var lane = '<line x1="125" y1="171" x2="640" y2="171" stroke="#cdbf9f" stroke-width="2.5"/>'  // the baseline the tiles sit on
+               + '<path d="M 614 165 L 624 171 L 614 177" fill="none" stroke="' + GOLD + '" stroke-width="2"/>';
+      var machine = '<g>'
+          + '<rect x="624" y="106" width="92" height="88" rx="10" fill="' + INK + '"/>'
+          + '<rect x="640" y="130" width="60" height="26" rx="4" fill="' + GOLD_SOFT + '"/>'
+          + '<text x="670" y="146" text-anchor="middle" font-size="8.5" font-weight="800" fill="' + INK + '" letter-spacing=".5">INTAKE</text>'
+          + '<text x="670" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">THE</text>'
+          + '<text x="670" y="190" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + GOLD + '" letter-spacing="1.5">MACHINE</text></g>';
+      var note = '<text x="125" y="206" text-anchor="middle" font-size="9" fill="' + MUTED + '">3 public data taps enter the machine — every document carries its stamp</text>';
+      return stageTop(boxes + lane + papers + machine + note, "public data is collected from three taps and enters the machine");
     }
     if (s === 1){
       // layout: lane left (papers walk in one by one) | gate right | sneaky paper joins the END of the queue
