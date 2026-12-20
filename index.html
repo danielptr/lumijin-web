@@ -311,14 +311,25 @@
       </div>
       <div class="tile reveal" style="grid-column:span 2;">
         <h4>COST SENSITIVITY · HOW MUCH TRADING MAY COST BEFORE EACH RULE LOSES</h4>
-        <img src="assets/chart-costs.svg?v=20261220b" alt="Cost breakeven per curve" style="width:100%; height:auto; margin-top:10px; border-radius:10px;">
-        <p class="one" style="margin-top:12px;"><b>Every bar = how expensive trading may get before the rule stops beating the S&amp;P 500. Longer bar = tougher rule.</b></p>
-        <p class="one" style="margin-top:7px;"><b>Assumptions:</b> 20 bps round trip is the comparability baseline; 100 bps is the sweep ceiling (values above are "censored", stated as &gt;100); the benchmark is the S&amp;P 500 price return, <b>dividends excluded</b>. A dividend-inclusive supplement is pending data and will be labelled separately when available.</p>
-        <p class="one" style="margin-top:8px;"><b>How to read it:</b> we charged every strategy a fee per buy+sell round trip and raised the fee.
-        The bar shows where the strategy stops beating the S&amp;P 500. <b>The longer the bar, the tougher the strategy.</b>
-        100 bps = 1% per round trip — about ten times what the machine actually pays.</p>
-        <p class="one">The three gold bars never stop in the whole test — the true limit is above 100 bps.
-        The short bars (buyers of losers, sector-rotators, breakouts) die at realistic costs, and low-volatility never wins a single euro — those weak rules are shown on purpose.</p>
+        <div class="split" style="display:grid; grid-template-columns:minmax(250px,42%) 1fr; gap:18px; align-items:center; margin-top:12px;">
+          <div>
+            <p class="one" style="margin-top:0;"><b>Every bar = how expensive trading may get before the rule stops beating the S&amp;P 500. Longer bar = tougher rule.</b></p>
+            <p class="one" style="margin-top:8px;"><b>Assumptions:</b> 20 bps baseline · 100 bps sweep ceiling · SPY price return, dividends excluded. Supplement pending and labelled separately.</p>
+            <ul class="legend" style="padding-left:16px; font-size:11.5px; color:var(--muted);">
+              <li style="margin:4px 0;"><b>S3</b> — the machine's full model, the one the diary follows <i>(gold, &gt;100)</i></li>
+              <li style="margin:4px 0;"><b>S1</b> — the model as a simple top-10 list <i>(gold, &gt;100)</i></li>
+              <li style="margin:4px 0;"><b>momentum</b> — buying recent winners <i>(gold, &gt;100)</i></li>
+              <li style="margin:4px 0;"><b>S2</b> — the model with an over/underweight overlay <i>(74 bps)</i></li>
+              <li style="margin:4px 0;"><b>mean_reversion</b> — buying recent losers <i>(59 bps)</i></li>
+              <li style="margin:4px 0;"><b>sector_rotation</b> — rotating industry themes <i>(55 bps)</i></li>
+              <li style="margin:4px 0;"><b>breakout</b> — buying new price highs, a control rule <i>(17 bps)</i></li>
+              <li style="margin:4px 0;"><b>low_volatility</b> — calm, defensive names, a control rule <i>(never wins)</i></li>
+            </ul>
+          </div>
+          <div style="text-align:center;">
+            <img src="assets/chart-costs.svg?v=20261220c" alt="Cost breakeven per curve" style="width:100%; height:auto; border-radius:10px;">
+          </div>
+        </div>
       </div>
       <div class="tile reveal">
         <h4>HOW TO READ THESE</h4>
