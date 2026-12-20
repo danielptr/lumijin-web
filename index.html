@@ -306,9 +306,13 @@
         <div class="fine" style="position:static; margin-top:10px;">Each bar is one decision-date window, entry to exit, net of 20 bps round trip. 24 of 39 positive.</div>
       </div>
       <div class="tile reveal" style="grid-column:span 2;">
-        <h4>COST SENSITIVITY · WHERE EACH RULE BREAKS EVEN</h4>
+        <h4>COST SENSITIVITY · HOW MUCH TRADING MAY COST BEFORE EACH RULE LOSES</h4>
         <img src="assets/chart-costs.svg" alt="Cost breakeven per curve" style="width:100%; height:auto; border-radius:10px;">
-        <div class="fine" style="position:static; margin-top:10px;">The full model survives the entire measured cost grid (its true breakeven is above 100 bps); mean-reversion-style rules die earliest — which is why the machine trades rarely.</div>
+        <p class="one" style="margin-top:10px;"><b>How to read it:</b> we charged every strategy a fee per buy+sell round trip and raised the fee.
+        The bar shows where the strategy stops beating the S&amp;P 500. <b>The longer the bar, the tougher the strategy.</b>
+        100 bps = 1% per round trip — about ten times what the machine actually pays.</p>
+        <p class="one">The three gold bars never stop in the whole test — the true limit is above 100 bps.
+        The short bars (buyers of losers, sector-rotators, breakouts) die at realistic costs, and low-volatility never wins a single euro — those weak rules are shown on purpose.</p>
       </div>
       <div class="tile reveal">
         <h4>HOW TO READ THESE</h4>
