@@ -51,18 +51,23 @@
   <dl>
     <dt>+2.48% per quarter</dt><dd><b>Arithmetic mean of the measured net excess stream</b> — average of the 39
     per-window values (<code>portfolio.net_excess_vs_spy_usd / 1,000,000</code>). Statistical tests (t, CI) run on this stream.</dd>
-    <dt>+5.65% per quarter (equiv.)</dt><dd><b>Geometric mean of the compounded strategy path</b> — the reinvested
-    reality of (1 + SPY return) × (1 + net excess) per window; the curve that compounds to CHF 100 → 854.
-    The two differ (2.48% vs 5.65%) because compounding multiplies, adds don't. Both are labelled where they appear.</dd>
+    <dt>+5.49% per quarter (equiv.)</dt><dd><b>Geometric mean of the compounded strategy path</b> — the reinvested
+    whole path, CHF 100 → 803. Per window the path compounds (1 + SPY return + net excess): the excess is an
+    arithmetic difference, so it enters additively. <b>Corrected 2026-12-27</b> (was +5.65% / CHF 100 → 854):
+    the previous render multiplied (1 + SPY) × (1 + net excess), whose cross-term SPY·excess belongs to neither
+    definition (+6.4% on the terminal value). See <a href="/diary/corrections.md" style="color:var(--amber-deep)">corrections</a>.</dd>
+    <dt>Why 2.48% and 5.49% differ</dt><dd>Two different objects: 2.48% is the mean of the per-window <em>excess</em>
+    values alone; 5.49% is the growth rate of the <em>whole path</em> — the SPY leg (≈+3.37%/window geometric)
+    carried by the same money, minus per-window volatility drag (excess σ ≈ 7.6%/window). Both are labelled where they appear.</dd>
   </dl>
 </div>
 
-<h3>THE CHF 100 → 854 CHART — ASSUMPTIONS</h3>
+<h3>THE CHF 100 → 803 CHART — ASSUMPTIONS</h3>
 <div class="card">
   <dl>
     <dt>Currency</dt><dd>Illustrative in CHF; the ledger measures in USD of a fixed $1,000,000 book — currency is a display choice, the returns are currency-free ratios.</dd>
     <dt>Benchmark</dt><dd>S&amp;P 500 <b>price return, dividends excluded</b> — the registered comparison kept as-is.</dd>
-    <dt>Reinvestment</dt><dd>Each window compounds (1 + SPY return) × (1 + net excess); windows are the non-overlapping quarterly series sorted by freeze date.</dd>
+    <dt>Reinvestment</dt><dd>Each window compounds (1 + SPY return + net excess) — the excess is an arithmetic difference, so it joins the factor additively; windows are the non-overlapping quarterly series sorted by freeze date.</dd>
     <dt>Costs</dt><dd>20 bps round trip already deducted inside every excess value; the 0–100 bps chart is the sensitivity sweep (100 bps = grid ceiling, i.e. the sweep only certifies "more than 100").</dd>
     <dd class="dis"><b>Supplementary dividend-inclusive comparison:</b> not yet published — it requires a dividend-adjusted benchmark series; when available it will be added as a separately labelled supplement. The registered comparison above stays unchanged.</dd>
   </dl>
@@ -107,7 +112,7 @@
     <dt>Month-end</dt><dd>Data-coverage and operational summary; separately labelled paper-account observations when appropriate.</dd>
     <dt>Each matured window</dt><dd>Outcome, benchmark, assumed costs, dates, limitations.</dd>
     <dt>Missed deadline</dt><dd>If a scheduled entry is late, a dated correction records the gap.</dd>
-    <dt>Corrections</dt><dd>Published at <a href="/diary/corrections.md" style="color:var(--amber-deep)">/diary/corrections</a> with original context — none to date.</dd>
+    <dt>Corrections</dt><dd>Published at <a href="/diary/corrections.md" style="color:var(--amber-deep)">/diary/corrections</a> with original context — latest: 2026-12-27, compounded-path cross-term (854 → 803).</dd>
   </dl>
 </div>
 
