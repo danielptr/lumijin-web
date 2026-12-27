@@ -38,11 +38,22 @@
   <p><b>39 quarterly observations (measured)</b> — the subset the trial judges: horizon-63 windows,
   measured, non-overlapping (independence audited, factor 0.97), 2016 → 2026. Source of the t=2.01
   and the +2.48% figure. <b>Unit used on the homepage:</b> per-window net excess as a fraction of a
-  fixed CHF 1,000,000 book, net of 20 bps round-trip costs.</p>
+  fixed CHF 1,000,000 book, net of an <b>assumed</b> 20 bps round-trip cost (estimate, deducted in simulation).</p>
   <p><b>47 accumulated / 8 pending (horizon-63)</b> — 47 = all horizon-63 records in the ledger
   (39 measured + 8 recorded but not yet measured; they wait for month-end candles and become
   measured automatically). The gate's "windows accumulated 47/45+" row counts all horizon-63
   records, measured and pending.</p>
+  <p><b>Checkpoint-eligible (added 2026-12-27, calendar verified)</b> — the criterion reads on/after <b>2027-11-30</b> and counts
+  <b>non-overlapping H63 windows with a measurement by that date</b>. The registered decision calendar is the
+  <b>last NYSE trading day of Jan/Apr/Jul/Oct</b> (per the frozen trial protocol and the ledger's pending freezes:
+  2024-10-31, 2025-01-31, 2025-04-30 … 2026-07-31). Eligible going-forward maturities: the live <b>2026-10-30</b>
+  cohort (~Feb 2027), <b>2027-01-29</b> (~May), <b>2027-04-30</b> (~Aug) and <b>2027-07-30</b> (measured early
+  November — just inside the checkpoint); the <b>2027-10-29</b> list measures ~January 2028 and does
+  <b>not</b> qualify. Expected eligible — <b>up to 43 of 45</b> (39 measured + the four maturities; only the four
+  2027 lists: 42). Pending records qualify only if measured by the checkpoint and accepted by the non-overlap
+  audit. A shortfall is possible; if it lands short, the criterion fails at the checkpoint — published as-is, without
+  renegotiating the registered criteria. Reproducible from
+  <a href="materials/measurement-ledger.json">the ledger</a> + <a href="materials/trial-protocol.json">the protocol</a>.</p>
   <p class="dis">Counts recomputed from the ledger on every publish; last verification run 2026-12-20 (185 = 118+1+39+8+19 records).</p>
 </div>
 
@@ -62,13 +73,13 @@
   </dl>
 </div>
 
-<h3>THE CHF 100 → 803 CHART — ASSUMPTIONS</h3>
+<h3 id="costs" style="scroll-margin-top:64px;">THE CHF 100 → 803 CHART — ASSUMPTIONS</h3>
 <div class="card">
   <dl>
     <dt>Currency</dt><dd>Illustrative in CHF; the ledger measures in USD of a fixed $1,000,000 book — currency is a display choice, the returns are currency-free ratios.</dd>
     <dt>Benchmark</dt><dd>S&amp;P 500 <b>price return, dividends excluded</b> — the registered comparison kept as-is.</dd>
     <dt>Reinvestment</dt><dd>Each window compounds (1 + SPY return + net excess) — the excess is an arithmetic difference, so it joins the factor additively; windows are the non-overlapping quarterly series sorted by freeze date.</dd>
-    <dt>Costs</dt><dd>20 bps round trip already deducted inside every excess value; the 0–100 bps chart is the sensitivity sweep (100 bps = grid ceiling, i.e. the sweep only certifies "more than 100").</dd>
+    <dt>Costs (assumed, not paid)</dt><dd>20 bps round trip is the assumption already deducted inside every excess value; the trial did not pay real costs on simulated trades; the 0–100 bps chart is the sensitivity sweep (100 bps = grid ceiling, i.e. the sweep only certifies "more than 100").</dd>
     <dd class="dis"><b>Supplementary dividend-inclusive comparison:</b> not yet published — it requires a dividend-adjusted benchmark series; when available it will be added as a separately labelled supplement. The registered comparison above stays unchanged.</dd>
   </dl>
 </div>

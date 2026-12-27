@@ -25,6 +25,7 @@
   body::before{content:""; position:fixed; inset:0; pointer-events:none;
        background:radial-gradient(720px 360px at 50% -100px, rgba(232,182,90,.13), transparent 70%);}
   a{color:inherit;}
+  img, svg{max-width:100%;}
   :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
   main{max-width:1000px; margin:0 auto; padding:0 24px 72px;}
   .mono{font-variant-numeric:tabular-nums;}
@@ -74,7 +75,10 @@
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,182,90,.5);} 100%{box-shadow:0 0 0 9px rgba(232,182,90,0);}}
   .hero h1{font-size:clamp(32px,4.6vw,47px); margin:18px 0 0; font-weight:800; letter-spacing:-.03em;}
   .hero h1 em{font-style:normal; color:var(--gold);}
-  .hero .sub{font-size:16.5px; color:var(--soft); margin-top:16px; white-space:nowrap;}
+  .hero .sub{font-size:16.5px; color:var(--soft); margin-top:16px;}
+  .hero .what{font-size:14.5px; color:var(--ink); margin-top:16px; max-width:560px;}
+  .hero .stage-line{font-size:12px; color:var(--muted); margin-top:10px; letter-spacing:.2px;}
+  .hero .stage-line b{color:var(--ink);}
   .hero .motto-line{font-size:15.5px; color:var(--ink); margin-top:10px; font-weight:500; letter-spacing:.2px;}
   .hero .motto-line b{color:var(--gold); font-weight:700;}
   .meta-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:22px; max-width:780px;}
@@ -245,6 +249,15 @@
   .m-controls{display:flex; gap:8px; justify-content:flex-end; padding:8px 12px; background:var(--panel); border-top:1px solid var(--line); align-items:center;}
   .m-controls .l{font-size:10.5px; color:var(--muted); margin-right:auto; letter-spacing:1px;}
   .m-btn{font-size:11.5px; font-weight:600; border:1px solid var(--line); background:#ffffff; color:var(--ink-soft); border-radius:999px; padding:6px 14px; cursor:pointer; font-family:inherit;}
+  @media (max-width:420px){
+    .m-step-btn{padding:7px 2px; font-size:8px; letter-spacing:.4px;}
+    .m-stage{padding:14px 8px;}
+    .m-cap{padding:10px 10px;}
+    .nav-inner{gap:8px;}
+    section{padding:52px 0 16px;}
+    .statrow{gap:22px;}
+    .railmeta, .count{font-size:10.5px;}
+  }
   .m-btn.primary{background:var(--amber-bright); color:#04121f; border-color:var(--amber-bright);}
   .m-h1{font-size:28px; font-weight:800; letter-spacing:-.02em; animation:zoomin 1s ease both; text-align:center; margin-top:74px;}
   .m-h1 small{display:block; font-size:11.5px; color:var(--amber-deep); font-weight:700; letter-spacing:2.4px; margin-top:10px; animation:fadein .8s .5s ease both;}
@@ -343,11 +356,14 @@
       <div>
         <span class="live"><span class="dotp"></span>Research trial running · verdict after Nov 30, 2027</span>
         <h1>The backtest that <span style="display:block;"><em>publishes its own autopsy.</em></span></h1>
+        <p class="what">Lumijin is a public quantitative research trial testing one trading rule against the S&amp;P 500. Every result is published, including failures.</p>
         <p class="sub">One rule. Ten names. One quarter — measured against the S&amp;P 500 for ten years, after costs.</p>
         <p class="motto-line">We don&rsquo;t sell confidence. <b>We publish evidence.</b></p>
+        <p class="stage-line">Stage: historical simulation done · paper trial running · <b>no real capital before the gates pass</b>.</p>
         <div class="ctas">
           <a class="btn primary" href="https://lumijin.com/diary/">Follow the trial</a>
           <a class="btn ghost" href="#evidence">See the evidence</a>
+          <a class="btn ghost" href="mailto:hello@lumijin.com?subject=Research%20or%20design%20partnership">Partner with us</a>
         </div>
       </div>
       <div class="mark" aria-hidden="true">
@@ -355,9 +371,9 @@
       </div>
     </div>
     <div class="meta-row">
-      <span class="mstat"><b class="mono">+2.48%</b> per quarter vs the S&amp;P 500<span class="mnote">39 windows · after costs</span></span>
-      <span class="mstat"><b class="mono">185</b> measurement records<span class="mnote">published, 2016 → 2026</span></span>
-      <span class="mstat"><b class="mono">0</b> look-ahead violations<span class="mnote">checked across 75,000 rows</span></span>
+      <span class="mstat"><b class="mono">+2.48%</b> per quarter vs the S&amp;P 500<span class="mnote">historical · 39 windows · net of an assumed 20 bps</span></span>
+      <span class="mstat"><b>Monitoring</b> — no verdict yet<span class="mnote">trial runs to Nov 30, 2027 · everything published as-is</span></span>
+      <span class="mstat"><b class="mono">0.756</b> vs the 0.95 DSR bar<span class="mnote">today's check <b>fails</b> — the limitation is published, too</span></span>
     </div>
   </section>
 
@@ -366,14 +382,17 @@
     <div class="kicker">EVIDENCE</div>
     <h2>The record, ten years of it<small>One main chart. The unflattering numbers stay published.</small></h2>
     <div class="chartcard">
-      <img src="assets/chart-cumulative.svg?v=20261220e" alt="Cumulative strategy vs S&P 500 over the measured windows">
-      <p>The compounded path of the ten-stock rule vs the S&amp;P 500 over the same 39 non-overlapping windows —
-      net of 20 bps round-trip costs. Positive in 24 of 39 periods. Historical, simulated; not investment advice.</p>
+      <img src="assets/chart-cumulative.svg?v=20261227a" alt="Cumulative strategy vs S&P 500 over the measured windows">
+      <p><b>How to read it:</b> gold = the strategy's whole path, shown as growth of an initial CHF 100
+      (reinvested: 1&nbsp;+&nbsp;SPY&nbsp;+&nbsp;excess each window); grey = the S&amp;P 500 over the same 39 non-overlapping
+      windows. <b>Benchmark basis: S&amp;P 500 price return, dividends excluded</b> — the strategy leg excludes
+      dividends too. Values assume an <b>assumed round-trip cost of 20 bps</b>, deducted in simulation.
+      Positive in 24 of 39 periods. Historical, simulated; not investment advice.</p>
       <p class="plain-cost" style="background:var(--gold-wash); border:1px solid #eadfc4; border-radius:10px; padding:10px 14px; margin-top:10px; font-size:12.5px; color:var(--ink);">
-      <b>“Net of 20 bps” means:</b> every number on this page is what would have been left <b>after paying real-world
-      trading costs</b> — broker commission, half the bid–ask spread and slippage — about <b>0.20%</b> for each buy+sell
-      round trip. The machine&rsquo;s edge is measured only after those costs, so there is nothing left to subtract.
-      <a href="metric-definitions.html" style="color:var(--amber-deep); font-weight:600;">Full cost model →</a></p>
+      <b>“Net of an assumed 20 bps” means:</b> every number on this page deducts an <b>assumed</b> round-trip cost of
+      <b>≈&nbsp;0.20%</b> per buy+sell round trip — our estimate of broker commission, half the bid–ask spread and
+      slippage. No simulated trade paid a real cost; the figure is the comparability line the trial was registered with.
+      <a href="metric-definitions.html#costs" style="color:var(--amber-deep); font-weight:600;">Full cost model →</a></p>
     </div>
     <div class="statrow">
       <div class="stat"><div class="n">t = <span class="mono">2.01</span></div>
@@ -398,12 +417,14 @@
       <summary>Two more charts — per-quarter bars &amp; cost sensitivity</summary>
       <div class="two">
         <div class="chartcard">
-          <img src="assets/chart-windows.svg?v=20261220d" alt="Net excess per window" style="border-radius:10px;">
-          <p>Each bar is one decision-date window, net of 20 bps. 24 of 39 positive.</p>
+          <img src="assets/chart-windows.svg?v=20261227a" alt="Net excess per window (percentage of the fixed book, per window)">
+          <p>Each bar is one non-overlapping window: <b>net excess per window</b>, in return units (fraction of the
+         fixed $1M book), net of the assumed 20 bps. 24 of 39 positive.</p>
         </div>
         <div class="chartcard">
-          <img src="assets/chart-costs.svg?v=20261220d" alt="Cost breakeven per curve" style="border-radius:10px;">
-          <p>Gold bars survive the whole tested cost grid; the weak rules die early — shown on purpose.</p>
+          <img src="assets/chart-costs.svg?v=20261227a" alt="Breakeven round-trip cost per strategy, 0–100 bps grid">
+          <p>Axis: round-trip cost 0–100 bps (a bar reaching the full width survives the whole tested grid);
+          gold bars = the curve's breakeven in basis points per round trip.</p>
         </div>
       </div>
     </details>
@@ -431,7 +452,7 @@
         <div class="stepnum">3 · GRADED</div>
         <h3>Judged vs the index</h3>
         <p>63 trading days later the grade: the top-10 result minus what the S&amp;P 500 made in the same window,
-        net of 20 bps — <b>that is, after paying real trading costs</b> (commission, spread, slippage ≈ 0.20% per
+        net of an <b>assumed 20 bps round-trip cost</b> (estimate: commission, spread, slippage ≈ 0.20% per
         buy+sell round trip). Published win or lose — next to every failed check.</p>
       </div>
     </div>
@@ -465,12 +486,27 @@
     <div class="railmeta"><span>signed 2026-12-19</span><span>verdict window opens 2027-11-30</span></div>
     <div class="count">Day <b id="trial-day">2</b> of <b class="mono">346</b> · <b id="progress-pct">0.6%</b> elapsed · verdict readable in <b id="countdown2">~1 year</b></div>
     <p style="font-size:13.5px; color:var(--muted); margin-top:12px;">
-      Timeline: rules signed Dec 2026 → four lists measured automatically through 2027 → the locked window closes
-      <b>Nov 30, 2027</b> → the verdict is read once, on/after that date, pass or fail. Until then, everything here is
-      <b>monitoring</b>, published regardless of outcome.</p>
+      Timeline: rules signed Dec 2026 → four decision lists are frozen automatically
+      (Jan&nbsp;29, Apr&nbsp;30, Jul&nbsp;30 and Oct&nbsp;29, 2027). Three are expected to mature before the
+      November 2027 checkpoint — the fourth measures in January 2028 and waits for the next read.
+      The locked window closes <b>Nov 30, 2027</b> → the verdict is read once, on/after that date, pass or fail.
+      Until then, everything here is <b>monitoring</b>, published regardless of outcome.</p>
+    <div class="diarybox" id="window-ledger">
+      <h3 style="font-size:12px; letter-spacing:1.4px; color:var(--gold); font-weight:700;">WINDOW LEDGER AT THE CHECKPOINT — CAN THE 45-WINDOW CRITERION BE MET?
+        <span class="badge">labels used everywhere on this site</span></h3>
+      <dl style="font-size:13px; margin:12px 0 4px; display:grid; grid-gap:8px;">
+        <dt style="font-weight:700;">Measured — <b class="mono">39</b></dt><dd style="color:var(--muted); margin:0;">H63 windows with an outcome in the ledger, audited non-overlapping (stride-3, 2016-11 → 2026-05). Only <i>measured</i> windows carry a number.</dd>
+        <dt style="font-weight:700;">Pending — <b class="mono">8</b></dt><dd style="color:var(--muted); margin:0;">Frozen on the registered decision calendar (Jan/Apr/Jul/Oct quarter-ends, 2024-10 → 2026-07) with known exit dates, outcome not yet measured. <b>Pending ≠ qualifying</b> — a window counts only when measured by the checkpoint and accepted by the non-overlap audit.</dd>
+        <dt style="font-weight:700;">Scheduled maturities inside the checkpoint — <b class="mono">up to 4</b></dt><dd style="color:var(--muted); margin:0;">On the registered calendar (last NYSE trading day of Jan/Apr/Jul/Oct): the live <b>2026-10-30</b> cohort (measures ~Feb 2027), then <b>2027-01-29</b> (~May), <b>2027-04-30</b> (~Aug), <b>2027-07-30</b> (measures early November — just inside the checkpoint). The <b>2027-10-29</b> list measures ~January 2028 and does <b>not</b> qualify.</dd>
+        <dt style="font-weight:700;">Expected eligible count — <b class="mono">up to 43 of 45</b></dt><dd style="color:var(--muted); margin:0;">39 measured + the four scheduled maturities (counting only the four 2027 lists: 42). Additional records — the 8 pending — qualify only if they satisfy the registered measurement and non-overlap criteria. A shortfall against the registered "≥ 45 non-overlapping windows" is therefore possible; if the count lands short, that criterion <b>fails at the checkpoint — published as-is</b>. The registered criteria are not renegotiated by anyone, including us.</dd>
+      </dl>
+      <p style="font-size:11.5px; color:var(--muted); margin-top:6px;">A reader can reproduce every count from
+      <a href="materials/measurement-ledger.json" style="color:var(--gold);">the published ledger</a> and the calendar
+      in <a href="materials/trial-protocol.json" style="color:var(--gold);">the trial protocol</a> — same labels as the diary and the definitions page.</p>
+    </div>
     <div class="diarybox">
       <h3 style="font-size:12px; letter-spacing:1.4px; color:var(--gold); font-weight:700;">LATEST UPDATE — WEEK <span id="wk">51</span> <span class="badge">machine-drafted, auto-published</span></h3>
-      <div id="diary-live"><p style="font-size:13px; color:var(--muted);">Loading the live entry… or read it at <a href="https://lumijin.com/diary/" style="color:var(--gold);">lumijin.com/diary/</a>.</p></div>
+      <div id="diary-live"><noscript>The diary loads as a plain link below; the live preview needs JavaScript.</noscript></div>
       <a class="btn primary" href="https://lumijin.com/diary/" style="margin-top:12px; text-decoration:none;">The full diary record</a>
     </div>
   </section>
@@ -514,7 +550,9 @@
       <a href="mailto:hello@lumijin.com" style="color:var(--gold); font-weight:600;">hello@lumijin.com</a> ·
       <a href="materials/">Research materials</a> · <a href="metric-definitions.html">Metric definitions</a> ·
       <a href="/diary/">Research diary</a>
-      <br>Historical, simulated, after costs. Not investment advice. Full data published with every claim.
+      <br>Historical, simulated, after an assumed 20 bps cost. Not investment advice. With every claim:
+      <b>reports, ledgers and hash-checked files are published</b>; licensed market data (prices, filings providers)
+      is shown, not redistributed.
       © 2026 Lumijin. Every number relays a machine-generated, hash-checked file.
     </div>
   </footer>
@@ -545,7 +583,7 @@ var M = (function(){
     {n:"4️⃣", label:"THE OUTCOME — RANKING",
      cap:"<b>The outcome is a ranking, not a number.</b> ~500 companies sorted by predicted excess; the top 10, equal weight, long-only, enter the portfolio for one quarter. That ranking is what the diary publishes."},
     {n:"5️⃣", label:"VS THE S&amp;P 500",
-     cap:"<b>The S&amp;P 500 is subtracted after the quarter.</b> 63 trading days later the top-10 result is compared with what the index did in the same window — the difference (net of 20 bps — i.e. after paying real trading costs, ≈ 0.20% per round trip) is the graded excess. Positive in 24 of 39 windows so far."},
+     cap:"<b>The S&amp;P 500 is subtracted after the quarter.</b> 63 trading days later the top-10 result is compared with what the index did in the same window — the difference (net of 20 bps — assumed round-trip cost ≈ 0.20%, deducted in simulation) is the graded excess. Positive in 24 of 39 windows so far."},
   ];
   /* drawn human template: walkable, scalable, dressed */
   function person(x, y, s, o){
@@ -761,7 +799,7 @@ var M = (function(){
     var copy = '<div>'
       + '<div style="font-size:11px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:8px;">THE GRADE — THE OUTCOME OF THE TRIAL</div>'
       + '<div style="font-size:34px; font-weight:800; line-height:1;">+<span class="mono">2.4%</span></div>'
-      + '<div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px; letter-spacing:.5px;">EXCESS vs S&amp;P 500, <b style="color:var(--ink-soft)">net of 20 bps</b><span style="display:block; font-size:10px; color:var(--muted); margin-top:3px; font-weight:400;">net = after paying real trading costs (≈ 0.20% per round trip)</span></div>'
+      + '<div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px; letter-spacing:.5px;">EXCESS vs S&amp;P 500, <b style="color:var(--ink-soft)">net of 20 bps</b><span style="display:block; font-size:10px; color:var(--muted); margin-top:3px; font-weight:400;">assumed cost ≈ 0.20% per round trip, deducted in simulation</span></div>'
       + '<p style="font-size:12px; color:var(--muted); margin-top:10px;">The measured gap <b class="mono">+6.1% − +3.7%</b> between the two bars — that difference <b>is</b> the grade the trial publishes, every quarter, win or lose.</p>'
       + '<div style="margin-top:12px; display:inline-block; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:7px 13px; font-size:10.5px; font-weight:700; fill:none;">✓ GRADED &amp; PUBLISHED → ledger 📒</div>'
       + '</div>';
@@ -831,6 +869,30 @@ function updateClock(){
 updateClock();
 (function sched(){ var n = new Date(); n.setUTCHours(24,0,5,0); setTimeout(function(){ updateClock(); sched(); }, Math.min(n - new Date(), 2147483000)); })();
 document.addEventListener("visibilitychange", function(){ if(!document.hidden){ updateClock(); } });
+
+/* diary live preview: fetch the local diary page, extract the entry headline; never leave "Loading…" */
+(function(){
+  var box = document.getElementById("diary-live");
+  if (!box) return;
+  function fail(){
+    box.innerHTML = '<p style="font-size:13px; color:var(--muted);">The live preview could not load. '
+      + 'Read the full entry at <a href="https://lumijin.com/diary/" style="color:var(--gold);">lumijin.com/diary/</a>.</p>';
+  }
+  var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 3000) : setTimeout(fail, 3000);
+  fetch("diary/index.html", ctrl ? {signal: ctrl.signal} : {}).then(function(r){ return r.text(); }).then(function(t){
+    clearTimeout(timer);
+    try {
+      var doc = new DOMParser().parseFromString(t, "text/html");
+      var wk = doc.querySelector("title") ? doc.querySelector("title").textContent.match(/(\d{4}-W\d{2})/) : null;
+      if (wk){ var w = document.getElementById("wk"); if (w){ w.textContent = wk[1].replace(/^\d{4}-/, ""); } }
+      var h = doc.querySelector(".entry h2, .entry h3, h2, h3");
+      box.innerHTML = '<p style="font-size:13px;">' + (h ? h.innerHTML : "The newest entry is online.") + '</p>'
+        + '<p style="font-size:12px; color:var(--muted); margin-top:4px;">Full entry: '
+        + '<a href="https://lumijin.com/diary/" style="color:var(--gold);">lumijin.com/diary/</a></p>';
+    } catch(e){ fail(); }
+  }).catch(function(){ clearTimeout(timer); fail(); });
+})();
 
 /* stats count-up */
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
